@@ -1,0 +1,129 @@
+/* HEADER / NAVIGATION BAR */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 50px;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    position: relative;
+    z-index: 10;
+}
+
+/* HELPHIVE NAME - LEFT SIDE */
+
+header h1 {
+    margin: 0;
+}
+
+/* NAVIGATION HOMEPAGE - CENTER */
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* LOGIN AND SIGNUP - RIGHT SIDE */
+
+header > div {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* NAVIGATION LINKS */
+
+header a {
+    text-decoration: none;
+}
+
+
+/* ===================================================================
+   HELP HIVE FOOTER
+====================================================================== */
+.site-footer {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 55px 8% 20px;
+    margin-top: 70px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 40px;
+}
+
+/* BRAND */
+
+.footer-brand h2 {
+    color: #000000;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.footer-brand p {
+    color: #000000;
+    margin-bottom: 20px;
+}
+
+/* LEGAL LINKS */
+
+.footer-legal {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.footer-legal a,
+.footer-legal span {
+    color: #000000;
+    text-decoration: none;
+}
+
+/* FOOTER LINKS */
+
+.footer-links h3 {
+    color: #000000;
+    margin-bottom: 18px;
+    font-size: 18px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #000000;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+/* HOVER EFFECT */
+
+.footer-legal a:hover,
+.footer-links a:hover {
+    color: #e5a900;
+}
+
+/* COPYRIGHT */
+
+.footer-bottom {
+    border-top: 1px solid rgba(0,0,0,0.2);
+    text-align: center;
+    padding-top: 20px;
+    color: #000000;
+    font-size: 14px;
+}

@@ -1,0 +1,260 @@
+/* HERO SECTION BACKGROUND SA HOMEPAGE*/
+
+#hero {
+    background-image: url('../../images/honey.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 500px;
+    padding: 80px 50px;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* WHITE CONTENT BOX INSIDE HERO */
+
+#hero > div {
+    background-color: #ffffff;
+    max-width: 620px;
+    width: 100%;
+    padding: 30px 35px;
+    border-radius: 25px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+}
+
+/* HERO TEXT SPACING */
+
+#hero > div h1 {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+#hero > div p {
+    line-height: 1.5;
+}
+
+/* FIND YOUR PLACE IN THE HIVE AND MAKE A DIFFERENCE */
+
+#find-your-place {
+    padding: 70px 50px;
+    background-color: #ffffff;
+}
+
+#find-your-place > div {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#find-your-place h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* THREE CARDS Join hive/ Volunteer Opportunities/ Register Your Organization LAYOUT */
+
+#find-your-place > div > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* INDIVIDUAL CARDS */
+
+#find-your-place article {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    text-align: center;
+}
+
+#find-your-place article h3 {
+    margin-bottom: 15px;
+}
+
+#find-your-place article p {
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+#find-your-place article a {
+    display: inline-block;
+    text-decoration: none;
+}
+
+#find-your-place .place-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+}
+
+#find-your-place .place-card article {
+    height: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#find-your-place .place-card:hover article {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* CAUSES YOU CAN SUPPORT SECTION */
+
+#causes {
+    padding:75px 50px;
+    background-color: #fffaf0;
+}
+
+#causes > div {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#causes h2,
+#causes > div > p {
+    text-align: center;
+}
+
+#causes > div > p {
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+/* FOUR CAUSE CARDS */
+
+#causes > div > div {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+#causes .cause-card {
+    display: block;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+#causes .cause-card article {
+    height: 100%;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    padding: 30px 20px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#causes .cause-card:hover article {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+#causes .cause-card h3 {
+    margin-bottom: 15px;
+}
+
+#causes .cause-card p {
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+#causes .cause-card article {
+    padding: 0;
+    overflow: hidden;
+    min-height: 360px;
+}
+
+#causes .cause-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+#causes .cause-card h3 {
+    padding: 20px 20px 0;
+}
+
+#causes .cause-card p {
+    padding: 0 20px 25px;
+}
+
+
+/* =========================
+   CALL TO ACTION CARD
+========================= */
+#call-to-action {
+    padding: 30px 8% 60px;
+    margin-top: 0;
+}
+
+#call-to-action > div {
+    max-width: 900px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 35px 30px;
+    background-color: #F4C542;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+    text-align: center;
+}
+
+#call-to-action h2 {
+    color: #243b35;
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+#call-to-action p {
+    color: #243b35;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* WHITE BUTTON */
+
+#call-to-action a {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #243b35;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+#call-to-action a:hover {
+    background-color: #243b35;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+
+/* ========================================================
+   CAUSES SECTION - LIGHT BLUE
+=========================================================== */
+
+#causes {
+    background-color: #E6F4FA;
+}
+
+#causes .cause-card article {
+    background-color: #E6F4FA;
+}
