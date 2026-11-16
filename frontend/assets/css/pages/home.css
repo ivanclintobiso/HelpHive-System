@@ -1,7 +1,8 @@
 /* HERO SECTION BACKGROUND SA HOMEPAGE*/
 
 #hero {
-    background-image: url('../../images/honey.png');
+    background-color: #D8A72F;
+    background-image: url('../../images/Group.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -53,34 +54,58 @@
 
 #find-your-place h2 {
     text-align: center;
-    margin-bottom: 40px;
+    margin: 0 auto 36px;
+    color: #202124;
+    font-family: "Avenir Next", Avenir, "Arial Black", sans-serif;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 0;
+}
+
+#find-your-place h2 span {
+    color: #f5b900;
 }
 
 /* THREE CARDS Join hive/ Volunteer Opportunities/ Register Your Organization LAYOUT */
 
 #find-your-place > div > div {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1116.57px;
+    margin: 0 auto;
+    gap: 27px;
 }
 
 /* INDIVIDUAL CARDS */
 
 #find-your-place article {
-    background-color: #ffffff;
-    padding: 30px;
-    border-radius: 18px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    position: relative;
+    display: flex;
+    min-height: 340.78px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 25px 27px 42px 38px;
+    border: 0.8px solid #252c32;
+    border-radius: 50px;
+    background-color: #efefef;
     text-align: center;
 }
 
 #find-your-place article h3 {
-    margin-bottom: 15px;
+    margin: 0 0 6px;
+    color: #111111;
+    font-size: 18px;
+    font-weight: 800;
 }
 
 #find-your-place article p {
-    line-height: 1.6;
-    margin-bottom: 25px;
+    max-width: 230px;
+    margin: 0;
+    color: #222222;
+    font-size: 16px;
+    line-height: 1.12;
 }
 
 #find-your-place article a {
@@ -89,7 +114,7 @@
 }
 
 #find-your-place .place-card {
-    display: block;
+    padding: 72px clamp(20px, 2.2vw, 30px);
     text-decoration: none;
     color: inherit;
     height: 100%;
@@ -99,18 +124,56 @@
     height: 100%;
     box-sizing: border-box;
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#causes h2 {
+    margin: 0 auto 16px;
+    font-family: "LEMON MILK", "Avenir Next", sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 0.98;
+    text-transform: uppercase;
 }
 
 #find-your-place .place-card:hover article {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    transform: translateY(-3px);
+    background-color: #e9e9e9;
+}
+
+.place-card-icon {
+    display: block;
+    width: 120px;
+    height: 120px;
+    flex: 0 0 auto;
+    margin: 0 auto 12px;
+    object-fit: contain;
+}
+
+.place-card-arrow {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    width: 22px;
+    height: 22px;
+    color: #599879;
+}
+
+.place-card-arrow svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
 }
 
 /* CAUSES YOU CAN SUPPORT SECTION */
-
-#causes {
-    padding:75px 50px;
+ #causes {
+    padding: 75px 50px 100px;
     background-color: #fffaf0;
 }
 
@@ -141,7 +204,7 @@
 
 #causes .cause-card {
     display: block;
-    height: 100%;
+    font-size: 14px;
     text-decoration: none;
     color: inherit;
 }
@@ -198,44 +261,52 @@
    CALL TO ACTION CARD
 ========================= */
 #call-to-action {
-    padding: 30px 8% 60px;
-    margin-top: 0;
+    padding: 0 20% 10px !important;
+    margin: 0 !important;
+}
+
+main:has(#call-to-action) + .site-footer {
+    margin-top: 0 !important;
+    padding-top: 30px !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
 }
 
 #call-to-action > div {
     max-width: 900px;
     width: 100%;
     box-sizing: border-box;
-    margin: 0 auto;
-    padding: 35px 30px;
+    margin: 80px auto 0;
+    padding: 22px 25px;
     background-color: #F4C542;
-    border-radius: 20px;
+    border-radius: 18px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
     text-align: center;
 }
 
 #call-to-action h2 {
     color: #243b35;
-    font-size: 32px;
-    margin-bottom: 18px;
+    font-size: 25px;
+    margin-bottom: 10px;
 }
 
 #call-to-action p {
     color: #243b35;
-    font-size: 17px;
-    line-height: 1.7;
-    margin-bottom: 30px;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 18px;
 }
 
 /* WHITE BUTTON */
 
 #call-to-action a {
     display: inline-block;
+    width: fit-content;
     background-color: #ffffff;
     color: #243b35;
     text-decoration: none;
-    padding: 14px 30px;
+    padding: 8px 16px;
     border-radius: 30px;
+    font-size: 13px;
     font-weight: 600;
     transition: 0.3s ease;
 }
@@ -246,15 +317,468 @@
     transform: translateY(-3px);
 }
 
+/* FOOTER SPACING */
+
+main:has(#call-to-action) + .site-footer {
+    margin-top: 0 !important;
+    padding-top: 20px;
+}
 
 /* ========================================================
    CAUSES SECTION - LIGHT BLUE
 =========================================================== */
 
 #causes {
-    background-color: #E6F4FA;
+    background-color: #f1f1f1;
 }
 
 #causes .cause-card article {
-    background-color: #E6F4FA;
+    background-color: #ffffff;
+}
+/*========================================================== */
+
+#hero {
+    min-height: clamp(700px, 63.4vw, 780px);
+    padding: 44px clamp(24px, 4.8vw, 62px);
+    display: flex;
+    align-items: center;
+    background-color: #D8A72F;
+    background-image: url('../../images/Group.png');
+    background-position: center;
+    background-size: cover;
+}
+
+#hero > div {
+    max-width: clamp(670px, 60vw, 740px);
+    padding: 50px clamp(28px, 4.8vw, 62px) 34px;
+    border-radius: 38px;
+    color: #202124;
+    font-family: "Avenir Next", Avenir, "Trebuchet MS", sans-serif;
+    font-weight: 400;
+    box-shadow: 0 8px 22px rgba(32, 33, 36, 0.16);
+    transform: translateY(-8px);
+}
+
+#hero > div > p:first-child {
+    margin: 0 0 6px;
+    color: #202124;
+    font-size: clamp(24px, 2.3vw, 30px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+#hero > div h1 {
+    margin: 0 0 30px;
+    font-family: "Avenir Next", Avenir, "Arial Black", sans-serif;
+    font-size: clamp(36px, 3.6vw, 40px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: 0;
+}
+
+#hero > div p:not(:first-child) {
+    margin: 0;
+    font-size: clamp(23px, 2.3vw, 28px);
+    line-height: 1.52;
+    text-align: justify;
+    text-align-last: left;
+}
+
+.hero-opportunities-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 0 25px;
+    border: 1px solid #8e9691;
+    border-radius: 999px;
+    background: #f7f7f7;
+    color: #599879;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: none;
+}
+
+.hero-opportunities-button svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.hero-opportunities-button:hover,
+.hero-opportunities-button:focus-visible {
+    background: #000000;
+    color: #f9bd2f;
+}
+
+#find-your-place {
+    padding: 72px clamp(20px, 2.4vw, 30px);
+}
+
+#find-your-place h2,
+#causes h2 {
+    color: #202124;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: 0;
+}
+
+#find-your-place h2 {
+    font-family: "LEMON MILK", "Avenir Next", sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 0.98;
+    text-transform: uppercase;
+}
+
+#causes h2 {
+    margin: 0 auto 16px;
+    font-family: "LEMON MILK", "Avenir Next", sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 0.98;
+    text-transform: uppercase;
+}
+
+#find-your-place article {
+    border: 0.8px solid #252c32;
+    border-radius: 50px;
+    background: #efefef;
+    box-shadow: none;
+}
+
+#find-your-place article h3 {
+    color: #111111;
+}
+
+#causes {
+    padding: 72px clamp(20px, 2.2vw, 30px);
+    background: #f1f1f1;
+}
+
+#causes > div > p {
+    max-width: none;
+    margin-bottom: 26px;
+    margin-right: auto;
+    margin-left: auto;
+    font-family: "Poppins", sans-serif;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 0.98;
+}
+
+#causes > div > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1169px;
+    gap: 40px;
+}
+
+#causes .cause-card article {
+    display: flex;
+    height: 100%;
+    min-height: 459.49px;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ffffff;
+    border: 0.8px solid #252c32;
+    border-radius: 53.16px;
+    box-shadow: 0 7px 17px rgba(32, 33, 36, 0.12);
+}
+
+#causes .cause-card img {
+    aspect-ratio: 1.94 / 1;
+    height: auto;
+    flex: 0 0 auto;
+    object-fit: cover;
+}
+
+#causes .cause-card h3 {
+    margin: 0;
+    padding: 15px 24px 2px;
+    color: #171a18;
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+#causes .cause-card p {
+    flex: 1 0 auto;
+    margin: 0;
+    padding: 2px 24px 0;
+    color: #4a4e4b;
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.cause-explore {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 8px;
+    margin: 9px 24px 18px;
+    padding: 7px 13px;
+    border: 1px solid #9da4a0;
+    border-radius: 999px;
+    background: #f7f7f7;
+    color: #599879;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.cause-explore span {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+#call-to-action {
+    padding: 0 20px 24px !important;
+}
+
+#call-to-action > div {
+    margin: 56px auto 0;
+    padding: 38px 24px;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+#call-to-action a {
+    min-height: 42px;
+    padding: 12px 20px;
+    border-radius: 6px;
+    background: #202124;
+    color: #ffffff;
+}
+
+#call-to-action a:hover {
+    background: #356a54;
+    transform: none;
+}
+
+@media (max-width: 960px) {
+    #hero > div h1 br {
+        display: none;
+    }
+
+    #causes .cause-card article {
+        min-height: 0;
+    }
+
+    #find-your-place > div > div {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 650px;
+        gap: 22px;
+    }
+
+    #causes > div > div {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #hero {
+        min-height: 0;
+        padding: 44px 18px;
+        background-position: 58% center;
+    }
+
+    #hero > div {
+        padding: 28px 22px;
+    }
+
+    #hero > div h1 {
+        font-size: 32px;
+    }
+
+    #hero > div > p:first-child {
+        font-size: 20px;
+    }
+
+    #hero > div p:not(:first-child) {
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .hero-opportunities-button {
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    #find-your-place,
+    #causes {
+        padding: 52px 18px;
+    }
+
+    #find-your-place h2,
+    #causes h2 {
+        font-size: 25px;
+    }
+
+    #find-your-place > div > div,
+    #causes > div > div {
+        grid-template-columns: 1fr;
+    }
+
+    #find-your-place > div > div {
+        max-width: 360px;
+        gap: 18px;
+    }
+
+    #find-your-place article {
+        padding: 24px;
+    }
+
+    #call-to-action > div {
+        margin-top: 30px;
+    }
+}
+
+#call-to-action {
+    padding: 38px 24px 24px !important;
+    background: #ffffff;
+}
+
+#call-to-action > div {
+    display: flex;
+    width: min(100%, 1146.04px);
+    max-width: 1146.04px;
+    min-height: 213.63px;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    padding: 24px;
+    border: 0.8px solid #252c32;
+    border-radius: 50px;
+    background: #F4BD35;
+    box-shadow: none;
+}
+
+#call-to-action h2 {
+    margin: 0 0 4px;
+    color: #000000;
+    font-family: "LEMON MILK", "Avenir Next", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 0.98;
+    text-transform: uppercase;
+}
+
+#call-to-action p {
+    width: min(100%, 691px);
+    margin: 0 0 16px;
+    color: #000000;
+    font-family: "Poppins", sans-serif;
+    font-size: 23.1px;
+    font-weight: 400;
+    line-height: 0.98;
+    text-align: center;
+}
+
+#call-to-action a {
+    display: inline-flex;
+    width: 290.95px;
+    min-height: 56.27px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #202124;
+    font-size: 16px;
+    font-weight: 800;
+    transition: none;
+}
+
+#call-to-action a:hover {
+    background: #000000;
+    color: #ffffff;
+    transform: none;
+}
+
+main:has(#call-to-action) + .site-footer {
+    margin-top: 0 !important;
+    padding-top: 29px !important;
+    padding-right: 4.4% !important;
+    padding-left: 4.4% !important;
+    border-top: 0;
+}
+
+main:has(#call-to-action) + .site-footer .footer-container {
+    max-width: 1313px;
+}
+
+main:has(#call-to-action) + .site-footer .footer-brand {
+    width: 297px;
+    height: 118px;
+    align-self: start;
+}
+
+main:has(#call-to-action) + .site-footer .footer-brand img {
+    width: 245px;
+    height: 58px;
+    object-fit: cover;
+}
+
+main:has(#call-to-action) + .site-footer .footer-brand p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+main:has(#call-to-action) + .site-footer .footer-legal {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+main:has(#call-to-action) + .site-footer .footer-links {
+    width: 208px;
+}
+
+@media (max-width: 600px) {
+    #call-to-action {
+        padding: 28px 16px 30px !important;
+    }
+
+    #call-to-action > div {
+        padding: 26px 18px;
+        border-radius: 24px;
+        min-height: 0;
+    }
+
+    #call-to-action h2 {
+        font-size: 18px;
+    }
+
+    #call-to-action p {
+        font-size: 14px;
+    }
+
+    #call-to-action a {
+        width: min(290.95px, 100%);
+    }
+
+    main:has(#call-to-action) + .site-footer .footer-brand {
+        width: 100%;
+        height: auto;
+    }
+
+    main:has(#call-to-action) + .site-footer .footer-brand img {
+        max-width: 100%;
+    }
+
+    main:has(#call-to-action) + .site-footer .footer-links {
+        width: 100%;
+    }
+
 }
