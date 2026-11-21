@@ -119,3 +119,7 @@ INSERT INTO users (first_name, last_name, email, password, location, role, statu
 VALUES ('Hive', 'Keeper', 'hivekeeper.ops@helphive.com', '$2y$10$X4LlFFE9GzvoDGh8xSEhTOsHZet/c0.TBCtxKpfUhtit3/UPx7rf2', '', 'admin', 'active', 'profile1-defaultrandomprofile.png');
 
 ALTER TABLE users ADD COLUMN ban_reason VARCHAR(255) NOT NULL DEFAULT '';
+
+ALTER TABLE applications ADD COLUMN contact_number VARCHAR(30) NOT NULL DEFAULT '';
+ALTER TABLE applications ADD COLUMN reason TEXT NULL;
+ALTER TABLE applications ADD COLUMN notes TEXT NULL;

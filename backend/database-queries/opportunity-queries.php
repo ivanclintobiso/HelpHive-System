@@ -229,3 +229,151 @@ function searchOpportunities($connection, $filters) {
 
     return $results;
 }
+
+
+function makeClockText($time) {
+    $timeStamp = strtotime($time);
+
+    if (date("i", $timeStamp) == "00") {
+        return date("g A", $timeStamp);
+    }
+
+    return date("g:i A", $timeStamp);
+}
+
+
+function makeShortTimeText($row) {
+    if ($row["start_time"] == "" || $row["end_time"] == "") {
+        return "";
+    }
+
+    $startText = makeClockText($row["start_time"]);
+    $endText = makeClockText($row["end_time"]);
+
+    $startMeridiem = date("A", strtotime($row["start_time"]));
+    $endMeridiem = date("A", strtotime($row["end_time"]));
+
+    if ($startMeridiem == $endMeridiem) {
+        $startText = str_replace(" " . $startMeridiem, "", $startText);
+    }
+
+    return $startText . "–" . $endText;
+}
+
+
+function makeDetailsTimeText($row) {
+    if ($row["activity_date"] == "") {
+        return "Date to be announced";
+    }
+
+    $timeText = date("M j, Y", strtotime($row["activity_date"]));
+    $shortTimeText = makeShortTimeText($row);
+
+    if ($shortTimeText != "") {
+        $timeText = $timeText . " · " . $shortTimeText;
+    }
+
+    return $timeText;
+}
+
+
+function makeStepList($text) {
+    $steps = [];
+
+    $lines = explode("\n", str_replace("\r", "", $text));
+
+    foreach ($lines as $line) {
+        $line = trim(ltrim(trim($line), "-* "));
+
+        if ($line != "") {
+            $steps[] = $line;
+        }
+    }
+
+    return $steps;
+}
+
+
+function getDurationText($duration) {
+    $durationNames = [
+        "one-day" => "One day",
+        "few-days" => "A few days",
+        "ongoing" => "Ongoing"
+    ];
+
+    if (isset($durationNames[$duration])) {
+        return $durationNames[$duration];
+    }
+
+    return "Not set";
+}
+
+
+function makeSuitableText($goodForList) {
+    if (count($goodForList) == 0) {
+        return "Everyone";
+    }
+
+    $names = [];
+
+    foreach ($goodForList as $goodFor) {
+        $names[] = ucfirst($goodFor);
+    }
+
+    return implode(", ", $names);
+}
+
+
+function getOpportunityRow($connection, $opportunityId) {
+    if ($connection == null) {
+        foreach (getTestPublishedRows() as $testRow) {
+            if ($testRow["id"] == $opportunityId) {
+                return $testRow;
+            }
+        }
+
+        return null;
+    }
+
+    $sql = "SELECT p.id, p.image, p.title, p.cause, p.short_description, p.about,
+                   p.what_youll_do, p.activity_date, p.location_type, p.start_time,
+                   p.end_time, p.location, p.good_for, p.duration, p.skills,
+                   o.organization_name, o.city_province
+            FROM opportunities p
+            INNER JOIN organizations o ON o.id = p.organization_id
+            WHERE p.id = ? AND p.status = 'published' AND o.status = 'approved'";
+
+    $statement = $connection->prepare($sql);
+    $statement->bind_param("i", $opportunityId);
+    $statement->execute();
+
+    $result = $statement->get_result();
+
+    return $result->fetch_assoc();
+}
+
+
+function getOpportunityDetails($connection, $opportunityId) {
+    $row = getOpportunityRow($connection, $opportunityId);
+
+    if ($row == null) {
+        return null;
+    }
+
+    $details = makeOpportunityCard($row);
+
+    $skillsNeeded = "None";
+
+    if (count($details["skills"]) > 0) {
+        $skillsNeeded = implode(", ", $details["skills"]);
+    }
+
+    $details["about"] = $row["about"];
+    $details["steps"] = makeStepList($row["what_youll_do"]);
+    $details["time_text"] = makeDetailsTimeText($row);
+    $details["duration_text"] = getDurationText($row["duration"]);
+    $details["skills_needed"] = $skillsNeeded;
+    $details["suitable_for"] = makeSuitableText($details["good_for_list"]);
+
+    return $details;
+}

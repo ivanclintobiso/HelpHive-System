@@ -108,6 +108,7 @@
 }
 
 .application-image {
+    position: relative;
     width: 237px;
     flex-shrink: 0;
     background-color: #dddddd;
@@ -115,6 +116,9 @@
 
 .application-image img {
     display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;

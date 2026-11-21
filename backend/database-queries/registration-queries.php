@@ -3,15 +3,23 @@
 include_once __DIR__ . "/opportunity-queries.php";
 
 function getTestApplicationRows() {
-    if (TEST_ACCOUNT_HAS_APPLICATIONS == false) {
-        return [];
+    $rows = [];
+
+    if (TEST_ACCOUNT_HAS_APPLICATIONS) {
+        $rows = [
+            ["id" => 1, "opportunity_id" => 2, "status" => "approved"],
+            ["id" => 2, "opportunity_id" => 1, "status" => "pending"],
+            ["id" => 3, "opportunity_id" => 4, "status" => "approved"]
+        ];
     }
 
-    return [
-        ["id" => 1, "opportunity_id" => 2, "status" => "approved"],
-        ["id" => 2, "opportunity_id" => 1, "status" => "pending"],
-        ["id" => 3, "opportunity_id" => 4, "status" => "approved"]
-    ];
+    if (isset($_SESSION["test_new_applications"])) {
+        foreach ($_SESSION["test_new_applications"] as $newApplication) {
+            $rows[] = $newApplication;
+        }
+    }
+
+    return $rows;
 }
 
 
@@ -155,4 +163,64 @@ function getMyVolunteerHistory($connection, $userId) {
     }
 
     return $history;
+}
+
+
+function findMyApplication($connection, $userId, $opportunityId) {
+    if ($connection == null) {
+        foreach (getTestApplicationRows() as $applicationRow) {
+            if ($applicationRow["opportunity_id"] == $opportunityId) {
+                if ($applicationRow["status"] == "pending" || $applicationRow["status"] == "approved") {
+                    return $applicationRow;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    $sql = "SELECT id, status
+            FROM applications
+            WHERE user_id = ? AND opportunity_id = ? AND status IN ('pending', 'approved')
+            LIMIT 1";
+
+    $statement = $connection->prepare($sql);
+    $statement->bind_param("ii", $userId, $opportunityId);
+    $statement->execute();
+
+    $result = $statement->get_result();
+
+    return $result->fetch_assoc();
+}
+
+
+function saveApplication($connection, $userId, $application) {
+    if ($connection == null) {
+        if (!isset($_SESSION["test_new_applications"])) {
+            $_SESSION["test_new_applications"] = [];
+        }
+
+        $_SESSION["test_new_applications"][] = [
+            "id" => 100 + count($_SESSION["test_new_applications"]),
+            "opportunity_id" => $application["opportunity_id"],
+            "status" => "pending"
+        ];
+
+        return true;
+    }
+
+    $sql = "INSERT INTO applications (user_id, opportunity_id, status, contact_number, reason, notes)
+            VALUES (?, ?, 'pending', ?, ?, ?)";
+
+    $statement = $connection->prepare($sql);
+    $statement->bind_param(
+        "iisss",
+        $userId,
+        $application["opportunity_id"],
+        $application["contact_number"],
+        $application["reason"],
+        $application["notes"]
+    );
+
+    return $statement->execute();
 }

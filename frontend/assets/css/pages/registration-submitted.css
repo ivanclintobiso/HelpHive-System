@@ -1,0 +1,236 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap");
+
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+
+.submitted-section {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 9% 50px;
+    background-color: #fafafa;
+}
+
+.submitted-section::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    right: -160px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background-color: #efefef;
+}
+
+.submitted-section::after {
+    content: "";
+    position: absolute;
+    bottom: -200px;
+    left: -220px;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background-color: #efefef;
+}
+
+.submitted-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.submitted-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #1b2125;
+}
+
+.back-link:hover {
+    color: #5c9679;
+}
+
+.submitted-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #3a4652;
+}
+
+.submitted-card {
+    overflow: hidden;
+    background-color: #ffffff;
+    border-radius: 40px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.green-button {
+    display: block;
+    width: 100%;
+    height: 50px;
+    background-color: #5c9679;
+    border: none;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    line-height: 50px;
+    text-align: center;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.green-button:hover {
+    background-color: #4e8368;
+}
+
+.card-footer {
+    padding: 14px 20px;
+    background-color: #f4bd35;
+    text-align: center;
+    font-size: 0.72rem;
+    color: #1b2125;
+}
+
+.simple-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 22px 105px 26px;
+    border-top: 1px solid #dddddd;
+    font-size: 0.7rem;
+    color: #3a4652;
+}
+
+
+.submitted-body {
+    padding: 40px 48px 34px;
+}
+
+.check-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    margin: 0 auto;
+    background-color: #eaeeea;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: #3fa75a;
+}
+
+.submitted-title {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1b2125;
+}
+
+.submitted-text {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #555555;
+}
+
+.divider {
+    margin: 26px 0 0;
+    border: none;
+    border-top: 1px solid #3a4652;
+}
+
+.status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+}
+
+.status-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #1b2125;
+}
+
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background-color: #fde8c8;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    color: #a35a00;
+}
+
+.next-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px 18px;
+    border: 1px solid #3a4652;
+    border-radius: 10px;
+}
+
+.next-icon {
+    margin-top: 3px;
+    font-size: 0.9rem;
+    color: #3a4652;
+}
+
+.next-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1b2125;
+}
+
+.next-text {
+    margin-top: 2px;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: #555555;
+}
+
+.submitted-body .green-button {
+    margin-top: 22px;
+}
+
+@media (max-width: 800px) {
+    .submitted-section {
+        padding: 24px 16px 40px;
+    }
+
+    .submitted-body {
+        padding: 30px 22px 26px;
+    }
+
+    .submitted-card {
+        border-radius: 28px;
+    }
+
+    .simple-footer {
+        flex-direction: column;
+        gap: 6px;
+        padding: 20px;
+        text-align: center;
+    }
+}

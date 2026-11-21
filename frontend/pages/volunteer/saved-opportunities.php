@@ -73,7 +73,7 @@ include __DIR__ . "/../../components/header.php";
 
         <?php foreach ($savedOpportunities as $opportunity) { ?>
 
-            <article class="opportunity-card">
+            <article class="opportunity-card" data-url="<?php echo BASE_URL; ?>/frontend/pages/opportunity.php?id=<?php echo $opportunity["id"]; ?>">
 
                 <div class="card-image">
                     <img src="<?php echo $opportunity["image_url"]; ?>"
@@ -154,5 +154,6 @@ include __DIR__ . "/../../components/header.php";
 
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/unsave-modal.js"></script>
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/saved-opportunities.js"></script>
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/search-card.js"></script>
 
 <?php include __DIR__ . "/../../components/footer.php"; ?>

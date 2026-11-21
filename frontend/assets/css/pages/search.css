@@ -277,6 +277,7 @@
 
 
 .opportunity-card {
+    cursor: pointer;
     display: flex;
     min-height: 240px;
     margin-bottom: 24px;
