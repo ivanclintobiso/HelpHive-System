@@ -153,22 +153,19 @@
 
 .place-card-arrow {
     position: absolute;
-    top: 16px;
-    right: 18px;
-    width: 22px;
-    height: 22px;
+    top: 19px;
+    right: 22px;
+    width: 28px;
+    height: 28px;
     color: #599879;
 }
 
-.place-card-arrow svg {
+/* point.png arrow (up-right) on the "Find your place" cards */
+.place-card-arrow img {
     display: block;
     width: 100%;
     height: 100%;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.8;
+    object-fit: contain;
 }
 
 /* CAUSES YOU CAN SUPPORT SECTION */
@@ -384,31 +381,26 @@ main:has(#call-to-action) + .site-footer {
     text-align-last: left;
 }
 
+/* "View all opportunities" button - Figma: Montserrat Bold 700, -3%, #5C9679
+   (24.22px is set in the 961px+ block below) */
 .hero-opportunities-button {
     display: inline-flex;
     min-height: 46px;
     align-items: center;
-    gap: 12px;
+    gap: 9px;
     margin-top: 22px;
     padding: 0 25px;
     border: 1px solid #8e9691;
     border-radius: 999px;
     background: #f7f7f7;
-    color: #599879;
+    color: #5C9679;
+    font-family: "Montserrat", sans-serif;
     font-size: 18px;
     font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.03em;
     text-decoration: none;
     transition: none;
-}
-
-.hero-opportunities-button svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.8;
 }
 
 .hero-opportunities-button:hover,
@@ -517,25 +509,45 @@ main:has(#call-to-action) + .site-footer {
     line-height: 1.2;
 }
 
+/* "Explore Cause" button - Figma: Montserrat Bold 700, 18.43px, -3%, #5C9679 */
 .cause-explore {
     display: inline-flex;
     width: fit-content;
     align-items: center;
-    gap: 8px;
-    margin: 9px 24px 18px;
-    padding: 7px 13px;
+    gap: 3px;
+    margin: 12px 24px 24px;
+    padding: 11px 20px;
     border: 1px solid #9da4a0;
     border-radius: 999px;
     background: #f7f7f7;
-    color: #599879;
-    font-size: 13px;
+    color: #5C9679;
+    font-family: "Montserrat", sans-serif;
+    font-size: 18.43px;
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.22;
+    letter-spacing: -0.03em;
 }
 
-.cause-explore span {
-    font-size: 16px;
-    font-weight: 400;
+/* Right arrow made from point.png (the up-right image rotated 45deg).
+   Used on the hero button and the Explore Cause buttons. It is a span with a
+   background image (not an <img>) so "#causes .cause-card img" cannot stretch it. */
+.point-arrow {
+    display: inline-block;
+    width: 1.12em;
+    height: 1.12em;
+    flex: 0 0 auto;
+    margin: 0 0.12em;
+    background-color: currentColor;
+    -webkit-mask: url('../../images/point.png') center / contain no-repeat;
+    mask: url('../../images/point.png') center / contain no-repeat;
+    transform: rotate(45deg);
+}
+
+@media (max-width: 600px) {
+    .cause-explore {
+        padding: 9px 16px;
+        font-size: 15px;
+    }
 }
 
 #call-to-action {
@@ -662,6 +674,7 @@ main:has(#call-to-action) + .site-footer {
     box-shadow: none;
 }
 
+/* "A KINDER WORLD BEGINS WITH YOU." - Figma: Lemon Milk Bold 700, 24px, 98%, -3%, uppercase, #000000 */
 #call-to-action h2 {
     margin: 0 0 4px;
     color: #000000;
@@ -669,6 +682,7 @@ main:has(#call-to-action) + .site-footer {
     font-size: 24px;
     font-weight: 700;
     line-height: 0.98;
+    letter-spacing: -0.03em;
     text-transform: uppercase;
 }
 
@@ -683,6 +697,7 @@ main:has(#call-to-action) + .site-footer {
     text-align: center;
 }
 
+/* "Learn About HelpHive" button - Figma: Poppins Bold 700, 20.78px, 98%, -3%, #1B2025 */
 #call-to-action a {
     display: inline-flex;
     width: 290.95px;
@@ -695,9 +710,12 @@ main:has(#call-to-action) + .site-footer {
     border: 0;
     border-radius: 999px;
     background: #ffffff;
-    color: #202124;
-    font-size: 16px;
-    font-weight: 800;
+    color: #1B2025;
+    font-family: "Poppins", sans-serif;
+    font-size: 20.78px;
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
     transition: none;
 }
 
@@ -781,4 +799,92 @@ main:has(#call-to-action) + .site-footer .footer-links {
         width: 100%;
     }
 
+}
+
+/* ===== HOME HERO: MATCHES FIGMA (desktop, 961px and up) ===== */
+@media (min-width: 961px) {
+
+    /* Hero section: 916px tall, card 95px from the top, 127px from the bottom */
+    #hero {
+        min-height: 916px;
+        padding: 95px clamp(24px, 4.81vw, 69.26px) 127px;
+        align-items: flex-start;
+    }
+
+    /* White card: 861.64px wide, radius 50px, shadow X5 Y6 blur 20 spread 3 at 25% */
+    #hero > div {
+        width: 861.64px;
+        max-width: 100%;
+        padding: 53px 67px 41px 69px;
+        border-radius: 50px;
+        background-color: #ffffff;
+        box-shadow: 5px 6px 20px 3px rgba(0, 0, 0, 0.25);
+        transform: none;
+        font-family: "Poppins", sans-serif;
+        font-weight: 400;
+    }
+
+    /* "Welcome to HelpHive!": Poppins 400, 32px, -3%, #000000 */
+    #hero > div > p:first-child {
+        margin: 0 0 3px;
+        color: #000000;
+        font-family: "Poppins", sans-serif;
+        font-weight: 400;
+        font-size: 32px;
+        line-height: 1.5;
+        letter-spacing: -0.03em;
+    }
+
+    /* "Be a little buzz of hope...": LEMON MILK 700, 50px, line-height 98%, -3%, uppercase, #1B2025 */
+    #hero > div h1 {
+        max-width: 691.22px;
+        margin: 0 0 28px;
+        color: #1B2025;
+        font-family: "LEMON MILK", "Avenir Next", Avenir, sans-serif;
+        font-weight: 700;
+        font-size: 50px;
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+    }
+
+    /* "Discover opportunities...": Poppins 400, 32px, -3%, #000000, justified */
+    #hero > div p:not(:first-child) {
+        margin: 0;
+        color: #000000;
+        font-family: "Poppins", sans-serif;
+        font-weight: 400;
+        font-size: 32px;
+        line-height: 1.5;
+        letter-spacing: -0.03em;
+        text-align: justify;
+        text-align-last: left;
+    }
+
+    /* "View all opportunities" button: Figma Montserrat 24.22px */
+    .hero-opportunities-button {
+        min-height: 55px;
+        margin-top: 25px;
+        padding: 0 24px;
+        gap: 10px;
+        font-size: 24.22px;
+    }
+}
+
+/* ===== "FIND YOUR PLACE IN THE HIVE" CARD TITLES: Figma ===== */
+/* Montserrat Bold 700, 20px, line-height 98%, letter-spacing -3%, centered, #000000 */
+#find-your-place article h3 {
+    margin: 0 0 6px;
+    color: #000000;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    text-align: center;
+}
+
+#find-your-place article h3.organization-place-title {
+    font-size: 18px;
+    white-space: nowrap;
 }

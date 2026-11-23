@@ -1,23 +1,22 @@
 
 <div id="login-modal" class="login-modal" role="dialog" aria-modal="true" aria-label="HelpHive account access">
     <section class="login-box login-view" aria-labelledby="login-modal-title">
-        <a href="#" class="close-login" aria-label="Close account dialog">&times;</a>
+        <a href="#" class="close-login" aria-label="Close account dialog"><img src="frontend/assets/images/exit.png" alt=""></a>
         <a class="modal-brand" href="index.php" aria-label="HelpHive home">
-            <img src="frontend/assets/images/helphive_logo.png" alt="">
-            <span><strong>Help</strong><strong>Hive</strong></span>
+            <img src="frontend/assets/images/helphive_wordmark.png" alt="HelpHive">
         </a>
         <div class="modal-divider"></div>
         <h2 id="login-modal-title">Log in or create your account</h2>
         <p class="modal-switch-copy">Don't have an account? <a href="#signup-panel">Sign Up</a></p>
 
         <div class="social-login-options" aria-label="Social sign-in options">
-            <button type="button" class="social-login-button" disabled><span class="google-mark" aria-hidden="true">G</span>Continue with Google</button>
-            <button type="button" class="social-login-button" disabled><span class="facebook-mark" aria-hidden="true">f</span>Continue with Facebook</button>
+            <button type="button" class="social-login-button"><img class="social-login-icon" src="frontend/assets/images/google.png" alt="">Continue with Google</button>
+            <button type="button" class="social-login-button"><img class="social-login-icon" src="frontend/assets/images/fb.png" alt="">Continue with Facebook</button>
         </div>
 
         <div class="modal-divider"></div>
         <form class="modal-auth-form">
-            <fieldset disabled>
+            <fieldset>
                 <label for="login-email">Email Address</label>
                 <input type="email" id="login-email" name="email" placeholder="Enter your email" autocomplete="email" required>
                 <label for="login-password">Password</label>
@@ -31,17 +30,16 @@
     </section>
 
     <section id="signup-panel" class="login-box signup-view" aria-labelledby="signup-modal-title">
-        <a href="#" class="close-login" aria-label="Close account dialog">&times;</a>
+        <a href="#" class="close-login" aria-label="Close account dialog"><img src="frontend/assets/images/exit.png" alt=""></a>
         <a class="modal-brand" href="index.php" aria-label="HelpHive home">
-            <img src="frontend/assets/images/helphive_logo.png" alt="">
-            <span><strong>Help</strong><strong>Hive</strong></span>
+            <img src="frontend/assets/images/helphive_wordmark.png" alt="HelpHive">
         </a>
         <div class="modal-divider"></div>
         <h2 id="signup-modal-title">Create your account</h2>
         <p class="modal-switch-copy">Already have an account? <a href="#login-modal">Log In</a></p>
 
         <form class="modal-auth-form signup-modal-form">
-            <fieldset disabled>
+            <fieldset>
                 <div class="signup-name-fields">
                     <label for="modal-first-name">First Name<input id="modal-first-name" name="first_name" autocomplete="given-name" required></label>
                     <label for="modal-last-name">Last Name<input id="modal-last-name" name="last_name" autocomplete="family-name" required></label>

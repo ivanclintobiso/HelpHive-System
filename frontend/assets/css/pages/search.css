@@ -323,6 +323,13 @@
 	stroke-width: 1.8;
 }
 
+.search-field > img {
+	width: 20px;
+	height: 20px;
+	flex: 0 0 auto;
+	object-fit: contain;
+}
+
 .search-field input,
 .search-field select {
 	width: 100%;
@@ -343,6 +350,7 @@
 .distance-field {
 	position: relative;
 	padding-right: 32px;
+	cursor: pointer;
 }
 
 .distance-field select {
@@ -355,12 +363,20 @@
 
 .select-chevron {
 	position: absolute;
+	width: 16px;
+	height: 16px;
 	right: 16px;
 	top: 50%;
 	pointer-events: none;
-	font-size: 22px;
-	line-height: 1;
+	object-fit: contain;
 	transform: translateY(-50%);
+	rotate: 0deg;
+	transition: rotate 180ms ease;
+}
+
+.distance-field:focus-within .select-chevron,
+.distance-field.is-open .select-chevron {
+	rotate: 180deg;
 }
 
 .opportunity-searchbar > .primary-link {
@@ -404,13 +420,10 @@
 	font-weight: 600;
 }
 
-.filter-bar-label svg {
+.filter-bar-label img {
 	width: 20px;
 	height: 20px;
-	fill: #e4e9ec;
-	stroke: #657079;
-	stroke-linejoin: round;
-	stroke-width: 1.6;
+	object-fit: contain;
 }
 
 .filter-chip {
@@ -441,14 +454,24 @@
 }
 
 .filter-icon {
-	color: #6a7378;
-	font-size: 14px;
+	width: 15px;
+	height: 15px;
+	flex: 0 0 auto;
+	object-fit: contain;
 }
 
 .filter-chevron {
+	width: 12px;
+	height: 12px;
+	flex: 0 0 auto;
 	margin-left: auto;
-	font-size: 17px;
-	line-height: 0.7;
+	object-fit: contain;
+	rotate: 0deg;
+	transition: rotate 180ms ease;
+}
+
+.filter-chip[open] .filter-chevron {
+	rotate: 180deg;
 }
 
 .filter-popover {
@@ -515,23 +538,25 @@
 }
 
 .results-heading .result-count {
-	display: grid;
-	width: 197.15px;
-	height: 54.82px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 160px;
+	height: 54px;
 	box-sizing: border-box;
-	place-items: center;
 	margin: 0;
-	padding: 0 12px;
+	padding: 0 22px;
 	border-radius: 999px;
-	background: #FBBC05;
-	color: #202124;
+	background: #f6bd1d;
+	color: #1d1d1d;
 	font-family: "Montserrat", sans-serif;
-	font-size: 16.21px;
-	font-weight: 500;
+	font-size: 16px;
+	font-weight: 700;
 	font-style: normal;
 	line-height: 1;
 	letter-spacing: 0;
 	text-align: center;
+	box-shadow: inset 0 0 0 1px rgba(19, 19, 19, 0.02);
 }
 
 .sample-data-note {
@@ -547,6 +572,7 @@
 }
 
 .opportunity-card {
+	position: relative;
 	display: grid;
 	grid-template-columns: 322px minmax(0, 1fr);
 	min-height: 287.21px;
@@ -589,6 +615,18 @@
 	text-decoration: none;
 }
 
+.opportunity-title-link::after {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	content: "";
+}
+
+.opportunity-title-link:focus-visible::after {
+	outline: 2px solid #2a9b73;
+	outline-offset: 3px;
+}
+
 .opportunity-card h2 {
 	margin: 0 0 3px;
 	font-size: 18px;
@@ -605,59 +643,82 @@
 }
 
 .bookmark-button {
+	position: relative;
+	z-index: 2;
 	display: grid;
-	width: 52px;
-	height: 52px;
+	width: 54px;
+	height: 54px;
 	flex: 0 0 auto;
 	place-items: center;
 	padding: 0;
 	border: 0;
 	border-radius: 50%;
-	background: #f0f1f1;
-	color: #68747b;
+	background: transparent;
+	overflow: hidden;
 	cursor: pointer;
+	transition: background-color 0.2s ease;
 }
 
-.bookmark-button svg {
+.bookmark-button:hover,
+.bookmark-button:focus-visible,
+.bookmark-button.is-saved {
+	background: #2a9b73;
+}
+
+.bookmark-button img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.bookmark-button:hover img,
+.bookmark-button:focus-visible img,
+.bookmark-button.is-saved img {
+	opacity: 0;
+}
+
+.bookmark-icon-active {
+	display: none;
+	position: absolute;
 	width: 24px;
 	height: 24px;
 	fill: none;
-	stroke: currentColor;
+	stroke: #fff;
 	stroke-linecap: round;
 	stroke-linejoin: round;
 	stroke-width: 1.8;
+	pointer-events: none;
 }
 
-.bookmark-button.is-saved {
-	background: #fff2cc;
-	color: #ac7c00;
+.bookmark-button:hover .bookmark-icon-active,
+.bookmark-button:focus-visible .bookmark-icon-active,
+.bookmark-button.is-saved .bookmark-icon-active {
+	display: block;
 }
 
-.bookmark-button.is-saved svg {
-	fill: #ffbd00;
-}
-
+/* ===== Cause badges (colors match Figma) ===== */
 .cause-badge {
 	display: inline-block;
 	margin-top: 8px;
 	padding: 5px 12px;
 	border-radius: 5px;
-	background: #30a958;
+	background: #30a958;   /* Environment: green */
 	color: #ffffff;
 	font-size: 12px;
 	font-weight: 700;
 }
 
 .cause-animal-welfare {
-	background: #923cff;
+	background: #923cff;   /* Animal Welfare: purple */
 }
 
 .cause-education {
-	background: #df8c25;
+	background: #287ec0;   /* Education: blue */
 }
 
 .cause-community {
-	background: #287ec0;
+	background: #df8c25;   /* Community Support: orange */
 }
 
 .opportunity-divider {
@@ -785,6 +846,95 @@
 	text-align: center;
 }
 
+.search-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	margin: 26px 14px 0 0;
+}
+
+.search-pagination > span,
+.search-pagination > button {
+	display: grid;
+	width: 40px;
+	height: 40px;
+	flex: 0 0 auto;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+.search-pagination-pages {
+	display: flex;
+	gap: 8px;
+}
+
+.search-pagination-pages > button {
+	display: grid;
+	width: 40px;
+	height: 40px;
+	flex: 0 0 auto;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	border-radius: 11px;
+	background: transparent;
+	cursor: pointer;
+}
+
+.search-pagination-pages > button:disabled {
+	cursor: default;
+}
+
+.search-pagination-pages img {
+	display: block;
+	width: 40px;
+	height: 40px;
+	object-fit: contain;
+}
+
+.pagination-page-label {
+	color: #24292e;
+	font-size: 15px;
+}
+
+.search-pagination-pages > button[aria-current="page"] {
+	border-radius: 11px;
+	transition: background-color 160ms ease;
+}
+
+.search-pagination-pages > button:hover:not(:disabled),
+.search-pagination-pages > button:focus-visible {
+	background: #f9bd2f;
+}
+
+.search-pagination-pages > button:hover:not(:disabled) img,
+.search-pagination-pages > button:focus-visible img {
+	mix-blend-mode: multiply;
+}
+
+.search-pagination button {
+	cursor: default;
+}
+
+.search-pagination .pagination-arrow img {
+	display: block;
+	width: 14px;
+	height: 14px;
+	object-fit: contain;
+	opacity: 0.45;
+}
+
+.search-pagination .pagination-previous img {
+	transform: rotate(-90deg);
+}
+
+.search-pagination .pagination-next img {
+	transform: rotate(90deg);
+}
+
 @media (max-width: 900px) {
 	.opportunity-searchbar {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 145px 96px;
@@ -874,4 +1024,207 @@
 	.results-heading {
 		margin-bottom: 18px;
 	}
+}
+
+
+/* ==========================================================
+   Checkbox filter dropdowns + location clear button
+   ========================================================== */
+
+/* Chip: gray fill while its panel is open, green outline once something is checked */
+.filter-chip[open] summary {
+	border-color: #d0d3d5;
+	background: #ececec;
+	color: #3a4145;
+}
+
+.filter-chip:has(.filter-option input:checked) summary {
+	border-color: #599879;
+	color: #2f6f4f;
+}
+
+/* Gray rounded panel */
+.filter-popover {
+	min-width: 190px;
+	padding: 14px 16px 12px;
+	border: 0;
+	border-radius: 14px;
+	background: #efefef;
+	box-shadow: 0 8px 20px rgba(32, 33, 36, 0.16);
+}
+
+/* Checkbox rows */
+.filter-option {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 7px 0;
+	color: #2b3033;
+	font-size: 14px;
+	line-height: 1.2;
+	cursor: pointer;
+}
+
+/* The native input stays in the DOM for keyboard + form use, but is visually hidden.
+   The longer selector overrides the generic `.filter-popover input` rule above it. */
+.filter-popover .filter-option input[type="checkbox"] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	opacity: 0;
+}
+
+.filter-checkbox {
+	display: block;
+	width: 20px;
+	height: 20px;
+	box-sizing: border-box;
+	flex: 0 0 auto;
+	border: 2px solid #8e9599;
+	border-radius: 5px;
+	background: #e1e1e1;
+	transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.filter-option input:checked + .filter-checkbox {
+	border-color: #599879;
+	background: #599879;
+}
+
+.filter-option input:checked + .filter-checkbox::after {
+	display: block;
+	width: 5px;
+	height: 10px;
+	margin: 1px auto 0;
+	border: solid #ffffff;
+	border-width: 0 2px 2px 0;
+	content: "";
+	transform: rotate(45deg);
+}
+
+.filter-option input:focus-visible + .filter-checkbox {
+	outline: 2px solid #4263eb;
+	outline-offset: 2px;
+}
+
+/* Reset / Select All links */
+.filter-actions {
+	display: flex;
+	gap: 22px;
+	margin-top: 6px;
+	padding-top: 4px;
+}
+
+.filter-actions button {
+	padding: 4px 0;
+	border: 0;
+	background: none;
+	color: #4263eb;
+	cursor: pointer;
+	font: inherit;
+	font-size: 14px;
+}
+
+.filter-actions button:hover,
+.filter-actions button:focus-visible {
+	text-decoration: underline;
+}
+
+/* X button inside the location field */
+.field-clear {
+	display: grid;
+	width: 28px;
+	height: 28px;
+	flex: 0 0 auto;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: #4b5358;
+	cursor: pointer;
+}
+
+.field-clear[hidden] {
+	display: none;
+}
+
+.field-clear svg {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-width: 2;
+}
+
+/* Hide the browser's built-in clear icon so there's only one X */
+.location-field input[type="search"]::-webkit-search-cancel-button {
+	display: none;
+	-webkit-appearance: none;
+}
+
+/* ==========================================================
+   OPPORTUNITY CARDS: POPPINS (matches Figma)
+   Figma's "line height 100%" on Poppins = the font's natural
+   height = 1.5 in CSS (e.g. 18px text -> 27px tall).
+   Must stay at the END of the file so it overrides earlier rules.
+   ========================================================== */
+
+.opportunity-card {
+	font-family: "Poppins", sans-serif;
+}
+
+/* Title: "Coastal Cleanup Drive" - Poppins Bold 700, 20px, -3% */
+.opportunity-card h2 {
+	margin: 0;
+	font-family: "Poppins", sans-serif;
+	font-weight: 700;
+	font-size: 20px;
+	line-height: 1.5;
+	letter-spacing: -0.03em;
+	color: #000000;
+}
+
+/* Organization: "Blue Shores Initiative" - Poppins Medium 500, 18px, -3% */
+.opportunity-card .opportunity-organization {
+	font-family: "Poppins", sans-serif;
+	font-weight: 500;
+	font-size: 18px;
+	line-height: 1.5;
+	letter-spacing: -0.03em;
+	color: #000000;
+}
+
+/* Category badge (Environment, Education...) - Poppins Medium 500, 13.54px, -3%, white */
+.opportunity-card .cause-badge {
+	padding: 2.5px 11px;
+	font-family: "Poppins", sans-serif;
+	font-weight: 500;
+	font-size: 13.54px;
+	line-height: 1.5;
+	letter-spacing: -0.03em;
+	color: #ffffff;
+}
+
+/* ----- Estimated from the screenshot: confirm in Figma's Typography panel ----- */
+
+/* Gray description box */
+.opportunity-card .opportunity-description {
+	font-family: "Poppins", sans-serif;
+	font-weight: 400;
+	font-size: 13px;
+	line-height: 1.3;
+}
+
+/* Chips (On-site, location, date, Good for..., One day) */
+.opportunity-card .meta-chip {
+	font-family: "Poppins", sans-serif;
+	font-weight: 400;
+	font-size: 12px;
+	line-height: 1;
 }

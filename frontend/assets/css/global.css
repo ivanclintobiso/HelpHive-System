@@ -1,3 +1,4 @@
+
 :root {
     --hive-green: #599879;
     --hive-green-dark: #356a54;
@@ -304,21 +305,47 @@ header nav a,
     transition: color 160ms ease, background-color 160ms ease;
 }
 
+.site-auth-links > a {
+    margin: -8px -12px;
+    padding: 8px 12px;
+    border-radius: 999px;
+}
+
+header nav a {
+    margin: -8px -12px;
+    padding: 8px 12px;
+    border-radius: 999px;
+}
+
 header nav a:hover,
-.site-auth-links > a:hover {
-    color: var(--hive-green-dark);
+header nav a:focus-visible,
+header nav a[aria-current="page"] {
+    background: #f0f1f1;
+    color: #000000;
+}
+
+.site-auth-links > a:hover,
+.site-auth-links > a:focus-visible {
+    background: #f0f1f1;
+    color: #000000;
 }
 
 .site-auth-links .signup-link {
-    padding: 11px 18px;
-    border-radius: 6px;
-    background: var(--hive-green);
-    color: #ffffff;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--hive-ink);
 }
 
 .site-auth-links .signup-link:hover {
-    background: var(--hive-green-dark);
-    color: #ffffff;
+    border-radius: 999px;
+    background: #f0f1f1;
+    color: #000000;
+}
+
+.site-auth-links .signup-link:focus-visible {
+    border-radius: 999px;
+    background: #f0f1f1;
+    color: #000000;
 }
 
 .login-modal {
@@ -342,7 +369,7 @@ header nav a:hover,
     position: relative;
     width: min(100%, 400px);
     margin: auto;
-    padding: 24px 32px 26px;
+    padding: 26px 32px 28px;
     border-radius: 22px;
     background: #ffffff;
     box-shadow: 0 18px 56px rgba(0, 0, 0, 0.24);
@@ -354,45 +381,33 @@ header nav a:hover,
     top: 14px;
     right: 16px;
     display: grid;
-    width: 24px;
+    width: 32px;
     aspect-ratio: 1;
     place-items: center;
-    border: 1px solid #829087;
-    border-radius: 50%;
-    color: #5d675f;
-    font-size: 18px;
-    line-height: 1;
     text-decoration: none;
+}
+
+.close-login img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .modal-brand {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    justify-content: center;
     margin-bottom: 12px;
     color: #202124;
     text-decoration: none;
 }
 
 .modal-brand img {
-    width: 48px;
-    height: 48px;
+    display: block;
+    width: min(190px, 100%);
+    height: auto;
     object-fit: contain;
-}
-
-.modal-brand span {
-    display: inline-flex;
-    font-size: 30px;
-    font-weight: 900;
-    line-height: 1;
-}
-
-.modal-brand strong:first-child {
-    color: #202124;
-}
-
-.modal-brand strong:last-child {
-    color: #f9bd2f;
 }
 
 .modal-divider {
@@ -404,7 +419,7 @@ header nav a:hover,
 .login-box h2 {
     margin: 0;
     color: #202124;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 800;
     letter-spacing: 0;
 }
@@ -412,7 +427,7 @@ header nav a:hover,
 .modal-switch-copy {
     margin: 3px 0 15px;
     color: #737b76;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .modal-switch-copy a,
@@ -430,7 +445,7 @@ header nav a:hover,
 
 .social-login-button {
     display: flex;
-    min-height: 42px;
+    min-height: 50px;
     align-items: center;
     justify-content: center;
     gap: 12px;
@@ -439,31 +454,36 @@ header nav a:hover,
     background: #f4f4f4;
     color: #606663;
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.login-submit:hover,
+.login-submit:focus-visible {
+    background: #171a1c;
+    color: #f7c848;
 }
 
 .social-login-button:disabled {
     opacity: 1;
+    pointer-events: auto;
 }
 
-.google-mark,
-.facebook-mark {
-    display: grid;
-    width: 21px;
-    aspect-ratio: 1;
-    place-items: center;
-    border-radius: 50%;
-    background: #ffffff;
-    color: #4285f4;
-    font-size: 16px;
-    font-weight: 900;
+.social-login-button:hover {
+    border-color: #599879;
+    background: #e9f1ed;
+    color: #202124;
+    box-shadow: 0 2px 6px rgba(32, 33, 36, 0.12);
 }
 
-.facebook-mark {
-    background: #1877f2;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    font-size: 17px;
+.social-login-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 auto;
+    object-fit: contain;
 }
 
 .modal-auth-form fieldset {
@@ -478,20 +498,20 @@ header nav a:hover,
     display: grid;
     gap: 5px;
     color: #48504b;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
 }
 
 .modal-auth-form input {
     width: 100%;
-    min-height: 42px;
+    min-height: 50px;
     padding: 9px 12px;
     border: 1px solid #aeb4b0;
     border-radius: 6px;
     background: #f6f6f6;
     color: #202124;
     font: inherit;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .modal-auth-form input::placeholder {
@@ -510,13 +530,13 @@ header nav a:hover,
 }
 
 .login-submit {
-    min-height: 42px;
+    min-height: 52px;
     border: 0;
     border-radius: 6px;
     background: #599879;
     color: #ffffff;
     font: inherit;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
 }
 
@@ -525,9 +545,29 @@ header nav a:hover,
 }
 
 .auth-modal-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.auth-modal-status.is-visible {
+    position: static;
+    width: auto;
+    height: auto;
     margin: 8px 0 0;
-    color: #777;
-    font-size: 10px;
+    overflow: visible;
+    color: #68716d;
+    font-size: 11px;
+    line-height: 1.4;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
 }
 
 .auth-modal-legal {

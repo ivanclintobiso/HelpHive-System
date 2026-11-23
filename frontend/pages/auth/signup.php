@@ -1,15 +1,14 @@
 <main class="auth-page content-page">
 	<section class="auth-panel" aria-labelledby="signup-title">
 		<a class="auth-brand" href="index.php" aria-label="HelpHive home">
-			<img src="frontend/assets/images/helphive_logo.png" alt="">
-			<span><strong>Help</strong><strong>Hive</strong></span>
+			<img src="frontend/assets/images/helphive_wordmark.png" alt="HelpHive">
 		</a>
 		<p class="page-eyebrow">Join the community</p>
 		<h1 id="signup-title">Create your account</h1>
 		<p class="auth-lead">Find meaningful ways to give back and keep track of your volunteer journey.</p>
 
 		<form class="auth-form">
-			<fieldset disabled>
+			<fieldset>
 				<div class="auth-name-fields">
 					<label>First Name<input name="first_name" autocomplete="given-name" required></label>
 					<label>Last Name<input name="last_name" autocomplete="family-name" required></label>

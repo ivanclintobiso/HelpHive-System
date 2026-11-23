@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo htmlspecialchars($pageTitle ?? 'HelpHive', ENT_QUOTES, 'UTF-8'); ?></title>
 
+    <!-- Styles (fonts first, so they start loading before everything else) -->
+    <link rel="stylesheet" href="frontend/assets/css/fonts.css">
     <link rel="stylesheet" href="frontend/assets/css/global.css">
     <?php if (!empty($pageStylesheet)): ?>
     <link rel="stylesheet" href="<?php echo htmlspecialchars($pageStylesheet, ENT_QUOTES, 'UTF-8'); ?>">
     <?php endif; ?>
-
 </head>
 <body>
 
@@ -32,26 +32,4 @@
 </header>
 
 <?php include 'frontend/pages/auth/login.php'; ?>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<script src="frontend/assets/js/account-forms.js" defer></script>

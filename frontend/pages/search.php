@@ -1,3 +1,4 @@
+
 <?php
 $causeOptions = [
 	'environment' => 'Environment & Nature',
@@ -10,6 +11,64 @@ if (!is_string($selectedCause) || !isset($causeOptions[$selectedCause])) {
 	$selectedCause = '';
 }
 
+// Checkbox filter groups. The array keys are the values the JS compares against
+// each card's data attributes, so keep them in sync with the $opportunities data.
+$filterGroups = [
+	'location_type' => [
+		'label' => 'Location Type',
+		'icon' => 'locationType.png',
+		'options' => ['in-person' => 'On-site', 'remote' => 'Remote'],
+	],
+	'cause' => [
+		'label' => 'Cause Areas',
+		'icon' => 'areas.png',
+		'options' => $causeOptions,
+	],
+	'good_for' => [
+		'label' => 'Good For',
+		'icon' => 'perPerson.png',
+		'options' => ['individuals' => 'Individuals', 'groups' => 'Groups'],
+	],
+	'duration' => [
+		'label' => 'Duration',
+		'icon' => 'duration.png',
+		'options' => ['short' => 'One day', 'ongoing' => 'Ongoing'],
+	],
+	'skill' => [
+		'label' => 'Skills',
+		'icon' => 'skills.png',
+		'options' => [
+			'teamwork' => 'Teamwork',
+			'cleanup' => 'Cleanup',
+			'reading' => 'Reading',
+			'tutoring' => 'Tutoring',
+			'writing' => 'Writing',
+		],
+	],
+];
+
+$renderFilterChip = function (string $name, array $group, array $selected = []): void {
+	$esc = static fn ($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+	?>
+			<details class="filter-chip" data-filter-chip>
+				<summary><img class="filter-icon" src="frontend/assets/images/<?php echo $esc($group['icon']); ?>" alt=""><?php echo $esc($group['label']); ?><img class="filter-chevron" src="frontend/assets/images/arrow.png" alt=""></summary>
+				<div class="filter-popover" role="group" aria-label="<?php echo $esc($group['label']); ?>">
+					<?php foreach ($group['options'] as $value => $label): ?>
+						<label class="filter-option">
+							<input type="checkbox" name="<?php echo $esc($name); ?>" value="<?php echo $esc($value); ?>"<?php echo in_array((string) $value, $selected, true) ? ' checked' : ''; ?>>
+							<span class="filter-checkbox" aria-hidden="true"></span>
+							<span><?php echo $esc($label); ?></span>
+						</label>
+					<?php endforeach; ?>
+					<div class="filter-actions">
+						<button type="button" data-filter-reset>Reset</button>
+						<button type="button" data-filter-select-all>Select All</button>
+					</div>
+				</div>
+			</details>
+	<?php
+};
+
 $opportunities = [
 	[
 		'id' => 'coastal-cleanup', 'title' => 'Coastal Cleanup Drive', 'organization' => 'Blue Shores Initiative',
@@ -17,7 +76,7 @@ $opportunities = [
 		'location' => 'Lapu-Lapu City', 'date' => '2026-12-05', 'date_label' => 'Sat, Dec 5, 2026', 'time' => '9:00 AM - 12:00 PM',
 		'duration' => 'short', 'duration_label' => '3 hours', 'skills' => 'outdoors cleanup teamwork', 'good_for' => 'individuals groups',
 		'good_for_label' => 'Good for groups', 'distance' => 8,
-		'image' => 'frontend/assets/images/environment&nature.png',
+		'image' => 'frontend/assets/images/coastal_cleanup.png',
 		'description' => 'Help clean the shoreline and protect marine ecosystems through a community coastal cleanup.',
 	],
 	[
@@ -26,7 +85,7 @@ $opportunities = [
 		'location' => 'Cebu City', 'date' => '2026-11-24', 'date_label' => 'Tue, Nov 24, 2026', 'time' => '10:00 AM - 1:00 PM',
 		'duration' => 'short', 'duration_label' => '3 hours', 'skills' => 'animal-care cleaning teamwork', 'good_for' => 'individuals',
 		'good_for_label' => 'Good for individuals', 'distance' => 5,
-		'image' => 'frontend/assets/images/animal_welfare.png',
+		'image' => 'frontend/assets/images/animal_shelter.png',
 		'description' => 'Help care for rescued animals by preparing food, cleaning their spaces, and spending time with them.',
 	],
 	[
@@ -35,7 +94,7 @@ $opportunities = [
 		'location' => 'Midtown Community Center', 'date' => '2026-11-28', 'date_label' => 'Sat, Nov 28, 2026', 'time' => '1:00 PM - 4:00 PM',
 		'duration' => 'short', 'duration_label' => '3 hours', 'skills' => 'conversation listening outreach', 'good_for' => 'individuals groups',
 		'good_for_label' => 'Good for individuals', 'distance' => 3,
-		'image' => 'frontend/assets/images/community_support.png',
+		'image' => 'frontend/assets/images/community_care.png',
 		'description' => 'Support older adults through friendly conversations, simple activities, and community outreach.',
 	],
 	[
@@ -44,7 +103,7 @@ $opportunities = [
 		'location' => 'Westside Library', 'date' => '2026-12-12', 'date_label' => 'Sat, Dec 12, 2026', 'time' => '10:00 AM - 12:00 PM',
 		'duration' => 'short', 'duration_label' => '2 hours', 'skills' => 'reading tutoring children', 'good_for' => 'individuals groups',
 		'good_for_label' => 'Good for groups', 'distance' => 6,
-		'image' => 'frontend/assets/images/education&youth.png',
+		'image' => 'frontend/assets/images/weekend_reading.png',
 		'description' => 'Help children build reading confidence through storytelling and reading sessions.',
 	],
 	[
@@ -53,7 +112,7 @@ $opportunities = [
 		'location' => 'Remote', 'date' => '2026-12-15', 'date_label' => 'Tue, Dec 15, 2026', 'time' => 'Flexible schedule',
 		'duration' => 'ongoing', 'duration_label' => 'Ongoing', 'skills' => 'writing design social-media', 'good_for' => 'individuals',
 		'good_for_label' => 'Good for individuals', 'distance' => 0,
-		'image' => 'frontend/assets/images/environment&nature.png',
+		'image' => 'frontend/assets/images/environmental_awareness.png',
 		'description' => 'Create digital awareness content about recycling, pollution, and environmental protection.',
 	],
 ];
@@ -67,11 +126,14 @@ $opportunities = [
 				<input id="search-term" name="keyword" type="search" placeholder="Search by keyword, skill, or interest">
 			</label>
 			<label class="search-field location-field" for="search-location">
-				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.1c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.3" /></svg>
+				<img src="frontend/assets/images/adress.png" alt="">
 				<input id="search-location" name="location" type="search" placeholder="Cebu, Philippines">
+				<button class="field-clear" type="button" data-clear-location aria-label="Clear location" hidden>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+				</button>
 			</label>
 			<label class="search-field distance-field" for="search-distance">
-				<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.7" /><circle cx="12" cy="12" r="1.2" /><path d="m18.2 5.8 2.2-2.2" /></svg>
+				<img src="frontend/assets/images/distance.png" alt="">
 				<select id="search-distance" name="distance" aria-label="Maximum distance">
 					<option value="">Distance</option>
 					<option value="5">Within 5 km</option>
@@ -79,37 +141,22 @@ $opportunities = [
 					<option value="25">Within 25 km</option>
 					<option value="50">Within 50 km</option>
 				</select>
-				<span class="select-chevron" aria-hidden="true">&#8964;</span>
+				<img class="select-chevron" src="frontend/assets/images/arrow.png" alt="">
 			</label>
 			<button class="primary-link" type="submit">Search</button>
 			</div>
 
 		<div class="filter-bar" aria-label="Opportunity filters">
-			<span class="filter-bar-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.2v5.1l-3.6 1.8v-6.9z" /></svg>Filters</span>
-			<details class="filter-chip">
-				<summary><span class="filter-icon">&#9678;</span>Location Type<span class="filter-chevron">&#8964;</span></summary>
-				<div class="filter-popover"><select name="location_type" aria-label="Location Type"><option value="">Any location</option><option value="in-person">On-site</option><option value="remote">Remote</option></select></div>
-			</details>
-			<details class="filter-chip">
-				<summary><span class="filter-icon">&#9670;</span>Cause Areas<span class="filter-chevron">&#8964;</span></summary>
-				<div class="filter-popover"><select name="cause" id="filter-cause" data-initial-value="<?php echo htmlspecialchars($selectedCause, ENT_QUOTES, 'UTF-8'); ?>"><option value="">All causes</option><?php foreach ($causeOptions as $value => $label): ?><option value="<?php echo htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); ?>"<?php echo $selectedCause === $value ? ' selected' : ''; ?>><?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?></option><?php endforeach; ?></select></div>
-			</details>
-			<details class="filter-chip">
-				<summary><span class="filter-icon">&#9786;</span>Good For<span class="filter-chevron">&#8964;</span></summary>
-				<div class="filter-popover"><select name="good_for" aria-label="Good For"><option value="">Anyone</option><option value="individuals">Individuals</option><option value="groups">Groups</option></select></div>
-			</details>
-			<details class="filter-chip">
-				<summary><span class="filter-icon">&#8987;</span>Duration<span class="filter-chevron">&#8964;</span></summary>
-				<div class="filter-popover"><select name="duration" aria-label="Duration"><option value="">Any duration</option><option value="short">One day</option><option value="ongoing">Ongoing</option></select></div>
-			</details>
-			<details class="filter-chip date-filter-chip">
-				<summary><span class="filter-icon">&#9635;</span>Date<span class="filter-chevron">&#8964;</span></summary>
+			<span class="filter-bar-label"><img src="frontend/assets/images/filter.png" alt="">Filters</span>
+			<?php $renderFilterChip('location_type', $filterGroups['location_type']); ?>
+			<?php $renderFilterChip('cause', $filterGroups['cause'], $selectedCause !== '' ? [$selectedCause] : []); ?>
+			<?php $renderFilterChip('good_for', $filterGroups['good_for']); ?>
+			<?php $renderFilterChip('duration', $filterGroups['duration']); ?>
+			<details class="filter-chip date-filter-chip" data-filter-chip>
+				<summary><img class="filter-icon" src="frontend/assets/images/date.png" alt="">Date<img class="filter-chevron" src="frontend/assets/images/arrow.png" alt=""></summary>
 				<div class="filter-popover date-filter-fields"><label>From<input name="date_from" type="date"></label><label>To<input name="date_to" type="date"></label></div>
 			</details>
-			<details class="filter-chip">
-				<summary><span class="filter-icon">&#10022;</span>Skills<span class="filter-chevron">&#8964;</span></summary>
-				<div class="filter-popover"><select name="skill" aria-label="Skills"><option value="">Any skill</option><option value="teamwork">Teamwork</option><option value="cleanup">Cleanup</option><option value="reading">Reading</option><option value="tutoring">Tutoring</option><option value="writing">Writing</option></select></div>
-			</details>
+			<?php $renderFilterChip('skill', $filterGroups['skill']); ?>
 			<button class="filter-clear" type="reset" aria-label="Clear all filters" title="Clear all filters">&times;</button>
 		</div>
 		</form>
@@ -117,7 +164,7 @@ $opportunities = [
 
 	<section class="search-results content-width" aria-label="Volunteer opportunities">
 		<div class="results-heading">
-			<p class="result-count"><span data-result-count><?php echo count($opportunities); ?></span> Opportunities</p>
+			<p class="result-count"><span data-result-count><?php echo count($opportunities); ?></span>&nbsp;Opportunities</p>
 		</div>
 		<div class="opportunity-list" data-opportunity-list>
 			<?php foreach ($opportunities as $opportunity): ?>
@@ -141,7 +188,8 @@ $opportunities = [
 								<p class="opportunity-organization"><?php echo htmlspecialchars($opportunity['organization'], ENT_QUOTES, 'UTF-8'); ?></p>
 							</div>
 							<button class="bookmark-button" type="button" data-bookmark-toggle data-opportunity-id="<?php echo htmlspecialchars($opportunity['id'], ENT_QUOTES, 'UTF-8'); ?>" data-opportunity-title="<?php echo htmlspecialchars($opportunity['title'], ENT_QUOTES, 'UTF-8'); ?>" aria-pressed="false" aria-label="Save <?php echo htmlspecialchars($opportunity['title'], ENT_QUOTES, 'UTF-8'); ?>" title="Save on this browser">
-								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11v16l-5.5-3.8-5.5 3.8z" /></svg>
+								<img src="frontend/assets/images/Bookmark.png" alt="">
+								<svg class="bookmark-icon-active" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.75h10A1.75 1.75 0 0 1 18.75 5.5V21L12 16.75 5.25 21V5.5A1.75 1.75 0 0 1 7 3.75Z" /></svg>
 							</button>
 						</div>
 						<span class="cause-badge cause-<?php echo htmlspecialchars($opportunity['cause'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(str_replace(' & Youth', '', str_replace(' & Nature', '', $opportunity['cause_label'])), ENT_QUOTES, 'UTF-8'); ?></span>
@@ -159,6 +207,11 @@ $opportunities = [
 			<?php endforeach; ?>
 		</div>
 		<p class="search-empty-state" data-empty-state hidden>No opportunities match these filters. Try broadening your search.</p>
+		<nav class="search-pagination" data-pagination aria-label="Opportunity result pages" hidden>
+			<button class="pagination-arrow pagination-previous" type="button" data-page-previous aria-label="Previous page" disabled><img src="frontend/assets/images/arrow.png" alt=""></button>
+			<div class="search-pagination-pages" data-page-buttons></div>
+			<button class="pagination-arrow pagination-next" type="button" data-page-next aria-label="Next page" disabled><img src="frontend/assets/images/arrow.png" alt=""></button>
+		</nav>
 	</section>
 </main>
 <script src="frontend/assets/js/search-filter.js" defer></script>

@@ -18,30 +18,16 @@
 .auth-brand {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
 	margin-bottom: 30px;
 	color: #202124;
 	text-decoration: none;
 }
 
 .auth-brand img {
-	width: 42px;
-	height: 42px;
+	display: block;
+	width: min(190px, 100%);
+	height: auto;
 	object-fit: contain;
-}
-
-.auth-brand span {
-	display: inline-flex;
-	font-size: 21px;
-	font-weight: 800;
-}
-
-.auth-brand strong:first-child {
-	color: #202124;
-}
-
-.auth-brand strong:last-child {
-	color: #d99a16;
 }
 
 .auth-panel h1 {
@@ -99,7 +85,7 @@
 	width: 100%;
 	margin-top: 4px;
 	border: 0;
-	cursor: not-allowed;
+	cursor: pointer;
 }
 
 .auth-status {

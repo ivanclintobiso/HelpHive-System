@@ -1,64 +1,91 @@
+
 <?php $showOrganizationForm = ($_GET['mode'] ?? '') === 'form'; ?>
 <?php if ($showOrganizationForm): ?>
 <main class="content-page organization-register-page">
-	<section class="organization-register-intro content-width">
-		<p class="page-eyebrow">Grow your community impact</p>
-		<h1>Register your organization</h1>
-		<p class="page-lead">Tell us about your organization so we can review your profile and help connect you with volunteers.</p>
-	</section>
-
-	<div class="organization-register-layout content-width">
+	<div class="organization-register-card">
 		<form class="organization-register-form">
-			<section class="organization-form-section" aria-labelledby="organization-details-title">
-				<h2 id="organization-details-title">Organization Details</h2>
-				<div class="organization-form-grid">
-					<label class="field-wide">Organization Name<input name="organization_name" required></label>
-					<label>Organization Type
-						<select name="organization_type" required>
-							<option value="">Select a type</option>
-							<option>Nonprofit</option>
-							<option>Community Group</option>
-							<option>School</option>
-							<option>Other</option>
-						</select>
-					</label>
-					<label>Email Address<input name="email" type="email" autocomplete="email" required></label>
-					<label>Contact Number<input name="contact_number" type="tel" autocomplete="tel" required></label>
-					<label>Location<input name="location" autocomplete="address-level2" required></label>
-					<label>Website<input name="website" type="url" placeholder="https://"></label>
-					<label class="field-wide">Organization Description<textarea name="description" rows="5" required></textarea></label>
-				</div>
-			</section>
+			<header class="organization-form-heading">
+				<h1>Register Your Organization</h1>
+				<p>Bring your organization to HelpHive and connect with volunteers who care about your cause.</p>
+			</header>
 
-			<section class="organization-form-section" aria-labelledby="organization-causes-title">
-				<h2 id="organization-causes-title">Cause Areas</h2>
-				<div class="cause-check-grid">
-					<label><input type="checkbox" name="causes[]" value="environment"> Environment &amp; Nature</label>
-					<label><input type="checkbox" name="causes[]" value="education"> Education &amp; Youth</label>
+			<section class="organization-form-section" aria-labelledby="organization-details-title">
+				<h2 id="organization-details-title">Organization Information</h2>
+				<p class="organization-section-description">Tell us about your organization and the work you do.</p>
+
+				<label class="organization-field-label" for="organization-logo">Organization Logo</label>
+				<label class="organization-upload" for="organization-logo">
+					<img src="frontend/assets/images/image.png" alt="">
+					<span>Upload an Opportunity Image</span>
+					<small>Choose an image from your device<br>JPG, PNG · Recommended: landscape image</small>
+					<input class="organization-upload-input" id="organization-logo" name="organization_image" type="file" accept="image/jpeg,image/png">
+				</label>
+
+				<label class="organization-field">Organization Name *
+					<input name="organization_name" placeholder="e.g. Green Future Initiative" required>
+				</label>
+
+				<fieldset class="organization-choice-group organization-type-group" aria-required="true">
+					<legend>Organization Type *</legend>
+					<label><input type="radio" name="organization_type" value="nonprofit" required> Nonprofit Organization</label>
+					<label><input type="radio" name="organization_type" value="community-group"> Community Group</label>
+					<label><input type="radio" name="organization_type" value="school"> School / Educational Institution</label>
+					<label><input type="radio" name="organization_type" value="government"> Government Organization</label>
+					<label><input type="radio" name="organization_type" value="other"> Other</label>
+				</fieldset>
+
+				<label class="organization-field">About Your Organization *
+					<textarea name="description" rows="4" placeholder="Describe your mission and how your organization helps the community." required></textarea>
+				</label>
+
+				<fieldset class="organization-choice-group organization-cause-group" aria-required="true">
+					<legend>Cause Area *</legend>
+					<label><input type="checkbox" name="causes[]" value="environment"> Environment</label>
+					<label><input type="checkbox" name="causes[]" value="education"> Education</label>
 					<label><input type="checkbox" name="causes[]" value="community"> Community Support</label>
 					<label><input type="checkbox" name="causes[]" value="animal-welfare"> Animal Welfare</label>
-				</div>
+				</fieldset>
 			</section>
 
-			<section class="organization-form-section" aria-labelledby="organization-files-title">
-				<h2 id="organization-files-title">Organization Materials</h2>
-				<div class="organization-form-grid">
-					<label>Logo or Organization Image<input type="file" name="organization_image" accept="image/*"></label>
-					<label>Supporting Documents<input type="file" name="supporting_documents" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"></label>
-				</div>
+			<section class="organization-form-section" aria-labelledby="organization-location-title">
+				<h2 id="organization-location-title">Location and Contact</h2>
+				<p class="organization-section-description">Help volunteers learn where you're based and how to reach you.</p>
+
+				<label class="organization-field">City / Province *
+					<input name="city_province" autocomplete="address-level2" placeholder="e.g. Cebu City, Cebu" required>
+				</label>
+				<label class="organization-field">Street Address
+					<input name="street_address" autocomplete="street-address" placeholder="Street, building, or office address (optional)">
+				</label>
+				<label class="organization-field">Organization Email *
+					<input name="email" type="email" autocomplete="email" placeholder="contact@organization.org" required>
+				</label>
+				<label class="organization-field">Contact Number
+					<input name="contact_number" type="tel" autocomplete="tel" placeholder="e.g. 09XX XXX XXXX">
+				</label>
+				<label class="organization-field">Website or Social Media Page
+					<input name="website" type="url" placeholder="https://... (optional)">
+				</label>
+			</section>
+
+			<section class="organization-form-section organization-representative-section" aria-labelledby="organization-representative-title">
+				<h2 id="organization-representative-title">Organization Representative</h2>
+				<p class="organization-section-description">Who will manage your organization's HelpHive account?</p>
+
+				<label class="organization-field">Contact Person's Full Name *
+					<input name="representative_name" autocomplete="name" placeholder="Enter full name" required>
+				</label>
+				<label class="organization-field">Position / Role *
+					<input name="representative_role" placeholder="e.g. Volunteer Coordinator" required>
+				</label>
 			</section>
 
 			<fieldset class="organization-submit-field" disabled>
-				<button class="primary-link" type="submit">Register Organization</button>
+				<button class="primary-link" type="submit">Submit Organization Registration</button>
 			</fieldset>
 			<p class="organization-form-status" role="status">Submission is unavailable until an organization registration handler is configured. New organizations are not automatically verified.</p>
+			<p class="organization-form-legal">By submitting, you agree to HelpHive’s <a href="index.php?page=terms">Terms of Use</a> and acknowledge its <a href="index.php?page=privacy">Privacy Policy</a>.</p>
 		</form>
-
-		<aside class="organization-review-note">
-			<span class="review-note-mark" aria-hidden="true">i</span>
-			<h2>Every organization is reviewed</h2>
-			<p>Submitted details are intended for review before an organization profile is approved. Approval and verification are separate from submitting this form.</p>
-		</aside>
 	</div>
 </main>
 <?php else: ?>
@@ -66,11 +93,11 @@
 	<section class="organization-landing-hero">
 		<div class="organization-hero-wrap">
 			<article class="organization-hero-card">
-				<img class="organization-hero-image" src="frontend/assets/images/community_support.png" alt="Community members working together">
+				<img class="organization-hero-image" src="frontend/assets/images/Rectangle.png" alt="Illustration of community members supporting one another">
 				<div class="organization-hero-copy">
 					<h1>Bring your cause to the Hive.</h1>
 					<p>Connect with passionate volunteers and turn your organization's mission into meaningful community action.</p>
-					<a class="organization-outline-link" href="index.php?page=organization-register&amp;mode=form">Register your organization <span aria-hidden="true">&#8594;</span></a>
+					<a class="organization-outline-link" href="index.php?page=organization-register&amp;mode=form">Register your organization <span class="point-arrow" aria-hidden="true"></span></a>
 				</div>
 			</article>
 		</div>
