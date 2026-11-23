@@ -5,8 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo htmlspecialchars($pageTitle ?? 'HelpHive', ENT_QUOTES, 'UTF-8'); ?></title>
 
-    <!-- Styles (fonts first, so they start loading before everything else) -->
-    <link rel="stylesheet" href="frontend/assets/css/fonts.css">
+    <!-- Fonts: Poppins + Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
     <link rel="stylesheet" href="frontend/assets/css/global.css">
     <?php if (!empty($pageStylesheet)): ?>
     <link rel="stylesheet" href="<?php echo htmlspecialchars($pageStylesheet, ENT_QUOTES, 'UTF-8'); ?>">
