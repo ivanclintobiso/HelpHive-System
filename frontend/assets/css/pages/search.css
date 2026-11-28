@@ -42,7 +42,8 @@
 }
 
 .input-box input::placeholder {
-    color: #777777;
+    color: #9a9a9a;
+    font-style: italic;
 }
 
 .field-icon {
@@ -523,4 +524,4 @@
         justify-content: center;
         flex-wrap: wrap;
     }
-}
+}

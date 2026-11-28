@@ -374,3 +374,31 @@
         text-align: center;
     }
 }
+
+
+.edit-input.input-error {
+    background-color: #fdf3f3;
+    border-color: #d9534f;
+}
+
+.edit-upload.input-error {
+    background-color: #fdf3f3;
+    border-color: #d9534f;
+}
+
+.edit-options.input-error {
+    padding: 12px 12px 12px 25px;
+    background-color: #fdf3f3;
+    border: 1px solid #d9534f;
+    border-radius: 10px;
+}
+
+.field-error {
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: #b02a2a;
+}
+
+.field-error:empty {
+    display: none;
+}

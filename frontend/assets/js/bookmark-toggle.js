@@ -1,3 +1,31 @@
+var savedToast = document.getElementById("saved-toast-overlay");
+var savedToastTimer = null;
+
+
+function hideSavedToast() {
+    if (savedToast) {
+        savedToast.classList.remove("open");
+    }
+}
+
+
+function showSavedToast() {
+    if (!savedToast) {
+        return;
+    }
+
+    savedToast.classList.add("open");
+
+    clearTimeout(savedToastTimer);
+    savedToastTimer = setTimeout(hideSavedToast, 2000);
+}
+
+
+if (savedToast) {
+    savedToast.addEventListener("click", hideSavedToast);
+}
+
+
 function showBookmark(button, isSaved) {
     if (isSaved) {
         button.classList.add("saved");
@@ -34,6 +62,7 @@ function sendBookmarkRequest(button) {
 
             if (data.status == "saved") {
                 showBookmark(button, true);
+                showSavedToast();
             }
 
             if (data.status == "removed") {

@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
 
 include __DIR__ . "/../settings/connection-with-test-mode.php";
@@ -20,4 +21,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 
 header("Location: " . BASE_URL . "/frontend/pages/volunteer/account-settings.php");
-exit;
+exit;

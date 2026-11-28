@@ -86,4 +86,4 @@ function removeSavedOpportunity($connection, $userId, $opportunityId) {
     $statement->bind_param("ii", $userId, $opportunityId);
 
     return $statement->execute();
-}
+}

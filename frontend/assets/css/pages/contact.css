@@ -83,7 +83,8 @@ body {
 }
 
 .contact-input::placeholder {
-    color: #888888;
+    color: #9a9a9a;
+    font-style: italic;
 }
 
 .contact-input:focus {

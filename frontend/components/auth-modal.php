@@ -24,6 +24,17 @@ if ($openCard == "" && isset($_GET["auth"])) {
     }
 }
 
+$loginErrors = [];
+$signupErrors = [];
+
+if ($openCard == "login") {
+    $loginErrors = $authErrors;
+}
+
+if ($openCard == "signup") {
+    $signupErrors = $authErrors;
+}
+
 $oldFirstName = "";
 if (isset($authOld["first_name"])) {
     $oldFirstName = htmlspecialchars($authOld["first_name"]);
@@ -87,26 +98,19 @@ if (isset($afterLoginPath)) {
 
         <hr class="auth-line">
 
-        <form method="post" action="<?php echo BASE_URL; ?>/backend/form-actions/login-action.php" class="auth-form">
+        <form method="post" action="<?php echo BASE_URL; ?>/backend/form-actions/login-action.php" class="auth-form" novalidate>
 
             <input type="hidden" name="return_url" value="<?php echo htmlspecialchars($returnUrl); ?>">
-
-            <?php if ($openCard == "login" && count($authErrors) > 0) { ?>
-                <div class="auth-errors">
-                    <?php foreach ($authErrors as $error) { ?>
-                        <p><?php echo htmlspecialchars($error); ?></p>
-                    <?php } ?>
-                </div>
-            <?php } ?>
 
             <div class="auth-field">
                 <label for="login-email" class="auth-label">Email Address</label>
                 <input type="email"
                        id="login-email"
                        name="email"
-                       class="auth-input"
+                       class="auth-input <?php if (isset($loginErrors["email"])) { echo "input-error"; } ?>"
                        placeholder="Enter your email"
                        value="<?php echo $oldEmail; ?>">
+                <p class="field-error"><?php if (isset($loginErrors["email"])) { echo htmlspecialchars($loginErrors["email"]); } ?></p>
             </div>
 
             <div class="auth-field">
@@ -114,8 +118,9 @@ if (isset($afterLoginPath)) {
                 <input type="password"
                        id="login-password"
                        name="password"
-                       class="auth-input"
+                       class="auth-input <?php if (isset($loginErrors["password"])) { echo "input-error"; } ?>"
                        placeholder="Enter your password">
+                <p class="field-error"><?php if (isset($loginErrors["password"])) { echo htmlspecialchars($loginErrors["password"]); } ?></p>
             </div>
 
             <a href="<?php echo BASE_URL; ?>/frontend/pages/contact.php" class="forgot-link">Forgot Password?</a>
@@ -162,17 +167,9 @@ if (isset($afterLoginPath)) {
 
         <hr class="auth-line">
 
-        <form method="post" action="<?php echo BASE_URL; ?>/backend/form-actions/signup-action.php" class="auth-form">
+        <form method="post" action="<?php echo BASE_URL; ?>/backend/form-actions/signup-action.php" class="auth-form" novalidate>
 
             <input type="hidden" name="return_url" value="<?php echo htmlspecialchars($returnUrl); ?>">
-
-            <?php if ($openCard == "signup" && count($authErrors) > 0) { ?>
-                <div class="auth-errors">
-                    <?php foreach ($authErrors as $error) { ?>
-                        <p><?php echo htmlspecialchars($error); ?></p>
-                    <?php } ?>
-                </div>
-            <?php } ?>
 
             <div class="auth-row">
                 <div class="auth-field">
@@ -180,9 +177,10 @@ if (isset($afterLoginPath)) {
                     <input type="text"
                            id="signup-first-name"
                            name="first_name"
-                           class="auth-input"
-                           placeholder="John"
+                           class="auth-input <?php if (isset($signupErrors["first_name"])) { echo "input-error"; } ?>"
+                           placeholder="Enter your first name"
                            value="<?php echo $oldFirstName; ?>">
+                    <p class="field-error"><?php if (isset($signupErrors["first_name"])) { echo htmlspecialchars($signupErrors["first_name"]); } ?></p>
                 </div>
 
                 <div class="auth-field">
@@ -190,9 +188,10 @@ if (isset($afterLoginPath)) {
                     <input type="text"
                            id="signup-last-name"
                            name="last_name"
-                           class="auth-input"
-                           placeholder="Smith"
+                           class="auth-input <?php if (isset($signupErrors["last_name"])) { echo "input-error"; } ?>"
+                           placeholder="Enter your last name"
                            value="<?php echo $oldLastName; ?>">
+                    <p class="field-error"><?php if (isset($signupErrors["last_name"])) { echo htmlspecialchars($signupErrors["last_name"]); } ?></p>
                 </div>
             </div>
 
@@ -201,9 +200,10 @@ if (isset($afterLoginPath)) {
                 <input type="email"
                        id="signup-email"
                        name="email"
-                       class="auth-input"
+                       class="auth-input <?php if (isset($signupErrors["email"])) { echo "input-error"; } ?>"
                        placeholder="Enter your email"
                        value="<?php echo $oldEmail; ?>">
+                <p class="field-error"><?php if (isset($signupErrors["email"])) { echo htmlspecialchars($signupErrors["email"]); } ?></p>
             </div>
 
             <div class="auth-field">
@@ -211,8 +211,9 @@ if (isset($afterLoginPath)) {
                 <input type="password"
                        id="signup-password"
                        name="password"
-                       class="auth-input"
+                       class="auth-input <?php if (isset($signupErrors["password"])) { echo "input-error"; } ?>"
                        placeholder="Enter your password">
+                <p class="field-error"><?php if (isset($signupErrors["password"])) { echo htmlspecialchars($signupErrors["password"]); } ?></p>
             </div>
 
             <div class="auth-field">
@@ -221,7 +222,7 @@ if (isset($afterLoginPath)) {
                        id="signup-location"
                        name="location"
                        class="auth-input"
-                       placeholder="Manila, Metro Manila, Philippines"
+                       placeholder="Enter your city and province"
                        value="<?php echo $oldLocation; ?>">
             </div>
 
@@ -240,4 +241,4 @@ if (isset($afterLoginPath)) {
 
 </div>
 
-<script src="<?php echo BASE_URL; ?>/frontend/assets/js/auth-modal.js"></script>
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/auth-modal.js"></script>

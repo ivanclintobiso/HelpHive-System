@@ -182,4 +182,4 @@ function updateEmailNotifications($connection, $userId, $isOn) {
     $statement->bind_param("ii", $isOn, $userId);
 
     return $statement->execute();
-}
+}

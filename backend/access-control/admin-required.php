@@ -182,4 +182,4 @@ function notifyUser($connection, $userId, $type, $title, $message) {
     }
 
     createNotification($connection, $userId, $type, substr($title, 0, 150), substr($message, 0, 255));
-}
+}

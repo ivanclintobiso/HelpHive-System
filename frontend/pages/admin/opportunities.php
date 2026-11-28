@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../../backend/settings/error-handler.php";
 $pageTitle = "Opportunities";
 $pageSubtitle = "All opportunities on HelpHive. Remove one that should not be there.";
 $pageCss = "admin";
@@ -134,4 +135,4 @@ include __DIR__ . "/../../components/admin-top.php";
 
 </section>
 
-<?php include __DIR__ . "/../../components/admin-bottom.php"; ?>
+<?php include __DIR__ . "/../../components/admin-bottom.php"; ?>

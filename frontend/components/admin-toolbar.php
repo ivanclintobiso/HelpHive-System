@@ -36,4 +36,4 @@ if (!isset($filterValue)) {
         </select>
     <?php } ?>
 
-</form>
+</form>

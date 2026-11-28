@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
 
 include __DIR__ . "/../settings/app-settings.php";
@@ -78,68 +79,90 @@ $old = [
 $errors = [];
 
 if ($organizationName == "") {
-    $errors[] = "Organization name is required.";
+    $errors["organization_name"] = "Organization name is required.";
 }
 
 if (!in_array($organizationType, $organizationTypes)) {
-    $errors[] = "Please choose an organization type.";
+    $errors["organization_type"] = "Please choose an organization type.";
 }
 
 if ($about == "") {
-    $errors[] = "Please tell us about your organization.";
+    $errors["about"] = "Please tell us about your organization.";
 }
 
 if (count($causeAreas) == 0) {
-    $errors[] = "Please select at least one cause area.";
+    $errors["cause_areas"] = "Please select at least one cause area.";
 }
 
 foreach ($causeAreas as $cause) {
     if (!in_array($cause, $validCauses)) {
-        $errors[] = "One of the selected cause areas is not valid.";
+        $errors["cause_areas"] = "One of the selected cause areas is not valid.";
         break;
     }
 }
 
 if ($cityProvince == "") {
-    $errors[] = "City / Province is required.";
+    $errors["city_province"] = "City / Province is required.";
 }
 
 if ($email == "") {
-    $errors[] = "Organization email is required.";
+    $errors["email"] = "Organization email is required.";
 } else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $errors[] = "Please enter a valid organization email.";
+    $errors["email"] = "Please enter a valid organization email.";
 }
 
-if ($website != "" && !filter_var($website, FILTER_VALIDATE_URL)) {
-    $errors[] = "Please enter a valid website link, for example https://example.org.";
+if ($streetAddress == "") {
+    $errors["street_address"] = "Street address is required.";
+}
+
+if ($contactNumber == "") {
+    $errors["contact_number"] = "Contact number is required.";
+} else {
+    $digitsOnly = preg_replace("/[^0-9]/", "", $contactNumber);
+
+    if (preg_match('/[^0-9+() -]/', $contactNumber)) {
+        $errors["contact_number"] = "Contact number can only have numbers, spaces, +, - and ( ).";
+    } else if (strlen($digitsOnly) < 7 || strlen($digitsOnly) > 15) {
+        $errors["contact_number"] = "Please enter a valid contact number.";
+    }
+}
+
+if ($website == "") {
+    $errors["website"] = "Website or social media page is required.";
+} else if (!filter_var($website, FILTER_VALIDATE_URL)) {
+    $errors["website"] = "Please enter a valid website link, for example https://example.org.";
 }
 
 if ($contactName == "") {
-    $errors[] = "Contact person's full name is required.";
+    $errors["contact_name"] = "Contact person's full name is required.";
 }
 
 if ($position == "") {
-    $errors[] = "Position / Role is required.";
+    $errors["position"] = "Position / Role is required.";
 }
 
 
 $hasLogo = false;
 $logoExtension = "";
 
+if (!isset($_FILES["logo"]) || $_FILES["logo"]["error"] == UPLOAD_ERR_NO_FILE) {
+    $errors["logo"] = "Please upload your organization logo.";
+}
+
 if (isset($_FILES["logo"]) && $_FILES["logo"]["error"] != UPLOAD_ERR_NO_FILE) {
 
     if ($_FILES["logo"]["error"] != UPLOAD_ERR_OK) {
-        $errors[] = "The logo could not be uploaded. Please try again.";
+        $errors["logo"] = "The logo could not be uploaded. Please try again.";
     } else {
         $hasLogo = true;
         $logoExtension = strtolower(pathinfo($_FILES["logo"]["name"], PATHINFO_EXTENSION));
 
         if ($logoExtension != "jpg" && $logoExtension != "jpeg" && $logoExtension != "png") {
-            $errors[] = "The logo must be a JPG or PNG image.";
+            $errors["logo"] = "The logo must be a JPG or PNG image.";
         }
 
         if ($_FILES["logo"]["size"] > 2 * 1024 * 1024) {
-            $errors[] = "The logo must be 2 MB or smaller.";
+            $errors["logo"] = "The logo must be 2 MB or smaller.";
         }
     }
 }
@@ -193,8 +216,8 @@ if ($isSaved) {
     exit;
 }
 
-$_SESSION["organization_errors"] = ["Something went wrong while saving. Please try again."];
+$_SESSION["organization_errors"] = ["general" => "Something went wrong while saving. Please try again."];
 $_SESSION["organization_old"] = $old;
 
 header("Location: " . $registerPage);
-exit;
+exit;

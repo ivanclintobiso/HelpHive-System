@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../../backend/settings/error-handler.php";
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -178,18 +179,18 @@ include __DIR__ . "/../../components/header.php";
                                    id="email"
                                    name="email"
                                    class="form-input"
-                                   placeholder="johnSmith@example.com"
+                                   placeholder="Enter your email address"
                                    value="<?php echo safe($email); ?>"
                                    readonly>
                         </div>
 
                         <div class="form-group">
-                            <label for="contact-number" class="form-label">Contact Number</label>
+                            <label for="contact-number" class="form-label">Contact Number*</label>
                             <input type="text"
                                    id="contact-number"
                                    name="contact_number"
                                    class="form-input <?php echo errorClass($errors, "contact_number"); ?>"
-                                   placeholder="+63 8XX XXX XXXX"
+                                   placeholder="Enter your contact number"
                                    value="<?php echo safe($contactNumber); ?>">
                             <p class="field-error" id="contact_number-error"><?php echo errorText($errors, "contact_number"); ?></p>
                         </div>
@@ -208,7 +209,7 @@ include __DIR__ . "/../../components/header.php";
                         </div>
 
                         <div class="form-group">
-                            <label for="notes" class="form-label">Is there anything you want to ask or tell us?</label>
+                            <label for="notes" class="form-label">Is there anything you want to ask or tell us?*</label>
                             <textarea id="notes"
                                       name="notes"
                                       class="form-input form-textarea <?php echo errorClass($errors, "notes"); ?>"

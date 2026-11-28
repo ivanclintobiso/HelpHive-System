@@ -1,5 +1,6 @@
 var imageInput = document.getElementById("image-input");
 var uploadTitle = document.getElementById("upload-title");
+var uploadBox = document.querySelector(".upload-box");
 
 
 imageInput.addEventListener("change", function () {
@@ -18,6 +19,7 @@ imageInput.addEventListener("change", function () {
     }
 
     uploadTitle.textContent = file.name;
+    uploadBox.classList.remove("input-error");
 });
 
 var popupOverlay = document.getElementById("popup-overlay");
@@ -45,4 +47,4 @@ if (publishedToast) {
     setTimeout(function () {
         window.location.href = publishedToast.dataset.redirect;
     }, 3000);
-}
+}

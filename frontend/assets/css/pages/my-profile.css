@@ -31,6 +31,29 @@
     margin-left: 18px;
 }
 
+.profile-avatar.input-error {
+    border: 3px solid #d9534f;
+}
+
+.field-input.input-error {
+    background-color: #fdf3f3;
+    border-color: #d9534f;
+}
+
+.profile-form.editing .field-input.input-error {
+    background-color: #fdf3f3;
+}
+
+.field-error {
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: #b02a2a;
+}
+
+.field-error:empty {
+    display: none;
+}
+
 
 .profile-card {
     margin-top: 20px;
@@ -253,7 +276,8 @@
 }
 
 .profile-form.editing .field-input::placeholder {
-    color: #888888;
+    color: #9a9a9a;
+    font-style: italic;
 }
 
 .profile-form.editing .field-pencil {
@@ -430,4 +454,4 @@
 
 .photo-input {
     display: none;
-}
+}

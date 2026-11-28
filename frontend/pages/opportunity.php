@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -6,7 +7,7 @@ if (session_status() == PHP_SESSION_NONE) {
 $pageTitle = "Opportunity Details";
 $pageCss = "opportunity";
 
-include __DIR__ . "/../../backend/settings/connection-with-test-mode.php";
+include __DIR__ . "/../../backend/settings/guest-connection.php";
 include __DIR__ . "/../../backend/database-queries/opportunity-queries.php";
 include __DIR__ . "/../../backend/database-queries/user-queries.php";
 include __DIR__ . "/../../backend/settings/search-form-data.php";
@@ -29,9 +30,6 @@ if ($isLoggedIn) {
     $savedIds = getSavedOpportunityIds($connection, $_SESSION["user_id"]);
 }
 ?>
-
-<?php include __DIR__ . "/../components/search-form.php"; ?>
-
 
 <main class="details-section">
 
@@ -232,8 +230,8 @@ if ($isLoggedIn) {
 </main>
 
 <?php include __DIR__ . "/../components/unsave-modal.php"; ?>
+<?php include __DIR__ . "/../components/saved-toast.php"; ?>
 
-<script src="<?php echo BASE_URL; ?>/frontend/assets/js/search-filter.js"></script>
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/unsave-modal.js"></script>
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/bookmark-toggle.js"></script>
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/opportunity.js"></script>

@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../../backend/settings/error-handler.php";
 session_start();
 
 if (!isset($_SESSION["user_id"])) {
@@ -216,4 +217,4 @@ include __DIR__ . "/../../components/header.php";
 
 </div>
 
-<?php include __DIR__ . "/../../components/footer.php"; ?>
+<?php include __DIR__ . "/../../components/footer.php"; ?>

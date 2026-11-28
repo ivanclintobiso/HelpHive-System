@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
 
 include __DIR__ . "/../settings/app-settings.php";
@@ -64,7 +65,9 @@ if ($existingApplication != null) {
 
 $errors = [];
 
-if ($contactNumber != "") {
+if ($contactNumber == "") {
+    $errors["contact_number"] = "Please enter your contact number.";
+} else {
     $digitsOnly = preg_replace("/[^0-9]/", "", $contactNumber);
 
     if (preg_match('/[^0-9+() -]/', $contactNumber)) {
@@ -82,7 +85,9 @@ if ($reason == "") {
     $errors["reason"] = "Please keep this under 500 characters.";
 }
 
-if (strlen($notes) > 500) {
+if ($notes == "") {
+    $errors["notes"] = "Please write a question or message for the organizer.";
+} else if (strlen($notes) > 500) {
     $errors["notes"] = "Please keep this under 500 characters.";
 }
 

@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
 
 include __DIR__ . "/../settings/app-settings.php";
@@ -67,11 +68,13 @@ $password = getPostPassword();
 $errors = [];
 
 if ($email == "") {
-    $errors[] = "Please enter your email.";
+    $errors["email"] = "Please enter your email.";
+} else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors["email"] = "Please enter a valid email address.";
 }
 
 if ($password == "") {
-    $errors[] = "Please enter your password.";
+    $errors["password"] = "Please enter your password.";
 }
 
 $user = null;
@@ -86,7 +89,7 @@ if (count($errors) == 0) {
         if ($password == TEST_ACCOUNT_PASSWORD) {
             $isTestAccount = true;
         } else {
-            $errors[] = "Incorrect password. Please try again.";
+            $errors["password"] = "Incorrect password. Please try again.";
         }
 
     } else if (TEST_ACCOUNT_ENABLED && strtolower($email) == TEST_BANNED_EMAIL) {
@@ -94,7 +97,7 @@ if (count($errors) == 0) {
         if ($password == TEST_BANNED_PASSWORD) {
             $isTestBanned = true;
         } else {
-            $errors[] = "Incorrect password. Please try again.";
+            $errors["password"] = "Incorrect password. Please try again.";
         }
 
     } else if (TEST_ACCOUNT_ENABLED && strtolower($email) == TEST_ADMIN_EMAIL) {
@@ -102,20 +105,25 @@ if (count($errors) == 0) {
         if ($password == TEST_ADMIN_PASSWORD) {
             $isTestAdmin = true;
         } else {
-            $errors[] = "Incorrect password. Please try again.";
+            $errors["password"] = "Incorrect password. Please try again.";
         }
 
     } else {
 
+        $keepGoingOnFailure = true;
         include __DIR__ . "/../settings/database-connection.php";
         include_once __DIR__ . "/../database-queries/user-queries.php";
 
-        $user = getUserByEmail($connection, $email);
+        if ($connectionFailed) {
+            $errors["email"] = "We could not reach the database right now. Please try again later.";
+        } else {
+            $user = getUserByEmail($connection, $email);
 
-        if ($user == null) {
-            $errors[] = "No account was found with that email.";
-        } else if (!password_verify($password, $user["password"])) {
-            $errors[] = "Incorrect password. Please try again.";
+            if ($user == null) {
+                $errors["email"] = "No account was found with that email.";
+            } else if (!password_verify($password, $user["password"])) {
+                $errors["password"] = "Incorrect password. Please try again.";
+            }
         }
 
     }
@@ -186,4 +194,4 @@ if ($user["role"] == "admin") {
 }
 
 header("Location: " . $returnUrl);
-exit;
+exit;

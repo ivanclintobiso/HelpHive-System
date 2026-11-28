@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
 
 $pageTitle = "Contact Us";
@@ -128,4 +129,4 @@ if ($isLoggedIn) {
 
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/contact.js"></script>
 
-<?php include __DIR__ . "/../components/footer-simple.php"; ?>
+<?php include __DIR__ . "/../components/footer-simple.php"; ?>

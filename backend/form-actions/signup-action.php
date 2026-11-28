@@ -1,8 +1,8 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
 
 include __DIR__ . "/../settings/app-settings.php";
-include __DIR__ . "/../settings/database-connection.php";
 include __DIR__ . "/../database-queries/user-queries.php";
 
 $homePage = BASE_URL . "/frontend/pages/home.php";
@@ -71,32 +71,43 @@ $location = getPostText("location");
 $errors = [];
 
 if ($firstName == "") {
-    $errors[] = "Please enter your first name.";
+    $errors["first_name"] = "Please enter your first name.";
 }
 
 if ($lastName == "") {
-    $errors[] = "Please enter your last name.";
+    $errors["last_name"] = "Please enter your last name.";
 }
 
 if ($email == "") {
-    $errors[] = "Please enter your email.";
+    $errors["email"] = "Please enter your email.";
 } else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $errors[] = "Please enter a valid email address.";
+    $errors["email"] = "Please enter a valid email address.";
 }
 
 if ($password == "") {
-    $errors[] = "Please enter your password.";
+    $errors["password"] = "Please enter your password.";
 } else if (strlen($password) < 8) {
-    $errors[] = "Your password must be at least 8 characters.";
+    $errors["password"] = "Your password must be at least 8 characters.";
 }
+
+
+$connection = null;
 
 if (count($errors) == 0) {
-    $existingUser = getUserByEmail($connection, $email);
+    $keepGoingOnFailure = true;
+    include __DIR__ . "/../settings/database-connection.php";
 
-    if ($existingUser != null) {
-        $errors[] = "This email is already registered. Please log in instead.";
+    if ($connectionFailed) {
+        $errors["email"] = "We could not reach the database right now. Please try again later.";
+    } else {
+        $existingUser = getUserByEmail($connection, $email);
+
+        if ($existingUser != null) {
+            $errors["email"] = "This email is already registered. Please log in instead.";
+        }
     }
 }
+
 
 if (count($errors) > 0) {
     $_SESSION["auth_errors"] = $errors;
@@ -112,6 +123,7 @@ if (count($errors) > 0) {
     exit;
 }
 
+
 $user = [
     "first_name" => $firstName,
     "last_name" => $lastName,
@@ -123,10 +135,25 @@ $user = [
 
 $userId = saveUser($connection, $user);
 
+if ($userId == 0) {
+    $_SESSION["auth_errors"] = ["email" => "We could not create your account. Please try again."];
+    $_SESSION["auth_old"] = [
+        "first_name" => $firstName,
+        "last_name" => $lastName,
+        "email" => $email,
+        "location" => $location
+    ];
+    $_SESSION["auth_mode"] = "signup";
+
+    header("Location: " . $returnUrl);
+    exit;
+}
+
 session_regenerate_id(true);
 
 $_SESSION["user_id"] = $userId;
 $_SESSION["user_name"] = $firstName;
+$_SESSION["role"] = "volunteer";
 $_SESSION["profile_image"] = $user["profile_image"];
 
 header("Location: " . $returnUrl);

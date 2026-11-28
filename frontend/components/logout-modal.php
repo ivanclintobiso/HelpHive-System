@@ -14,4 +14,4 @@
 
 </div>
 
-<script src="<?php echo BASE_URL; ?>/frontend/assets/js/logout-modal.js"></script>
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/logout-modal.js"></script>

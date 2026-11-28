@@ -83,4 +83,4 @@ function getSidebarClass($pageName, $currentPage) {
         <span>Log Out</span>
     </a>
 
-</aside>
+</aside>

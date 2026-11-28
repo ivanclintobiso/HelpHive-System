@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
 
 if (!isset($_SESSION["contact_sent"])) {
@@ -57,4 +58,4 @@ include __DIR__ . "/../components/header.php";
 
 </main>
 
-<?php include __DIR__ . "/../components/footer-simple.php"; ?>
+<?php include __DIR__ . "/../components/footer-simple.php"; ?>

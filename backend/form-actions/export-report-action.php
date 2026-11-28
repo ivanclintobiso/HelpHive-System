@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 include __DIR__ . "/../access-control/organization-required.php";
 
 
@@ -42,4 +43,4 @@ foreach ($reportOpportunities as $opportunity) {
     ]);
 }
 
-fclose($output);
+fclose($output);

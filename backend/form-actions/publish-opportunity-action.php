@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 include __DIR__ . "/../access-control/organization-required.php";
 include __DIR__ . "/../database-queries/notification-queries.php";
 
@@ -115,82 +116,98 @@ $instructions = getPostText("instructions");
 $errors = [];
 
 if ($title == "") {
-    $errors[] = "Please enter the opportunity title.";
+    $errors["title"] = "Please enter the opportunity title.";
 }
 
 if (strlen($title) > 150) {
-    $errors[] = "The title must be 150 characters or less.";
+    $errors["title"] = "The title must be 150 characters or less.";
 }
 
 foreach ($causes as $cause) {
     if (!isset($causeOptions[$cause])) {
-        $errors[] = "One of the selected cause areas is not valid.";
+        $errors["cause"] = "One of the selected cause areas is not valid.";
     }
 }
 
 foreach ($goodFor as $value) {
     if (!in_array($value, $validGoodFor)) {
-        $errors[] = "One of the selected Good For options is not valid.";
+        $errors["good_for"] = "One of the selected Good For options is not valid.";
     }
 }
 
 if ($duration != "" && !in_array($duration, $validDurations)) {
-    $errors[] = "Please choose a valid duration.";
+    $errors["duration"] = "Please choose a valid duration.";
 }
 
 if ($locationType != "" && !in_array($locationType, $locationTypes)) {
-    $errors[] = "Please choose a valid location type.";
+    $errors["location_type"] = "Please choose a valid location type.";
 }
 
 if (strlen($shortDescription) > 255) {
-    $errors[] = "The short description must be 255 characters or less.";
+    $errors["short_description"] = "The short description must be 255 characters or less.";
 }
 
 if ($status == "published") {
     if (count($causes) == 0) {
-        $errors[] = "Please choose at least one cause area.";
+        $errors["cause"] = "Please choose at least one cause area.";
     }
 
     if ($shortDescription == "") {
-        $errors[] = "Please enter a short description.";
+        $errors["short_description"] = "Please enter a short description.";
     }
 
     if ($about == "") {
-        $errors[] = "Please tell volunteers about this opportunity.";
+        $errors["about"] = "Please tell volunteers about this opportunity.";
     }
 
     if ($whatYoullDo == "") {
-        $errors[] = "Please list what volunteers will do.";
+        $errors["what_youll_do"] = "Please list what volunteers will do.";
     }
 
     if (!isValidDate($activityDate)) {
-        $errors[] = "Please choose the activity date.";
+        $errors["activity_date"] = "Please choose the activity date.";
     } elseif ($activityDate < date("Y-m-d")) {
-        $errors[] = "The activity date cannot be in the past.";
+        $errors["activity_date"] = "The activity date cannot be in the past.";
     }
 
     if ($locationType == "") {
-        $errors[] = "Please choose a location type.";
+        $errors["location_type"] = "Please choose a location type.";
     }
 
     if (!isValidTime($startTime)) {
-        $errors[] = "Please enter the start time.";
+        $errors["start_time"] = "Please enter the start time.";
     }
 
     if (!isValidTime($endTime)) {
-        $errors[] = "Please enter the end time.";
+        $errors["end_time"] = "Please enter the end time.";
     }
 
     if (isValidTime($startTime) && isValidTime($endTime) && $endTime <= $startTime) {
-        $errors[] = "The end time must be later than the start time.";
+        $errors["end_time"] = "The end time must be later than the start time.";
     }
 
     if ($location == "") {
-        $errors[] = "Please enter the activity location.";
+        $errors["location"] = "Please enter the activity location.";
     }
 
     if ($volunteersNeeded < 1) {
-        $errors[] = "Please enter how many volunteers you need.";
+        $errors["volunteers_needed"] = "Please enter how many volunteers you need.";
+    }
+
+    if (count($goodFor) == 0) {
+        $errors["good_for"] = "Please choose at least one Good For option.";
+    }
+
+    if ($duration == "") {
+        $errors["duration"] = "Please choose the duration.";
+    }
+
+    if ($skills == "") {
+        $errors["skills"] = "Please enter the skills or requirements.";
+    }
+
+    if ($instructions == "") {
+        $errors["instructions"] = "Please enter the additional instructions.";
     }
 }
 
@@ -200,20 +217,32 @@ $imageExtension = "";
 
 if (isset($_FILES["image"]) && $_FILES["image"]["error"] != UPLOAD_ERR_NO_FILE) {
     if ($_FILES["image"]["error"] != UPLOAD_ERR_OK) {
-        $errors[] = "The image could not be uploaded. Please try again.";
+        $errors["image"] = "The image could not be uploaded. Please try again.";
     } else {
         $imageExtension = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
 
         if (!in_array($imageExtension, $allowedLogoTypes)) {
-            $errors[] = "The image must be a JPG or PNG file.";
+            $errors["image"] = "The image must be a JPG or PNG file.";
         } elseif ($_FILES["image"]["size"] > 2 * 1024 * 1024) {
-            $errors[] = "The image must be 2 MB or smaller.";
+            $errors["image"] = "The image must be 2 MB or smaller.";
         } else {
             $imageIsReady = true;
         }
     }
 }
 
+
+if ($status == "published" && !$imageIsReady && !isset($errors["image"])) {
+    $hasOldImage = false;
+
+    if ($existingOpportunity != null && $existingOpportunity["image"] != "") {
+        $hasOldImage = true;
+    }
+
+    if (!$hasOldImage) {
+        $errors["image"] = "Please upload an opportunity image.";
+    }
+}
 
 if (count($errors) > 0) {
     $_SESSION["opportunity_errors"] = $errors;
@@ -315,8 +344,8 @@ if ($savedId > 0) {
     exit;
 }
 
-$_SESSION["opportunity_errors"] = ["Something went wrong while saving. Please try again."];
+$_SESSION["opportunity_errors"] = ["general" => "Something went wrong while saving. Please try again."];
 $_SESSION["opportunity_old"] = $_POST;
 
 header("Location: " . $errorPage);
-exit;
+exit;

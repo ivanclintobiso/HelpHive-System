@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 include __DIR__ . "/../access-control/organization-required.php";
 include __DIR__ . "/../database-queries/notification-queries.php";
 
@@ -79,4 +80,4 @@ if ($volunteerId > 0) {
 }
 
 header("Location: " . $returnPage);
-exit;
+exit;

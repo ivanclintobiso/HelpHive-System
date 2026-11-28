@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 $pageTitle = "About HelpHive";
 $pageCss = "about";
 
@@ -175,4 +176,4 @@ if (!$isLoggedIn) {
 
 </main>
 
-<?php include __DIR__ . "/../components/footer.php"; ?>
+<?php include __DIR__ . "/../components/footer.php"; ?>

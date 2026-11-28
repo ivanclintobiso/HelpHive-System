@@ -186,4 +186,4 @@ function getApplicationUserId($connection, $applicationId) {
     }
 
     return $row["user_id"];
-}
+}

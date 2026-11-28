@@ -92,4 +92,4 @@ if (isset($adminCounts)) {
         <span>Log Out</span>
     </a>
 
-</aside>
+</aside>

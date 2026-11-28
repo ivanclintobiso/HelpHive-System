@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../../backend/settings/error-handler.php";
 $pageTitle = "Edit Opportunity";
 $pageCss = "edit-opportunity";
 
@@ -114,6 +115,23 @@ function getOldChecked($old, $name, $value) {
 }
 
 
+function errorText($errors, $name) {
+    if (isset($errors[$name])) {
+        return safe($errors[$name]);
+    }
+
+    return "";
+}
+
+function errorClass($errors, $name) {
+    if (isset($errors[$name])) {
+        return "input-error";
+    }
+
+    return "";
+}
+
+
 $locationTypeOptions = [
     "On-site" => "On-site",
     "Remote" => "Remote"
@@ -155,20 +173,16 @@ include __DIR__ . "/../../components/header.php";
 
             <hr class="edit-line">
 
-            <?php if (count($errors) > 0) { ?>
+            <?php if (isset($errors["general"])) { ?>
                 <div class="edit-errors">
-                    <p>Please fix the following:</p>
-                    <ul>
-                        <?php foreach ($errors as $error) { ?>
-                            <li><?php echo safe($error); ?></li>
-                        <?php } ?>
-                    </ul>
+                    <p><?php echo safe($errors["general"]); ?></p>
                 </div>
             <?php } ?>
 
             <form action="<?php echo BASE_URL; ?>/backend/form-actions/edit-opportunity-action.php"
                   method="post"
-                  enctype="multipart/form-data">
+                  enctype="multipart/form-data"
+                  novalidate>
 
                 <input type="hidden" name="opportunity_id" value="<?php echo $opportunityId; ?>">
 
@@ -176,9 +190,9 @@ include __DIR__ . "/../../components/header.php";
                 <p class="edit-note">Posting as <?php echo safe($organization["organization_name"]); ?></p>
 
                 <div class="edit-field">
-                    <span class="edit-field-label">Opportunity Image</span>
+                    <span class="edit-field-label">Opportunity Image *</span>
 
-                    <label class="edit-upload" for="image-input">
+                    <label class="edit-upload <?php echo errorClass($errors, "image"); ?>" for="image-input">
                         <i class="fa-regular fa-image"></i>
                         <span class="edit-upload-title" id="image-title">Upload an Opportunity Image</span>
                         <span class="edit-upload-text">Choose an image from your device</span>
@@ -186,6 +200,7 @@ include __DIR__ . "/../../components/header.php";
                     </label>
 
                     <input type="file" name="image" id="image-input" accept=".jpg,.jpeg,.png" class="edit-file">
+                    <p class="field-error"><?php echo errorText($errors, "image"); ?></p>
                 </div>
 
                 <div class="edit-field">
@@ -193,15 +208,16 @@ include __DIR__ . "/../../components/header.php";
                     <input type="text"
                            name="title"
                            id="title"
-                           class="edit-input"
+                           class="edit-input <?php echo errorClass($errors, "title"); ?>"
                            value="<?php echo getOldText($old, "title"); ?>"
-                           placeholder="e.g. Community Cleanup Drive">
+                           placeholder="Enter the opportunity title">
+                    <p class="field-error"><?php echo errorText($errors, "title"); ?></p>
                 </div>
 
                 <div class="edit-field">
                     <span class="edit-field-label">Cause Area *</span>
 
-                    <div class="edit-options">
+                    <div class="edit-options <?php echo errorClass($errors, "cause"); ?>">
                         <?php foreach ($causeOptions as $value => $label) { ?>
                             <label class="edit-option">
                                 <input type="checkbox"
@@ -212,6 +228,7 @@ include __DIR__ . "/../../components/header.php";
                             </label>
                         <?php } ?>
                     </div>
+                    <p class="field-error"><?php echo errorText($errors, "cause"); ?></p>
                 </div>
 
                 <div class="edit-field">
@@ -219,25 +236,28 @@ include __DIR__ . "/../../components/header.php";
                     <input type="text"
                            name="short_description"
                            id="short-description"
-                           class="edit-input"
+                           class="edit-input <?php echo errorClass($errors, "short_description"); ?>"
                            value="<?php echo getOldText($old, "short_description"); ?>"
                            placeholder="A brief summary displayed below the opportunity title on the public listing.">
+                    <p class="field-error"><?php echo errorText($errors, "short_description"); ?></p>
                 </div>
 
                 <div class="edit-field">
                     <label class="edit-field-label" for="about">About This Opportunity *</label>
                     <textarea name="about"
                               id="about"
-                              class="edit-input edit-textarea"
+                              class="edit-input edit-textarea <?php echo errorClass($errors, "about"); ?>"
                               placeholder="Explain the purpose of the activity and why it matters."><?php echo getOldText($old, "about"); ?></textarea>
+                    <p class="field-error"><?php echo errorText($errors, "about"); ?></p>
                 </div>
 
                 <div class="edit-field">
                     <label class="edit-field-label" for="what-youll-do">What You'll Do *</label>
                     <textarea name="what_youll_do"
                               id="what-youll-do"
-                              class="edit-input edit-textarea"
+                              class="edit-input edit-textarea <?php echo errorClass($errors, "what_youll_do"); ?>"
                               placeholder="List the main tasks volunteers will perform."><?php echo getOldText($old, "what_youll_do"); ?></textarea>
+                    <p class="field-error"><?php echo errorText($errors, "what_youll_do"); ?></p>
                 </div>
 
 
@@ -253,14 +273,15 @@ include __DIR__ . "/../../components/header.php";
                         <input type="date"
                                name="activity_date"
                                id="activity-date"
-                               class="edit-input"
+                               class="edit-input <?php echo errorClass($errors, "activity_date"); ?>"
                                value="<?php echo getOldText($old, "activity_date"); ?>">
+                    <p class="field-error"><?php echo errorText($errors, "activity_date"); ?></p>
                     </div>
 
                     <div class="edit-field">
                         <span class="edit-field-label">Location Type *</span>
 
-                        <div class="edit-options edit-options-tight">
+                        <div class="edit-options edit-options-tight <?php echo errorClass($errors, "location_type"); ?>">
                             <?php foreach ($locationTypeOptions as $value => $label) { ?>
                                 <label class="edit-option">
                                     <input type="radio"
@@ -271,6 +292,7 @@ include __DIR__ . "/../../components/header.php";
                                 </label>
                             <?php } ?>
                         </div>
+                        <p class="field-error"><?php echo errorText($errors, "location_type"); ?></p>
                     </div>
 
                     <div class="edit-field">
@@ -278,8 +300,9 @@ include __DIR__ . "/../../components/header.php";
                         <input type="time"
                                name="start_time"
                                id="start-time"
-                               class="edit-input"
+                               class="edit-input <?php echo errorClass($errors, "start_time"); ?>"
                                value="<?php echo getOldText($old, "start_time"); ?>">
+                    <p class="field-error"><?php echo errorText($errors, "start_time"); ?></p>
                     </div>
 
                     <div class="edit-field">
@@ -287,8 +310,9 @@ include __DIR__ . "/../../components/header.php";
                         <input type="time"
                                name="end_time"
                                id="end-time"
-                               class="edit-input"
+                               class="edit-input <?php echo errorClass($errors, "end_time"); ?>"
                                value="<?php echo getOldText($old, "end_time"); ?>">
+                    <p class="field-error"><?php echo errorText($errors, "end_time"); ?></p>
                     </div>
 
                 </div>
@@ -298,9 +322,10 @@ include __DIR__ . "/../../components/header.php";
                     <input type="text"
                            name="location"
                            id="location"
-                           class="edit-input"
+                           class="edit-input <?php echo errorClass($errors, "location"); ?>"
                            value="<?php echo getOldText($old, "location"); ?>"
                            placeholder="Enter venue and city">
+                    <p class="field-error"><?php echo errorText($errors, "location"); ?></p>
                 </div>
 
                 <p class="edit-small-note">
@@ -314,20 +339,21 @@ include __DIR__ . "/../../components/header.php";
                 <h2 class="edit-section-title">Volunteer Requirements</h2>
 
                 <div class="edit-field">
-                    <label class="edit-field-label" for="volunteers-needed">Number of Volunteers Needed</label>
+                    <label class="edit-field-label" for="volunteers-needed">Number of Volunteers Needed *</label>
                     <input type="number"
                            name="volunteers_needed"
                            id="volunteers-needed"
-                           class="edit-input"
+                           class="edit-input <?php echo errorClass($errors, "volunteers_needed"); ?>"
                            min="1"
                            value="<?php echo getOldText($old, "volunteers_needed"); ?>"
-                           placeholder="e.g. 20">
+                           placeholder="Enter the number of volunteers needed">
+                    <p class="field-error"><?php echo errorText($errors, "volunteers_needed"); ?></p>
                 </div>
 
                 <div class="edit-field">
-                    <span class="edit-field-label">Good For</span>
+                    <span class="edit-field-label">Good For *</span>
 
-                    <div class="edit-options">
+                    <div class="edit-options <?php echo errorClass($errors, "good_for"); ?>">
                         <?php foreach ($goodForOptions as $value => $label) { ?>
                             <label class="edit-option">
                                 <input type="checkbox"
@@ -338,12 +364,13 @@ include __DIR__ . "/../../components/header.php";
                             </label>
                         <?php } ?>
                     </div>
+                    <p class="field-error"><?php echo errorText($errors, "good_for"); ?></p>
                 </div>
 
                 <div class="edit-field">
-                    <span class="edit-field-label">Duration</span>
+                    <span class="edit-field-label">Duration *</span>
 
-                    <div class="edit-options">
+                    <div class="edit-options <?php echo errorClass($errors, "duration"); ?>">
                         <?php foreach ($durationOptions as $value => $label) { ?>
                             <label class="edit-option">
                                 <input type="radio"
@@ -354,26 +381,29 @@ include __DIR__ . "/../../components/header.php";
                             </label>
                         <?php } ?>
                     </div>
+                    <p class="field-error"><?php echo errorText($errors, "duration"); ?></p>
                 </div>
 
                 <div class="edit-field">
-                    <label class="edit-field-label" for="skills">Skills or Requirements</label>
+                    <label class="edit-field-label" for="skills">Skills or Requirements *</label>
                     <input type="text"
                            name="skills"
                            id="skills"
-                           class="edit-input"
+                           class="edit-input <?php echo errorClass($errors, "skills"); ?>"
                            value="<?php echo getOldText($old, "skills"); ?>"
-                           placeholder="e.g. No experience required">
+                           placeholder="Enter the skills or requirements">
+                    <p class="field-error"><?php echo errorText($errors, "skills"); ?></p>
                 </div>
 
                 <div class="edit-field">
-                    <label class="edit-field-label" for="instructions">Additional Instructions</label>
+                    <label class="edit-field-label" for="instructions">Additional Instructions *</label>
                     <input type="text"
                            name="instructions"
                            id="instructions"
-                           class="edit-input"
+                           class="edit-input <?php echo errorClass($errors, "instructions"); ?>"
                            value="<?php echo getOldText($old, "instructions"); ?>"
                            placeholder="What should volunteers bring or prepare?">
+                    <p class="field-error"><?php echo errorText($errors, "instructions"); ?></p>
                 </div>
 
                 <div class="edit-buttons">
@@ -391,4 +421,4 @@ include __DIR__ . "/../../components/header.php";
 
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/edit-opportunity.js"></script>
 
-<?php include __DIR__ . "/../../components/footer-simple.php"; ?>
+<?php include __DIR__ . "/../../components/footer-simple.php"; ?>

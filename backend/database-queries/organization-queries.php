@@ -10,7 +10,12 @@ function saveOrganization($connection, $organization) {
             "about" => $organization["about"],
             "cause_areas" => $organization["cause_areas"],
             "city_province" => $organization["city_province"],
+            "street_address" => $organization["street_address"],
             "email" => $organization["email"],
+            "contact_number" => $organization["contact_number"],
+            "website" => $organization["website"],
+            "contact_name" => $organization["contact_name"],
+            "position_role" => $organization["position_role"],
             "status" => "approved",
             "rejection_reason" => ""
         ];
@@ -72,7 +77,8 @@ function getMyOrganization($connection, $userId) {
     }
 
     $sql = "SELECT id, logo, organization_name, organization_type, about, cause_areas,
-                   city_province, email, status, rejection_reason
+                   city_province, street_address, email, contact_number, website,
+                   contact_name, position_role, status, rejection_reason
             FROM organizations
             WHERE user_id = ?
             ORDER BY id DESC
@@ -85,4 +91,55 @@ function getMyOrganization($connection, $userId) {
     $result = $statement->get_result();
 
     return $result->fetch_assoc();
+}
+
+
+function updateOrganization($connection, $organizationId, $organization) {
+    if ($connection == null) {
+        $savedOrganization = getTestOrganization();
+
+        if ($savedOrganization == null) {
+            return false;
+        }
+
+        $_SESSION["test_organization"] = array_merge($savedOrganization, $organization);
+
+        return true;
+    }
+
+    $sql = "UPDATE organizations
+            SET logo = ?,
+                organization_name = ?,
+                organization_type = ?,
+                about = ?,
+                cause_areas = ?,
+                city_province = ?,
+                street_address = ?,
+                email = ?,
+                contact_number = ?,
+                website = ?,
+                contact_name = ?,
+                position_role = ?
+            WHERE id = ?";
+
+    $statement = $connection->prepare($sql);
+
+    $statement->bind_param(
+        "ssssssssssssi",
+        $organization["logo"],
+        $organization["organization_name"],
+        $organization["organization_type"],
+        $organization["about"],
+        $organization["cause_areas"],
+        $organization["city_province"],
+        $organization["street_address"],
+        $organization["email"],
+        $organization["contact_number"],
+        $organization["website"],
+        $organization["contact_name"],
+        $organization["position_role"],
+        $organizationId
+    );
+
+    return $statement->execute();
 }

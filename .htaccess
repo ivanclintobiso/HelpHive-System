@@ -1,0 +1,7 @@
+Options -Indexes
+
+ErrorDocument 403 /frontend/pages/error.php?type=forbidden
+ErrorDocument 404 /frontend/pages/error.php?type=not-found
+ErrorDocument 405 /frontend/pages/error.php?type=bad-request
+ErrorDocument 500 /frontend/pages/error.php?type=server
+ErrorDocument 503 /frontend/pages/error.php?type=database

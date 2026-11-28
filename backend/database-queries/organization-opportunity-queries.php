@@ -259,4 +259,4 @@ function getReportOpportunities($opportunities, $period, $opportunityId) {
     }
 
     return $reportOpportunities;
-}
+}

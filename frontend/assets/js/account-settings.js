@@ -34,4 +34,4 @@ if (successOverlay) {
     successOverlay.addEventListener("click", function () {
         successOverlay.classList.add("hide");
     });
-}
+}

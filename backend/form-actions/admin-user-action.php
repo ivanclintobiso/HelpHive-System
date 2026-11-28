@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 include __DIR__ . "/../access-control/admin-required.php";
 
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
@@ -43,4 +44,4 @@ if ($action == "unban") {
     finishAdminAction($fullName . " can log in again.", false);
 }
 
-finishAdminAction("Unknown action.", true);
+finishAdminAction("Unknown action.", true);

@@ -396,4 +396,4 @@ function updateMessageRead($connection, $messageId, $isRead) {
     $statement->bind_param("ii", $isRead, $messageId);
 
     return $statement->execute();
-}
+}

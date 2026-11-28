@@ -23,4 +23,4 @@ function saveContactMessage($connection, $contactMessage) {
     );
 
     return $statement->execute();
-}
+}

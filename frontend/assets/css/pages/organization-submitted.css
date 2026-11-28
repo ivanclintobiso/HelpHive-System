@@ -1,0 +1,216 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap");
+
+
+.submitted-section {
+    position: relative;
+    overflow: hidden;
+    padding: 36px 20px 56px;
+    background-color: #fafafa;
+}
+
+.submitted-section::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    right: -160px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background-color: #efefef;
+}
+
+.submitted-section::after {
+    content: "";
+    position: absolute;
+    bottom: -200px;
+    left: -220px;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background-color: #efefef;
+}
+
+.submitted-container {
+    position: relative;
+    z-index: 1;
+    max-width: 840px;
+    margin: 0 auto;
+}
+
+
+.submitted-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    padding: 0 8px;
+}
+
+.submitted-back {
+    font-size: 0.85rem;
+    color: #3a4652;
+}
+
+.submitted-back:hover {
+    color: #5c9679;
+}
+
+.submitted-back i {
+    margin-right: 10px;
+    font-size: 0.75rem;
+}
+
+.submitted-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #666666;
+}
+
+
+.submitted-card {
+    overflow: hidden;
+    background-color: #ffffff;
+    border-radius: 40px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.submitted-body {
+    padding: 40px 36px 34px;
+}
+
+.submitted-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto;
+    background-color: #e6f4ea;
+    border-radius: 50%;
+    font-size: 1.6rem;
+    color: #2e9b57;
+}
+
+.submitted-title {
+    margin-top: 22px;
+    text-align: center;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1b2125;
+}
+
+.submitted-text {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #555555;
+}
+
+.submitted-line {
+    margin-top: 24px;
+    border: none;
+    border-top: 1px solid #3a4652;
+}
+
+.submitted-next {
+    margin: 22px 0 16px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1b2125;
+}
+
+
+.submitted-step {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+    padding: 12px 18px;
+    border: 1px solid #3a4652;
+    border-radius: 12px;
+}
+
+.submitted-step i {
+    width: 22px;
+    text-align: center;
+    font-size: 1rem;
+    color: #3a4652;
+}
+
+.submitted-step-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #1b2125;
+}
+
+.submitted-step-text {
+    margin-top: 2px;
+    font-size: 0.68rem;
+    color: #555555;
+}
+
+.submitted-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    margin-top: 16px;
+    background-color: #5c9679;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    color: #ffffff;
+}
+
+.submitted-button:hover {
+    background-color: #20292d;
+    color: #f4bd35;
+}
+
+
+.submitted-strip {
+    padding: 20px 30px;
+    background-color: #fbb900;
+    text-align: center;
+    font-size: 0.72rem;
+    color: #1b2125;
+}
+
+
+.simple-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 60px;
+    background-color: #ffffff;
+    border-top: 1px solid #e3e3e3;
+    font-size: 0.7rem;
+    color: #666666;
+}
+
+
+@media (max-width: 800px) {
+    .submitted-card {
+        border-radius: 30px;
+    }
+
+    .submitted-body {
+        padding: 32px 22px 28px;
+    }
+
+    .submitted-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .simple-footer {
+        flex-direction: column;
+        gap: 6px;
+        padding: 20px;
+        text-align: center;
+    }
+}

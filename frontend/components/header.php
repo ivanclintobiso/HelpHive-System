@@ -267,4 +267,4 @@ if ($isAdminUser) {
     <script src="<?php echo BASE_URL; ?>/frontend/assets/js/admin-bell.js"></script>
 <?php
 }
-?>
+?>

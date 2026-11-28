@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
 
 header("Content-Type: application/json");
@@ -59,4 +60,4 @@ if (isOpportunitySaved($connection, $userId, $opportunityId)) {
 }
 
 saveOpportunity($connection, $userId, $opportunityId);
-echo json_encode(["status" => "saved"]);
+echo json_encode(["status" => "saved"]);

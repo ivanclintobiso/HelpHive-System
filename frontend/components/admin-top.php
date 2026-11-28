@@ -38,4 +38,4 @@ include __DIR__ . "/header.php";
 
         <?php if ($adminError != "") { ?>
             <p class="admin-notice admin-notice-error"><?php echo safe($adminError); ?></p>
-        <?php } ?>
+        <?php } ?>

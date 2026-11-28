@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 include_once __DIR__ . "/../../backend/settings/app-settings.php";
 
 $cssVersion = time();
@@ -126,4 +127,4 @@ $cssVersion = time();
 </main>
 
 </body>
-</html>
+</html>

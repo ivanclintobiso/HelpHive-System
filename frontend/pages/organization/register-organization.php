@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../../backend/settings/error-handler.php";
 session_start();
 
 if (!isset($_SESSION["user_id"])) {
@@ -17,6 +18,23 @@ function safe($text) {
 function oldValue($old, $name) {
     if (isset($old[$name])) {
         return safe($old[$name]);
+    }
+
+    return "";
+}
+
+
+function errorText($errors, $name) {
+    if (isset($errors[$name])) {
+        return safe($errors[$name]);
+    }
+
+    return "";
+}
+
+function errorClass($errors, $name) {
+    if (isset($errors[$name])) {
+        return "input-error";
     }
 
     return "";
@@ -78,15 +96,12 @@ include __DIR__ . "/../../components/header.php";
 
         <form method="post"
               action="<?php echo BASE_URL; ?>/backend/form-actions/register-organization-action.php"
-              enctype="multipart/form-data">
+              enctype="multipart/form-data"
+              novalidate>
 
-            <?php if (count($errors) > 0) { ?>
+            <?php if (isset($errors["general"])) { ?>
                 <div class="form-errors">
-                    <ul>
-                        <?php foreach ($errors as $error) { ?>
-                            <li><?php echo safe($error); ?></li>
-                        <?php } ?>
-                    </ul>
+                    <?php echo safe($errors["general"]); ?>
                 </div>
             <?php } ?>
 
@@ -95,11 +110,11 @@ include __DIR__ . "/../../components/header.php";
             <p class="form-section-text">Tell us about your organization and the work you do.</p>
 
             <div class="form-group">
-                <label for="logo-input" class="form-label">Organization Logo</label>
+                <label for="logo-input" class="form-label">Organization Logo *</label>
 
-                <label for="logo-input" class="upload-box">
+                <label for="logo-input" class="upload-box <?php echo errorClass($errors, "logo"); ?>">
                     <i class="fa-regular fa-image"></i>
-                    <span class="upload-title" id="upload-title">Upload an Opportunity Image</span>
+                    <span class="upload-title" id="upload-title">Upload Organization Logo</span>
                     <span class="upload-hint">Choose an image from your device</span>
                     <span class="upload-hint">JPG, PNG · Recommended: landscape image</span>
                 </label>
@@ -109,6 +124,7 @@ include __DIR__ . "/../../components/header.php";
                        name="logo"
                        class="upload-input"
                        accept=".jpg,.jpeg,.png">
+                <p class="field-error"><?php echo errorText($errors, "logo"); ?></p>
             </div>
 
             <div class="form-group">
@@ -116,42 +132,42 @@ include __DIR__ . "/../../components/header.php";
                 <input type="text"
                        id="organization-name"
                        name="organization_name"
-                       class="form-input"
-                       placeholder="e.g. Green Future Initiative"
-                       value="<?php echo oldValue($old, "organization_name"); ?>"
-                       required>
+                       class="form-input <?php echo errorClass($errors, "organization_name"); ?>"
+                       placeholder="Enter the organization name"
+                       value="<?php echo oldValue($old, "organization_name"); ?>">
+                <p class="field-error"><?php echo errorText($errors, "organization_name"); ?></p>
             </div>
 
             <div class="form-group">
                 <p class="form-label">Organization Type *</p>
 
-                <div class="option-list">
+                <div class="option-list <?php echo errorClass($errors, "organization_type"); ?>">
                     <?php foreach ($organizationTypes as $type) { ?>
                         <label class="option-item">
                             <input type="radio"
                                    name="organization_type"
                                    value="<?php echo safe($type); ?>"
-                                   <?php if ($selectedType == $type) { echo "checked"; } ?>
-                                   required>
+                                   <?php if ($selectedType == $type) { echo "checked"; } ?>>
                             <?php echo safe($type); ?>
                         </label>
                     <?php } ?>
                 </div>
+                <p class="field-error"><?php echo errorText($errors, "organization_type"); ?></p>
             </div>
 
             <div class="form-group">
                 <label for="about" class="form-label">About Your Organization *</label>
                 <textarea id="about"
                           name="about"
-                          class="form-input form-textarea"
-                          placeholder="Describe your mission and how your organization helps the community."
-                          required><?php echo oldValue($old, "about"); ?></textarea>
+                          class="form-input form-textarea <?php echo errorClass($errors, "about"); ?>"
+                          placeholder="Describe your mission and how your organization helps the community."><?php echo oldValue($old, "about"); ?></textarea>
+                <p class="field-error"><?php echo errorText($errors, "about"); ?></p>
             </div>
 
             <div class="form-group">
                 <p class="form-label">Cause Area *</p>
 
-                <div class="option-list">
+                <div class="option-list <?php echo errorClass($errors, "cause_areas"); ?>">
                     <?php foreach ($causeOptions as $value => $label) { ?>
                         <label class="option-item">
                             <input type="checkbox"
@@ -162,6 +178,7 @@ include __DIR__ . "/../../components/header.php";
                         </label>
                     <?php } ?>
                 </div>
+                <p class="field-error"><?php echo errorText($errors, "cause_areas"); ?></p>
             </div>
 
 
@@ -175,20 +192,21 @@ include __DIR__ . "/../../components/header.php";
                 <input type="text"
                        id="city-province"
                        name="city_province"
-                       class="form-input"
-                       placeholder="e.g. Cebu City, Cebu"
-                       value="<?php echo oldValue($old, "city_province"); ?>"
-                       required>
+                       class="form-input <?php echo errorClass($errors, "city_province"); ?>"
+                       placeholder="Enter the city and province"
+                       value="<?php echo oldValue($old, "city_province"); ?>">
+                <p class="field-error"><?php echo errorText($errors, "city_province"); ?></p>
             </div>
 
             <div class="form-group">
-                <label for="street-address" class="form-label">Street Address</label>
+                <label for="street-address" class="form-label">Street Address *</label>
                 <input type="text"
                        id="street-address"
                        name="street_address"
-                       class="form-input"
-                       placeholder="Street, building, or office address (optional)"
+                       class="form-input <?php echo errorClass($errors, "street_address"); ?>"
+                       placeholder="Enter the street address"
                        value="<?php echo oldValue($old, "street_address"); ?>">
+                <p class="field-error"><?php echo errorText($errors, "street_address"); ?></p>
             </div>
 
             <div class="form-group">
@@ -196,30 +214,32 @@ include __DIR__ . "/../../components/header.php";
                 <input type="email"
                        id="email"
                        name="email"
-                       class="form-input"
-                       placeholder="contact@organization.org"
-                       value="<?php echo oldValue($old, "email"); ?>"
-                       required>
+                       class="form-input <?php echo errorClass($errors, "email"); ?>"
+                       placeholder="Enter the organization email address"
+                       value="<?php echo oldValue($old, "email"); ?>">
+                <p class="field-error"><?php echo errorText($errors, "email"); ?></p>
             </div>
 
             <div class="form-group">
-                <label for="contact-number" class="form-label">Contact Number</label>
+                <label for="contact-number" class="form-label">Contact Number *</label>
                 <input type="text"
                        id="contact-number"
                        name="contact_number"
-                       class="form-input"
-                       placeholder="e.g. 09XX XXX XXXX"
+                       class="form-input <?php echo errorClass($errors, "contact_number"); ?>"
+                       placeholder="Enter the contact number"
                        value="<?php echo oldValue($old, "contact_number"); ?>">
+                <p class="field-error"><?php echo errorText($errors, "contact_number"); ?></p>
             </div>
 
             <div class="form-group">
-                <label for="website" class="form-label">Website or Social Media Page</label>
+                <label for="website" class="form-label">Website or Social Media Page *</label>
                 <input type="text"
                        id="website"
                        name="website"
-                       class="form-input"
-                       placeholder="https://... (optional)"
+                       class="form-input <?php echo errorClass($errors, "website"); ?>"
+                       placeholder="Enter the website or social media link"
                        value="<?php echo oldValue($old, "website"); ?>">
+                <p class="field-error"><?php echo errorText($errors, "website"); ?></p>
             </div>
 
 
@@ -233,10 +253,10 @@ include __DIR__ . "/../../components/header.php";
                 <input type="text"
                        id="contact-name"
                        name="contact_name"
-                       class="form-input"
+                       class="form-input <?php echo errorClass($errors, "contact_name"); ?>"
                        placeholder="Enter full name"
-                       value="<?php echo oldValue($old, "contact_name"); ?>"
-                       required>
+                       value="<?php echo oldValue($old, "contact_name"); ?>">
+                <p class="field-error"><?php echo errorText($errors, "contact_name"); ?></p>
             </div>
 
             <div class="form-group">
@@ -244,10 +264,10 @@ include __DIR__ . "/../../components/header.php";
                 <input type="text"
                        id="position"
                        name="position"
-                       class="form-input"
-                       placeholder="e.g. Volunteer Coordinator"
-                       value="<?php echo oldValue($old, "position"); ?>"
-                       required>
+                       class="form-input <?php echo errorClass($errors, "position"); ?>"
+                       placeholder="Enter the position or role"
+                       value="<?php echo oldValue($old, "position"); ?>">
+                <p class="field-error"><?php echo errorText($errors, "position"); ?></p>
             </div>
 
             <button type="submit" class="submit-button">Submit Organization Registration</button>
@@ -267,4 +287,4 @@ include __DIR__ . "/../../components/header.php";
 
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/register-organization.js"></script>
 
-<?php include __DIR__ . "/../../components/footer.php"; ?>
+<?php include __DIR__ . "/../../components/footer.php"; ?>

@@ -18,6 +18,3 @@ define("TEST_BANNED_REASON", "You posted messages that broke the HelpHive commun
 define("TEST_ADMIN_EMAIL", "testadmin@gmail.com");
 define("TEST_ADMIN_PASSWORD", "testadmin123");
 define("TEST_ADMIN_ID", 999998);
-
-error_reporting(E_ALL);
-ini_set("display_errors", 1);

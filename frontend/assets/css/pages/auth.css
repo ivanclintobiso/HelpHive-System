@@ -186,7 +186,8 @@ body.auth-open {
 
 .auth-input::placeholder {
     font-size: 0.75rem;
-    color: #888888;
+    color: #9a9a9a;
+    font-style: italic;
 }
 
 .auth-input:focus {
@@ -246,18 +247,19 @@ body.auth-open {
 }
 
 
-.auth-errors {
-    margin-top: 12px;
-    padding: 10px 14px;
-    background-color: #fdecec;
-    border: 1px solid #d9534f;
-    border-radius: 10px;
+.auth-input.input-error {
+    background-color: #fdf3f3;
+    border-color: #d9534f;
+}
+
+.auth-field .field-error {
+    margin-top: 6px;
     font-size: 0.75rem;
     color: #b02a2a;
 }
 
-.auth-errors p + p {
-    margin-top: 4px;
+.auth-field .field-error:empty {
+    display: none;
 }
 
 
@@ -270,4 +272,4 @@ body.auth-open {
     .auth-row {
         gap: 14px;
     }
-}
+}

@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 include __DIR__ . "/../access-control/admin-required.php";
 
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
@@ -38,4 +39,4 @@ if ($action == "unread") {
     finishAdminAction("Message marked as unread.", false);
 }
 
-finishAdminAction("Unknown action.", true);
+finishAdminAction("Unknown action.", true);

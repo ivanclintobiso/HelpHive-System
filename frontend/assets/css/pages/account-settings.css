@@ -109,6 +109,21 @@
     border-color: #5c9679;
 }
 
+.password-form input.input-error {
+    background-color: #fdf3f3;
+    border-color: #d9534f;
+}
+
+.password-form .field-error {
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: #b02a2a;
+}
+
+.password-form .field-error:empty {
+    display: none;
+}
+
 .eye-button {
     position: absolute;
     top: 0;
@@ -257,4 +272,4 @@
     margin-top: 10px;
     font-size: 0.78rem;
     color: #3a4652;
-}
+}

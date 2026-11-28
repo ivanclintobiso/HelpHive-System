@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
 
 include __DIR__ . "/../settings/connection-with-test-mode.php";
@@ -22,4 +23,4 @@ if (isset($_POST["filter"]) && $_POST["filter"] == "unread") {
 }
 
 header("Location: " . $redirectUrl);
-exit;
+exit;

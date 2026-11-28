@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
 
 include __DIR__ . "/../settings/app-settings.php";
@@ -37,46 +38,75 @@ $confirmPassword = getPostPassword("confirm_password");
 $errors = [];
 
 if ($currentPassword == "") {
-    $errors[] = "Please enter your current password.";
+    $errors["current_password"] = "Please enter your current password.";
 }
 
 if ($newPassword == "") {
-    $errors[] = "Please enter a new password.";
+    $errors["new_password"] = "Please enter a new password.";
 } else if (strlen($newPassword) < 8) {
-    $errors[] = "Your new password must be at least 8 characters.";
+    $errors["new_password"] = "Your new password must be at least 8 characters.";
 } else if ($newPassword == $currentPassword) {
-    $errors[] = "Your new password must be different from your current password.";
+    $errors["new_password"] = "Your new password must be different from your current password.";
 }
 
-if ($confirmPassword != $newPassword) {
-    $errors[] = "The new passwords do not match.";
+if ($confirmPassword == "") {
+    $errors["confirm_password"] = "Please confirm your new password.";
+} else if ($confirmPassword != $newPassword) {
+    $errors["confirm_password"] = "The new passwords do not match.";
 }
+
+
+$testPassword = "";
+$isTestUser = false;
+
+if (TEST_ACCOUNT_ENABLED) {
+    if ($_SESSION["user_id"] == TEST_ACCOUNT_ID) {
+        $isTestUser = true;
+        $testPassword = TEST_ACCOUNT_PASSWORD;
+    }
+
+    if ($_SESSION["user_id"] == TEST_ADMIN_ID) {
+        $isTestUser = true;
+        $testPassword = TEST_ADMIN_PASSWORD;
+    }
+
+    if ($_SESSION["user_id"] == TEST_BANNED_ID) {
+        $isTestUser = true;
+        $testPassword = TEST_BANNED_PASSWORD;
+    }
+}
+
 
 if (count($errors) == 0) {
 
-    if ($_SESSION["user_id"] == TEST_ACCOUNT_ID) {
+    if ($isTestUser) {
 
-        if ($currentPassword != TEST_ACCOUNT_PASSWORD) {
-            $errors[] = "Your current password is incorrect.";
+        if ($currentPassword != $testPassword) {
+            $errors["current_password"] = "Your current password is incorrect.";
         }
 
     } else {
 
+        $keepGoingOnFailure = true;
         include __DIR__ . "/../settings/database-connection.php";
         include __DIR__ . "/../database-queries/user-queries.php";
 
-        $user = getUserById($connection, $_SESSION["user_id"]);
-
-        if ($user == null) {
-            $errors[] = "We could not find your account.";
-        } else if (!password_verify($currentPassword, $user["password"])) {
-            $errors[] = "Your current password is incorrect.";
+        if ($connectionFailed) {
+            $errors["general"] = "We could not reach the database right now. Please try again later.";
         } else {
-            $newPasswordHash = password_hash($newPassword, PASSWORD_DEFAULT);
-            $isSaved = updateUserPassword($connection, $_SESSION["user_id"], $newPasswordHash);
+            $user = getUserById($connection, $_SESSION["user_id"]);
 
-            if (!$isSaved) {
-                $errors[] = "Something went wrong while saving. Please try again.";
+            if ($user == null) {
+                $errors["general"] = "We could not find your account.";
+            } else if (!password_verify($currentPassword, $user["password"])) {
+                $errors["current_password"] = "Your current password is incorrect.";
+            } else {
+                $newPasswordHash = password_hash($newPassword, PASSWORD_DEFAULT);
+                $isSaved = updateUserPassword($connection, $_SESSION["user_id"], $newPasswordHash);
+
+                if (!$isSaved) {
+                    $errors["general"] = "Something went wrong while saving. Please try again.";
+                }
             }
         }
 

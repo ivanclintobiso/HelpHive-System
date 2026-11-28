@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../../backend/settings/error-handler.php";
 session_start();
 
 if (!isset($_SESSION["user_id"])) {
@@ -37,6 +38,23 @@ function makeVerifiedHoursText($hours) {
     }
 
     return $number . " verified hours";
+}
+
+
+function errorText($errors, $name) {
+    if (isset($errors[$name])) {
+        return safe($errors[$name]);
+    }
+
+    return "";
+}
+
+function errorClass($errors, $name) {
+    if (isset($errors[$name])) {
+        return "input-error";
+    }
+
+    return "";
 }
 
 
@@ -130,14 +148,8 @@ include __DIR__ . "/../../components/header.php";
             <p class="profile-message profile-success"><?php echo safe($successMessage); ?></p>
         <?php } ?>
 
-        <?php if (count($errors) > 0) { ?>
-            <div class="profile-message profile-error">
-                <ul>
-                    <?php foreach ($errors as $error) { ?>
-                        <li><?php echo safe($error); ?></li>
-                    <?php } ?>
-                </ul>
-            </div>
+        <?php if (isset($errors["general"])) { ?>
+            <p class="profile-message profile-error"><?php echo safe($errors["general"]); ?></p>
         <?php } ?>
 
 
@@ -145,7 +157,8 @@ include __DIR__ . "/../../components/header.php";
               action="<?php echo BASE_URL; ?>/backend/form-actions/update-profile-action.php"
               enctype="multipart/form-data"
               class="profile-form <?php echo $editingClass; ?>"
-              id="profile-form">
+              id="profile-form"
+              novalidate>
 
             <section class="profile-card">
 
@@ -153,7 +166,7 @@ include __DIR__ . "/../../components/header.php";
 
                     <div class="avatar-box">
 
-                        <div class="profile-avatar">
+                        <div class="profile-avatar <?php echo errorClass($errors, "profile_photo"); ?>">
                             <img src="<?php echo BASE_URL; ?>/frontend/assets/images/<?php echo $avatarName; ?>"
                                  alt="Profile picture"
                                  id="avatar-preview">
@@ -178,6 +191,7 @@ include __DIR__ . "/../../components/header.php";
                         </h2>
                         <p class="profile-role"><?php echo $roleText; ?></p>
                         <p class="profile-since">Member since <?php echo $memberSince; ?></p>
+                        <p class="field-error"><?php echo errorText($errors, "profile_photo"); ?></p>
                     </div>
 
                     <button type="button" class="outline-button edit-trigger">Edit profile</button>
@@ -219,61 +233,63 @@ include __DIR__ . "/../../components/header.php";
                 <div class="profile-grid">
 
                     <div class="form-field">
-                        <label for="full-name" class="field-label">Full Name</label>
+                        <label for="full-name" class="field-label">Full Name *</label>
                         <div class="field-box">
                             <input type="text"
                                    id="full-name"
                                    name="full_name"
-                                   class="field-input"
+                                   class="field-input <?php echo errorClass($errors, "full_name"); ?>"
                                    placeholder="Enter your full name"
                                    value="<?php echo safe($values["full_name"]); ?>"
-                                   required
                                    readonly>
                             <i class="fa-solid fa-pencil field-pencil"></i>
                         </div>
+                        <p class="field-error"><?php echo errorText($errors, "full_name"); ?></p>
                     </div>
 
                     <div class="form-field">
-                        <label for="email" class="field-label">Email Address</label>
+                        <label for="email" class="field-label">Email Address *</label>
                         <div class="field-box">
                             <input type="email"
                                    id="email"
                                    name="email"
-                                   class="field-input"
+                                   class="field-input <?php echo errorClass($errors, "email"); ?>"
                                    placeholder="Enter your email"
                                    value="<?php echo safe($values["email"]); ?>"
-                                   required
                                    readonly>
                             <i class="fa-solid fa-pencil field-pencil"></i>
                         </div>
+                        <p class="field-error"><?php echo errorText($errors, "email"); ?></p>
                     </div>
 
                     <div class="form-field">
-                        <label for="phone" class="field-label">Phone Number</label>
+                        <label for="phone" class="field-label">Phone Number *</label>
                         <div class="field-box">
                             <input type="text"
                                    id="phone"
                                    name="phone"
-                                   class="field-input"
-                                   placeholder="+63 9XX XXX XXXX"
+                                   class="field-input <?php echo errorClass($errors, "phone"); ?>"
+                                   placeholder="Enter your phone number"
                                    value="<?php echo safe($values["phone"]); ?>"
                                    readonly>
                             <i class="fa-solid fa-pencil field-pencil"></i>
                         </div>
+                        <p class="field-error"><?php echo errorText($errors, "phone"); ?></p>
                     </div>
 
                     <div class="form-field">
-                        <label for="location" class="field-label">Location</label>
+                        <label for="location" class="field-label">Location *</label>
                         <div class="field-box">
                             <input type="text"
                                    id="location"
                                    name="location"
-                                   class="field-input"
-                                   placeholder="e.g. Cebu City, Cebu"
+                                   class="field-input <?php echo errorClass($errors, "location"); ?>"
+                                   placeholder="Enter your city and province"
                                    value="<?php echo safe($values["location"]); ?>"
                                    readonly>
                             <i class="fa-solid fa-pencil field-pencil"></i>
                         </div>
+                        <p class="field-error"><?php echo errorText($errors, "location"); ?></p>
                     </div>
 
                 </div>
@@ -284,18 +300,19 @@ include __DIR__ . "/../../components/header.php";
                 <p class="card-note">Introduce yourself and share why you enjoy volunteering.</p>
 
                 <div class="form-field">
-                    <label for="about-me" class="field-label">About Me</label>
+                    <label for="about-me" class="field-label">About Me *</label>
                     <div class="field-box">
                         <input type="text"
                                id="about-me"
                                name="about_me"
-                               class="field-input"
+                               class="field-input <?php echo errorClass($errors, "about_me"); ?>"
                                maxlength="255"
                                placeholder="Tell organizations a little about yourself"
                                value="<?php echo safe($values["about_me"]); ?>"
                                readonly>
                         <i class="fa-solid fa-pencil field-pencil"></i>
                     </div>
+                    <p class="field-error"><?php echo errorText($errors, "about_me"); ?></p>
                 </div>
 
                 <hr class="card-line">
@@ -305,33 +322,35 @@ include __DIR__ . "/../../components/header.php";
                 <div class="profile-grid">
 
                     <div class="form-field">
-                        <label for="causes" class="field-label">Causes I'm interested in</label>
+                        <label for="causes" class="field-label">Causes I'm interested in *</label>
                         <div class="field-box">
                             <input type="text"
                                    id="causes"
                                    name="causes"
-                                   class="field-input"
+                                   class="field-input <?php echo errorClass($errors, "causes"); ?>"
                                    maxlength="255"
-                                   placeholder="e.g. Environment, Education"
+                                   placeholder="Enter your causes, separated by commas"
                                    value="<?php echo safe($values["causes"]); ?>"
                                    readonly>
                             <i class="fa-solid fa-pencil field-pencil"></i>
                         </div>
+                        <p class="field-error"><?php echo errorText($errors, "causes"); ?></p>
                     </div>
 
                     <div class="form-field">
-                        <label for="skills" class="field-label">My skills</label>
+                        <label for="skills" class="field-label">My skills *</label>
                         <div class="field-box">
                             <input type="text"
                                    id="skills"
                                    name="skills"
-                                   class="field-input"
+                                   class="field-input <?php echo errorClass($errors, "skills"); ?>"
                                    maxlength="255"
-                                   placeholder="e.g. Communication, Teamwork"
+                                   placeholder="Enter your skills, separated by commas"
                                    value="<?php echo safe($values["skills"]); ?>"
                                    readonly>
                             <i class="fa-solid fa-pencil field-pencil"></i>
                         </div>
+                        <p class="field-error"><?php echo errorText($errors, "skills"); ?></p>
                     </div>
 
                 </div>
@@ -390,4 +409,4 @@ include __DIR__ . "/../../components/header.php";
 
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/my-profile.js"></script>
 
-<?php include __DIR__ . "/../../components/footer.php"; ?>
+<?php include __DIR__ . "/../../components/footer.php"; ?>

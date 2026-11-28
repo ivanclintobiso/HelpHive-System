@@ -15,4 +15,4 @@ if (isset($_SESSION["user_id"])) {
 
 if (!$isTestUser) {
     include __DIR__ . "/database-connection.php";
-}
+}

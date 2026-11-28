@@ -1,5 +1,6 @@
 var imageInput = document.getElementById("image-input");
 var imageTitle = document.getElementById("image-title");
+var uploadBox = document.querySelector(".edit-upload");
 
 
 imageInput.addEventListener("change", function () {
@@ -18,4 +19,5 @@ imageInput.addEventListener("change", function () {
     }
 
     imageTitle.textContent = file.name;
-});
+    uploadBox.classList.remove("input-error");
+});

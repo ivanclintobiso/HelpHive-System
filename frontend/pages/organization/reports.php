@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../../backend/settings/error-handler.php";
 $pageTitle = "Participation Reports";
 $pageCss = "organization-dashboard";
 
@@ -244,4 +245,4 @@ include __DIR__ . "/../../components/header.php";
 
 </div>
 
-<?php include __DIR__ . "/../../components/footer.php"; ?>
+<?php include __DIR__ . "/../../components/footer.php"; ?>

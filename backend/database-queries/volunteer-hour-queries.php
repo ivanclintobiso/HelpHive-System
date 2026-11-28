@@ -143,4 +143,4 @@ function getVolunteerTotals($records) {
     }
 
     return $totals;
-}
+}

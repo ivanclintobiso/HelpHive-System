@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../../backend/settings/error-handler.php";
 $pageTitle = "Opportunity Requests";
 $pageSubtitle = "Every new opportunity must be approved before volunteers can see it.";
 $pageCss = "admin";
@@ -117,4 +118,4 @@ include __DIR__ . "/../../components/admin-top.php";
 
 </section>
 
-<?php include __DIR__ . "/../../components/admin-bottom.php"; ?>
+<?php include __DIR__ . "/../../components/admin-bottom.php"; ?>

@@ -28,4 +28,4 @@ contactForm.addEventListener("submit", function (event) {
     setTimeout(function () {
         contactForm.submit();
     }, 300);
-});
+});

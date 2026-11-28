@@ -41,7 +41,10 @@ registerForm.addEventListener("submit", function (event) {
     clearError("confirm_attend");
     clearError("agree_rules");
 
-    if (contactNumber != "") {
+    if (contactNumber == "") {
+        showError("contact_number", "Please enter your contact number.");
+        hasError = true;
+    } else {
         var digitsOnly = contactNumber.replace(/[^0-9]/g, "");
 
         if (/[^0-9+() -]/.test(contactNumber)) {
@@ -64,7 +67,10 @@ registerForm.addEventListener("submit", function (event) {
         hasError = true;
     }
 
-    if (notes.length > 500) {
+    if (notes == "") {
+        showError("notes", "Please write a question or message for the organizer.");
+        hasError = true;
+    } else if (notes.length > 500) {
         showError("notes", "Please keep this under 500 characters.");
         hasError = true;
     }

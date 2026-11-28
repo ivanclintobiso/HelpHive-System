@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
 
 include __DIR__ . "/../settings/app-settings.php";
@@ -91,4 +92,4 @@ $_SESSION["contact_errors"] = ["general" => "Something went wrong while sending 
 $_SESSION["contact_old"] = $old;
 
 header("Location: " . $contactPage);
-exit;
+exit;

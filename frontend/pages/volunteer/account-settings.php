@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/../../../backend/settings/error-handler.php";
 session_start();
 
 if (!isset($_SESSION["user_id"])) {
@@ -15,6 +16,23 @@ include __DIR__ . "/../../../backend/database-queries/user-queries.php";
 
 function safe($text) {
     return htmlspecialchars($text);
+}
+
+
+function errorText($errors, $name) {
+    if (isset($errors[$name])) {
+        return safe($errors[$name]);
+    }
+
+    return "";
+}
+
+function errorClass($errors, $name) {
+    if (isset($errors[$name])) {
+        return "input-error";
+    }
+
+    return "";
 }
 
 
@@ -74,39 +92,46 @@ include __DIR__ . "/../../components/header.php";
             <form method="post"
                   action="<?php echo BASE_URL; ?>/backend/form-actions/change-password-action.php"
                   class="password-form <?php echo $openClass; ?>"
-                  id="password-form">
-
-                <?php if (count($passwordErrors) > 0) { ?>
-                    <ul class="settings-message settings-error">
-                        <?php foreach ($passwordErrors as $error) { ?>
-                            <li><?php echo safe($error); ?></li>
-                        <?php } ?>
-                    </ul>
-                <?php } ?>
+                  id="password-form"
+                  novalidate>
 
                 <label for="old-password">Old Password *</label>
                 <div class="password-box">
-                    <input type="password" id="old-password" name="current_password" required>
+                    <input type="password"
+                           id="old-password"
+                           name="current_password"
+                           class="<?php echo errorClass($passwordErrors, "current_password"); ?>">
                     <button type="button" class="eye-button" data-target="old-password">
                         <i class="fa-regular fa-eye-slash"></i>
                     </button>
                 </div>
+                <p class="field-error"><?php echo errorText($passwordErrors, "current_password"); ?></p>
 
                 <label for="new-password">New Password *</label>
                 <div class="password-box">
-                    <input type="password" id="new-password" name="new_password" minlength="8" required>
+                    <input type="password"
+                           id="new-password"
+                           name="new_password"
+                           class="<?php echo errorClass($passwordErrors, "new_password"); ?>">
                     <button type="button" class="eye-button" data-target="new-password">
                         <i class="fa-regular fa-eye-slash"></i>
                     </button>
                 </div>
+                <p class="field-error"><?php echo errorText($passwordErrors, "new_password"); ?></p>
 
                 <label for="confirm-password">Confirm New Password *</label>
                 <div class="password-box">
-                    <input type="password" id="confirm-password" name="confirm_password" required>
+                    <input type="password"
+                           id="confirm-password"
+                           name="confirm_password"
+                           class="<?php echo errorClass($passwordErrors, "confirm_password"); ?>">
                     <button type="button" class="eye-button" data-target="confirm-password">
                         <i class="fa-regular fa-eye-slash"></i>
                     </button>
                 </div>
+                <p class="field-error"><?php echo errorText($passwordErrors, "confirm_password"); ?></p>
+
+                <p class="field-error"><?php echo errorText($passwordErrors, "general"); ?></p>
 
                 <button type="submit" class="change-password-button">Change Password</button>
 
@@ -156,4 +181,4 @@ include __DIR__ . "/../../components/header.php";
 
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/account-settings.js"></script>
 
-<?php include __DIR__ . "/../../components/footer.php"; ?>
+<?php include __DIR__ . "/../../components/footer.php"; ?>
