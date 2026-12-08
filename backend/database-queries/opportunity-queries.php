@@ -121,7 +121,7 @@ function getPublishedRows($connection) {
 
     $sql = "SELECT p.id, p.image, p.title, p.cause, p.short_description, p.activity_date,
                    p.location_type, p.start_time, p.end_time, p.location, p.good_for,
-                   p.duration, p.skills, o.organization_name, o.city_province
+                   p.duration, p.skills, p.is_featured, o.organization_name, o.city_province
             FROM opportunities p
             INNER JOIN organizations o ON o.id = p.organization_id
             WHERE p.status = 'published' AND o.status = 'approved'
@@ -136,6 +136,19 @@ function getPublishedRows($connection) {
     }
 
     return $rows;
+}
+
+
+function getFeaturedOpportunities($connection) {
+    $featured = [];
+
+    foreach (getPublishedRows($connection) as $row) {
+        if ($row["is_featured"] == 1) {
+            $featured[] = makeOpportunityCard($row);
+        }
+    }
+
+    return array_slice($featured, 0, 4);
 }
 
 

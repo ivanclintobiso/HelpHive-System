@@ -81,7 +81,7 @@ if (isset($_SESSION["profile_success"])) {
 $profile = getUserProfile($connection, $_SESSION["user_id"]);
 
 if ($profile == null) {
-    header("Location: " . BASE_URL . "/backend/form-actions/logout-action.php");
+    header("Location: " . BASE_URL . "/backend/form-actions/logout-action.php?csrf_token=" . getCsrfToken());
     exit;
 }
 
@@ -159,6 +159,7 @@ include __DIR__ . "/../../components/header.php";
               class="profile-form <?php echo $editingClass; ?>"
               id="profile-form"
               novalidate>
+            <?php echo csrfField(); ?>
 
             <section class="profile-card">
 
@@ -268,8 +269,8 @@ include __DIR__ . "/../../components/header.php";
                             <input type="text"
                                    id="phone"
                                    name="phone"
-                                   class="field-input <?php echo errorClass($errors, "phone"); ?>"
-                                   placeholder="Enter your phone number"
+                                   class="field-input phone-input <?php echo errorClass($errors, "phone"); ?>"
+                                   placeholder="09XX XXX XXXX"
                                    value="<?php echo safe($values["phone"]); ?>"
                                    readonly>
                             <i class="fa-solid fa-pencil field-pencil"></i>
@@ -407,6 +408,7 @@ include __DIR__ . "/../../components/header.php";
 
 </div>
 
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/phone-input.js"></script>
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/my-profile.js"></script>
 
 <?php include __DIR__ . "/../../components/footer.php"; ?>

@@ -9,6 +9,7 @@ if (!isset($_SESSION["user_id"])) {
 
 $pageTitle = "Register Organization";
 $pageCss = "register-organization";
+$extraCss = ["image-preview"];
 
 
 function safe($text) {
@@ -98,6 +99,7 @@ include __DIR__ . "/../../components/header.php";
               action="<?php echo BASE_URL; ?>/backend/form-actions/register-organization-action.php"
               enctype="multipart/form-data"
               novalidate>
+            <?php echo csrfField(); ?>
 
             <?php if (isset($errors["general"])) { ?>
                 <div class="form-errors">
@@ -225,8 +227,8 @@ include __DIR__ . "/../../components/header.php";
                 <input type="text"
                        id="contact-number"
                        name="contact_number"
-                       class="form-input <?php echo errorClass($errors, "contact_number"); ?>"
-                       placeholder="Enter the contact number"
+                       class="form-input phone-input <?php echo errorClass($errors, "contact_number"); ?>"
+                       placeholder="09XX XXX XXXX"
                        value="<?php echo oldValue($old, "contact_number"); ?>">
                 <p class="field-error"><?php echo errorText($errors, "contact_number"); ?></p>
             </div>
@@ -285,6 +287,8 @@ include __DIR__ . "/../../components/header.php";
 
 </main>
 
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/phone-input.js"></script>
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/image-preview.js"></script>
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/register-organization.js"></script>
 
 <?php include __DIR__ . "/../../components/footer.php"; ?>

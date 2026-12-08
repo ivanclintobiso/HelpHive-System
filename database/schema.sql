@@ -89,6 +89,7 @@ CREATE TABLE IF NOT EXISTS opportunities (
     instructions      TEXT         NOT NULL,
     status            VARCHAR(20)  NOT NULL DEFAULT 'draft',
     rejection_reason  VARCHAR(255) NOT NULL DEFAULT '',
+    is_featured       TINYINT(1)   NOT NULL DEFAULT 0,
     created_at        TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_opportunities_org (organization_id),
     INDEX idx_opportunities_status_date (status, activity_date),
@@ -174,4 +175,28 @@ CREATE TABLE IF NOT EXISTS contact_messages (
     message    TEXT         NOT NULL,
     is_read    TINYINT      NOT NULL DEFAULT 0,
     created_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------
+-- 8. password_resets  (6-digit codes for Forgot Password)
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS password_resets (
+    id         INT AUTO_INCREMENT PRIMARY KEY,
+    email      VARCHAR(150) NOT NULL,
+    code_hash  VARCHAR(255) NOT NULL,
+    attempts   TINYINT      NOT NULL DEFAULT 0,
+    expires_at DATETIME     NOT NULL,
+    created_at DATETIME     NOT NULL,
+    INDEX idx_password_resets_email (email)
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------
+-- 9. login_attempts  (wrong passwords, used to lock too many tries)
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS login_attempts (
+    id           INT AUTO_INCREMENT PRIMARY KEY,
+    email        VARCHAR(150) NOT NULL,
+    ip_address   VARCHAR(60)  NOT NULL DEFAULT '',
+    attempted_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_login_attempts_email (email, attempted_at)
 ) ENGINE=InnoDB;

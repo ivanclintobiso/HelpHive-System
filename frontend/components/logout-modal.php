@@ -7,7 +7,7 @@
 
         <div class="logout-buttons">
             <button type="button" class="logout-cancel" id="logout-cancel">Cancel</button>
-            <a href="<?php echo BASE_URL; ?>/backend/form-actions/logout-action.php" class="logout-confirm">Log Out</a>
+            <a href="<?php echo BASE_URL; ?>/backend/form-actions/logout-action.php?csrf_token=<?php echo getCsrfToken(); ?>" class="logout-confirm">Log Out</a>
         </div>
 
     </div>

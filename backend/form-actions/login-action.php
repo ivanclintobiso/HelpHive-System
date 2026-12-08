@@ -1,8 +1,10 @@
 <?php
 include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
+stopIfCsrfInvalid();
 
 include __DIR__ . "/../settings/app-settings.php";
+include __DIR__ . "/../database-queries/login-attempt-queries.php";
 
 $homePage = BASE_URL . "/frontend/pages/home.php";
 $dashboardPage = BASE_URL . "/frontend/pages/admin/dashboard.php";
@@ -81,28 +83,48 @@ $user = null;
 $isTestAccount = false;
 $isTestAdmin = false;
 $isTestBanned = false;
+$attemptConnection = null;
 
 if (count($errors) == 0) {
 
-    if (TEST_ACCOUNT_ENABLED && strtolower($email) == TEST_ACCOUNT_EMAIL) {
+    $lowerEmail = strtolower($email);
+    $isTestEmail = false;
 
-        if ($password == TEST_ACCOUNT_PASSWORD) {
+    if (TEST_ACCOUNT_ENABLED) {
+        if ($lowerEmail == TEST_ACCOUNT_EMAIL || $lowerEmail == TEST_BANNED_EMAIL || $lowerEmail == TEST_ADMIN_EMAIL) {
+            $isTestEmail = true;
+        }
+    }
+
+    $databaseFailed = false;
+
+    if (!$isTestEmail) {
+        $keepGoingOnFailure = true;
+        include __DIR__ . "/../settings/database-connection.php";
+
+        if ($connectionFailed) {
+            $databaseFailed = true;
+        } else {
+            $attemptConnection = $connection;
+        }
+    }
+
+    if ($databaseFailed) {
+
+        $errors["email"] = "We could not reach the database right now. Please try again later.";
+
+    } else if (isLoginLocked($attemptConnection, $email)) {
+
+        $minutesLeft = getLoginLockMinutesLeft($attemptConnection, $email);
+        $errors["password"] = "Too many wrong passwords. Please try again in " . $minutesLeft . " minute(s).";
+
+    } else if ($isTestEmail) {
+
+        if ($lowerEmail == TEST_ACCOUNT_EMAIL && $password == TEST_ACCOUNT_PASSWORD) {
             $isTestAccount = true;
-        } else {
-            $errors["password"] = "Incorrect password. Please try again.";
-        }
-
-    } else if (TEST_ACCOUNT_ENABLED && strtolower($email) == TEST_BANNED_EMAIL) {
-
-        if ($password == TEST_BANNED_PASSWORD) {
+        } else if ($lowerEmail == TEST_BANNED_EMAIL && $password == TEST_BANNED_PASSWORD) {
             $isTestBanned = true;
-        } else {
-            $errors["password"] = "Incorrect password. Please try again.";
-        }
-
-    } else if (TEST_ACCOUNT_ENABLED && strtolower($email) == TEST_ADMIN_EMAIL) {
-
-        if ($password == TEST_ADMIN_PASSWORD) {
+        } else if ($lowerEmail == TEST_ADMIN_EMAIL && $password == TEST_ADMIN_PASSWORD) {
             $isTestAdmin = true;
         } else {
             $errors["password"] = "Incorrect password. Please try again.";
@@ -110,22 +132,24 @@ if (count($errors) == 0) {
 
     } else {
 
-        $keepGoingOnFailure = true;
-        include __DIR__ . "/../settings/database-connection.php";
         include_once __DIR__ . "/../database-queries/user-queries.php";
 
-        if ($connectionFailed) {
-            $errors["email"] = "We could not reach the database right now. Please try again later.";
-        } else {
-            $user = getUserByEmail($connection, $email);
+        $user = getUserByEmail($connection, $email);
 
-            if ($user == null) {
-                $errors["email"] = "No account was found with that email.";
-            } else if (!password_verify($password, $user["password"])) {
-                $errors["password"] = "Incorrect password. Please try again.";
-            }
+        if ($user == null) {
+            $errors["email"] = "No account was found with that email.";
+        } else if (!password_verify($password, $user["password"])) {
+            $errors["password"] = "Incorrect password. Please try again.";
         }
 
+    }
+
+    if (count($errors) > 0 && !$databaseFailed) {
+        addFailedLogin($attemptConnection, $email);
+    }
+
+    if (count($errors) == 0) {
+        clearFailedLogins($attemptConnection, $email);
     }
 }
 

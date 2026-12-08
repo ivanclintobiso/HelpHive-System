@@ -1,6 +1,7 @@
 <?php
 include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
+stopIfCsrfInvalid();
 
 header("Content-Type: application/json");
 

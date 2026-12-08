@@ -220,6 +220,7 @@ include __DIR__ . "/../../components/header.php";
                         <?php } else { ?>
 
                             <form action="<?php echo BASE_URL; ?>/backend/form-actions/attendance-action.php" method="post">
+                                <?php echo csrfField(); ?>
                                 <input type="hidden" name="record_id" value="<?php echo $record["id"]; ?>">
                                 <input type="hidden" name="opportunity" value="<?php echo $selectedOpportunityId; ?>">
                                 <input type="hidden" name="status" value="<?php echo $selectedStatus; ?>">

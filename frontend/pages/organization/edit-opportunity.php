@@ -2,6 +2,7 @@
 include_once __DIR__ . "/../../../backend/settings/error-handler.php";
 $pageTitle = "Edit Opportunity";
 $pageCss = "edit-opportunity";
+$extraCss = ["image-preview"];
 
 $pageSubtitle = "Update your opportunity details and save your changes.";
 $emptyHeading = "No organization yet";
@@ -183,6 +184,7 @@ include __DIR__ . "/../../components/header.php";
                   method="post"
                   enctype="multipart/form-data"
                   novalidate>
+                <?php echo csrfField(); ?>
 
                 <input type="hidden" name="opportunity_id" value="<?php echo $opportunityId; ?>">
 
@@ -192,11 +194,15 @@ include __DIR__ . "/../../components/header.php";
                 <div class="edit-field">
                     <span class="edit-field-label">Opportunity Image *</span>
 
-                    <label class="edit-upload <?php echo errorClass($errors, "image"); ?>" for="image-input">
+                    <label class="edit-upload <?php if ($opportunity["image"] != "") { echo "has-preview"; } ?> <?php echo errorClass($errors, "image"); ?>" for="image-input">
                         <i class="fa-regular fa-image"></i>
                         <span class="edit-upload-title" id="image-title">Upload an Opportunity Image</span>
                         <span class="edit-upload-text">Choose an image from your device</span>
                         <span class="edit-upload-text">JPG, PNG · Recommended: landscape image</span>
+
+                        <?php if ($opportunity["image"] != "") { ?>
+                            <img class="upload-preview" src="<?php echo BASE_URL; ?>/frontend/assets/uploads/opportunities/<?php echo safe($opportunity["image"]); ?>" alt="Current image">
+                        <?php } ?>
                     </label>
 
                     <input type="file" name="image" id="image-input" accept=".jpg,.jpeg,.png" class="edit-file">
@@ -419,6 +425,7 @@ include __DIR__ . "/../../components/header.php";
 
 </main>
 
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/image-preview.js"></script>
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/edit-opportunity.js"></script>
 
 <?php include __DIR__ . "/../../components/footer-simple.php"; ?>

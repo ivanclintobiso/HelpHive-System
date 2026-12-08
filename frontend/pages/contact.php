@@ -70,6 +70,7 @@ if ($isLoggedIn) {
               action="<?php echo BASE_URL; ?>/backend/form-actions/contact-action.php"
               id="contact-form"
               data-logged-in="<?php echo $loggedInText; ?>">
+            <?php echo csrfField(); ?>
 
             <?php if (isset($errors["general"])) { ?>
                 <div class="form-errors">

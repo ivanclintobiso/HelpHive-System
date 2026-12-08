@@ -9,7 +9,7 @@
             <?php echo htmlspecialchars($banReason); ?>
         </div>
 
-        <a href="<?php echo BASE_URL; ?>/backend/form-actions/logout-action.php" class="ban-logout">Log Out</a>
+        <a href="<?php echo BASE_URL; ?>/backend/form-actions/logout-action.php?csrf_token=<?php echo getCsrfToken(); ?>" class="ban-logout">Log Out</a>
 
     </div>
 

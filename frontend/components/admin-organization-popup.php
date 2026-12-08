@@ -103,6 +103,7 @@ if ($organizationStatus == "declined") {
                 <?php if ($organizationStatus == "pending") { ?>
 
                     <form method="post" action="<?php echo $actionUrl; ?>" class="detail-form">
+                        <?php echo csrfField(); ?>
                         <input type="hidden" name="organization_id" value="<?php echo $organization["id"]; ?>">
                         <input type="hidden" name="action" value="approve">
                         <input type="hidden" name="return_url" value="<?php echo safe($returnUrl); ?>">
@@ -116,6 +117,7 @@ if ($organizationStatus == "declined") {
                     </form>
 
                     <form method="post" action="<?php echo $actionUrl; ?>" class="detail-form detail-form-small">
+                        <?php echo csrfField(); ?>
                         <input type="hidden" name="organization_id" value="<?php echo $organization["id"]; ?>">
                         <input type="hidden" name="action" value="reject">
                         <input type="hidden" name="reason" value="" class="reason-field">
@@ -132,6 +134,7 @@ if ($organizationStatus == "declined") {
                 <?php } else if ($organizationStatus == "approved") { ?>
 
                     <form method="post" action="<?php echo $actionUrl; ?>" class="detail-form">
+                        <?php echo csrfField(); ?>
                         <input type="hidden" name="organization_id" value="<?php echo $organization["id"]; ?>">
                         <input type="hidden" name="action" value="suspend">
                         <input type="hidden" name="reason" value="" class="reason-field">
@@ -149,6 +152,7 @@ if ($organizationStatus == "declined") {
                 <?php } else if ($organizationStatus == "suspended") { ?>
 
                     <form method="post" action="<?php echo $actionUrl; ?>" class="detail-form">
+                        <?php echo csrfField(); ?>
                         <input type="hidden" name="organization_id" value="<?php echo $organization["id"]; ?>">
                         <input type="hidden" name="action" value="reactivate">
                         <input type="hidden" name="return_url" value="<?php echo safe($returnUrl); ?>">

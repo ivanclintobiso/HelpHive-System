@@ -1,0 +1,33 @@
+.upload-box.has-preview,
+.edit-upload.has-preview {
+    height: auto;
+    padding: 12px;
+}
+
+.upload-box.has-preview > *:not(.upload-preview):not(.upload-change-text),
+.edit-upload.has-preview > *:not(.upload-preview):not(.upload-change-text) {
+    display: none;
+}
+
+.upload-preview {
+    display: none;
+    width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.has-preview .upload-preview {
+    display: block;
+}
+
+.upload-change-text {
+    display: none;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: #5c9679;
+}
+
+.has-preview .upload-change-text {
+    display: block;
+}

@@ -1,6 +1,8 @@
 var overlay = document.getElementById("auth-overlay");
 var loginCard = document.getElementById("login-card");
 var signupCard = document.getElementById("signup-card");
+var forgotCard = document.getElementById("forgot-card");
+var allCards = document.querySelectorAll(".auth-card");
 
 
 function removeAuthFromUrl() {
@@ -10,11 +12,14 @@ function removeAuthFromUrl() {
 }
 
 function openCard(cardName) {
-    loginCard.classList.remove("show");
-    signupCard.classList.remove("show");
+    allCards.forEach(function (card) {
+        card.classList.remove("show");
+    });
 
     if (cardName == "login") {
         loginCard.classList.add("show");
+    } else if (cardName == "forgot") {
+        forgotCard.classList.add("show");
     } else {
         signupCard.classList.add("show");
     }
@@ -57,12 +62,6 @@ document.addEventListener("click", function (event) {
         closeCard();
         return;
     }
-
-    var socialButton = event.target.closest(".social-button");
-
-    if (socialButton) {
-        alert(socialButton.dataset.provider + " sign-in is not available yet.");
-    }
 });
 
 
@@ -70,4 +69,4 @@ document.addEventListener("keydown", function (event) {
     if (event.key == "Escape") {
         closeCard();
     }
-});
+});

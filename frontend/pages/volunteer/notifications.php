@@ -127,6 +127,7 @@ include __DIR__ . "/../../components/header.php";
 
             <?php if ($unreadCount > 0) { ?>
                 <form method="post" action="<?php echo BASE_URL; ?>/backend/form-actions/mark-notifications-read-action.php">
+                    <?php echo csrfField(); ?>
                     <button type="submit" class="mark-read-button">Mark all as read</button>
                 </form>
             <?php } ?>
@@ -195,6 +196,7 @@ include __DIR__ . "/../../components/header.php";
                             <span class="notification-dot"></span>
 
                             <form method="post" action="<?php echo BASE_URL; ?>/backend/form-actions/mark-notification-read-action.php">
+                                <?php echo csrfField(); ?>
                                 <input type="hidden" name="notification_id" value="<?php echo $notification["id"]; ?>">
                                 <input type="hidden" name="filter" value="<?php echo $filter; ?>">
                                 <button type="submit" class="notification-read-button">Mark as read</button>
@@ -202,6 +204,7 @@ include __DIR__ . "/../../components/header.php";
                         <?php } ?>
 
                         <form method="post" action="<?php echo BASE_URL; ?>/backend/form-actions/delete-notification-action.php">
+                            <?php echo csrfField(); ?>
                             <input type="hidden" name="notification_id" value="<?php echo $notification["id"]; ?>">
                             <input type="hidden" name="filter" value="<?php echo $filter; ?>">
                             <button type="button" class="notification-delete-button" title="Delete notification">

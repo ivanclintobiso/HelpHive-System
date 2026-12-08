@@ -1219,3 +1219,94 @@ body.popup-open {
         grid-template-columns: 1fr;
     }
 }
+
+
+.featured-note {
+    margin: 0 0 16px;
+    font-size: 0.85rem;
+    color: #555555;
+}
+
+.featured-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e3e3e3;
+    cursor: pointer;
+}
+
+.featured-row .attention-title,
+.featured-row .attention-note {
+    display: block;
+}
+
+.featured-count {
+    margin: 14px 0;
+    font-size: 0.85rem;
+    color: #555555;
+}
+
+
+.admin-form-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.admin-form {
+    max-width: 480px;
+}
+
+.admin-form-field {
+    margin-bottom: 14px;
+}
+
+.admin-form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1b2227;
+}
+
+.admin-form-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid #3a4652;
+    border-radius: 10px;
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    box-sizing: border-box;
+}
+
+.admin-form-input.input-error {
+    border-color: #c0392b;
+}
+
+.admin-form-error {
+    min-height: 16px;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    color: #c0392b;
+}
+
+.admin-form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.featured-chip {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 10px;
+    border-radius: 30px;
+    background-color: #fff4d6;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #8a6a00;
+}

@@ -78,7 +78,7 @@ function getSidebarClass($pageName, $currentPage) {
 
     <hr class="sidebar-divider">
 
-    <a href="<?php echo BASE_URL; ?>/backend/form-actions/logout-action.php" class="sidebar-link logout-link">
+    <a href="<?php echo BASE_URL; ?>/backend/form-actions/logout-action.php?csrf_token=<?php echo getCsrfToken(); ?>" class="sidebar-link logout-link">
         <img src="<?php echo BASE_URL; ?>/frontend/assets/images/logout--allprofilepage.png" alt="" class="sidebar-icon">
         <span>Log Out</span>
     </a>

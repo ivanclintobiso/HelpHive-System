@@ -47,11 +47,8 @@ registerForm.addEventListener("submit", function (event) {
     } else {
         var digitsOnly = contactNumber.replace(/[^0-9]/g, "");
 
-        if (/[^0-9+() -]/.test(contactNumber)) {
-            showError("contact_number", "Contact number can only have numbers, spaces, +, - and ( ).");
-            hasError = true;
-        } else if (digitsOnly.length < 7 || digitsOnly.length > 15) {
-            showError("contact_number", "Please enter a valid contact number.");
+        if (!/^09[0-9]{9}$/.test(digitsOnly)) {
+            showError("contact_number", "Please enter a valid Philippine mobile number, for example 0917 123 4567.");
             hasError = true;
         }
     }

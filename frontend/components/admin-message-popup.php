@@ -76,6 +76,7 @@ if ($isRead) {
                 </div>
 
                 <form method="post" action="<?php echo $actionUrl; ?>" class="message-reply reply-form">
+                    <?php echo csrfField(); ?>
                     <input type="hidden" name="message_id" value="<?php echo $message["id"]; ?>">
                     <input type="hidden" name="action" value="reply">
                     <input type="hidden" name="return_url" value="<?php echo safe($returnUrl); ?>">
@@ -94,6 +95,7 @@ if ($isRead) {
             <div class="detail-actions">
 
                 <form method="post" action="<?php echo $actionUrl; ?>" class="detail-form">
+                    <?php echo csrfField(); ?>
                     <input type="hidden" name="message_id" value="<?php echo $message["id"]; ?>">
                     <input type="hidden" name="return_url" value="<?php echo safe($returnUrl); ?>">
 

@@ -1,10 +1,12 @@
 <?php
 include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
+stopIfCsrfInvalid();
 
 include __DIR__ . "/../settings/app-settings.php";
 include __DIR__ . "/../settings/connection-with-test-mode.php";
 include __DIR__ . "/../database-queries/organization-queries.php";
+include __DIR__ . "/../settings/validation-helpers.php";
 include __DIR__ . "/../database-queries/notification-queries.php";
 
 $registerPage = BASE_URL . "/frontend/pages/organization/register-organization.php";
@@ -117,14 +119,8 @@ if ($streetAddress == "") {
 
 if ($contactNumber == "") {
     $errors["contact_number"] = "Contact number is required.";
-} else {
-    $digitsOnly = preg_replace("/[^0-9]/", "", $contactNumber);
-
-    if (preg_match('/[^0-9+() -]/', $contactNumber)) {
-        $errors["contact_number"] = "Contact number can only have numbers, spaces, +, - and ( ).";
-    } else if (strlen($digitsOnly) < 7 || strlen($digitsOnly) > 15) {
-        $errors["contact_number"] = "Please enter a valid contact number.";
-    }
+} else if (!isValidPhoneNumber($contactNumber)) {
+    $errors["contact_number"] = getPhoneErrorText();
 }
 
 if ($website == "") {
@@ -201,7 +197,7 @@ $organization = [
     "city_province" => $cityProvince,
     "street_address" => $streetAddress,
     "email" => $email,
-    "contact_number" => $contactNumber,
+    "contact_number" => cleanPhoneNumber($contactNumber),
     "website" => $website,
     "contact_name" => $contactName,
     "position_role" => $position

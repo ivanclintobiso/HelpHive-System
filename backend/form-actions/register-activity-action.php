@@ -1,6 +1,7 @@
 <?php
 include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
+stopIfCsrfInvalid();
 
 include __DIR__ . "/../settings/app-settings.php";
 
@@ -24,6 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
 
 include __DIR__ . "/../settings/connection-with-test-mode.php";
 include __DIR__ . "/../database-queries/registration-queries.php";
+include __DIR__ . "/../settings/validation-helpers.php";
 
 
 function getPostText($name) {
@@ -67,14 +69,10 @@ $errors = [];
 
 if ($contactNumber == "") {
     $errors["contact_number"] = "Please enter your contact number.";
+} else if (!isValidPhoneNumber($contactNumber)) {
+    $errors["contact_number"] = getPhoneErrorText();
 } else {
-    $digitsOnly = preg_replace("/[^0-9]/", "", $contactNumber);
-
-    if (preg_match('/[^0-9+() -]/', $contactNumber)) {
-        $errors["contact_number"] = "Contact number can only have numbers, spaces, +, - and ( ).";
-    } else if (strlen($digitsOnly) < 7 || strlen($digitsOnly) > 15) {
-        $errors["contact_number"] = "Please enter a valid contact number.";
-    }
+    $contactNumber = cleanPhoneNumber($contactNumber);
 }
 
 if ($reason == "") {

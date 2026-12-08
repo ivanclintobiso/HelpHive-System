@@ -1,7 +1,16 @@
 <?php
 include_once __DIR__ . "/../../backend/settings/error-handler.php";
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+
 $pageTitle = "Home";
 $pageCss = "home";
+
+include __DIR__ . "/../../backend/settings/guest-connection.php";
+include __DIR__ . "/../../backend/database-queries/opportunity-queries.php";
+
+$featuredOpportunities = getFeaturedOpportunities($connection);
 include __DIR__ . "/../components/header.php";
 ?>
 
@@ -92,77 +101,103 @@ include __DIR__ . "/../components/header.php";
 
         <div class="cause-cards">
 
-            <div class="cause-card">
-                <img src="<?php echo BASE_URL; ?>/frontend/assets/images/environmentnatureoriginal-homepage.png"
-                     alt="Volunteers planting a tree"
-                     class="cause-image">
+            <?php if (count($featuredOpportunities) > 0) { ?>
 
-                <div class="cause-body">
-                    <h3>Environment &amp; Nature</h3>
-                    <p>
-                        Help protect our planet through tree planting, cleanups,
-                        and environmental activities.
-                    </p>
-                    <a href="<?php echo BASE_URL; ?>/frontend/pages/search.php?cause=environment" class="btn-outline">
-                        Explore Cause
-                        <span class="arrow">&rarr;</span>
-                    </a>
+                <?php foreach ($featuredOpportunities as $opportunity) { ?>
+
+                    <div class="cause-card">
+                        <img src="<?php echo $opportunity["image_url"]; ?>"
+                             alt="<?php echo htmlspecialchars($opportunity["title"]); ?>"
+                             class="cause-image">
+
+                        <div class="cause-body">
+                            <h3><?php echo htmlspecialchars($opportunity["title"]); ?></h3>
+                            <p><?php echo htmlspecialchars($opportunity["description"]); ?></p>
+                            <a href="<?php echo BASE_URL; ?>/frontend/pages/opportunity.php?id=<?php echo $opportunity["id"]; ?>" class="btn-outline">
+                                View Opportunity
+                                <span class="arrow">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+
+                <?php } ?>
+
+            <?php } else { ?>
+
+
+                <div class="cause-card">
+                    <img src="<?php echo BASE_URL; ?>/frontend/assets/images/environmentnatureoriginal-homepage.png"
+                         alt="Volunteers planting a tree"
+                         class="cause-image">
+
+                    <div class="cause-body">
+                        <h3>Environment &amp; Nature</h3>
+                        <p>
+                            Help protect our planet through tree planting, cleanups,
+                            and environmental activities.
+                        </p>
+                        <a href="<?php echo BASE_URL; ?>/frontend/pages/search.php?cause=environment" class="btn-outline">
+                            Explore Cause
+                            <span class="arrow">&rarr;</span>
+                        </a>
+                    </div>
                 </div>
-            </div>
 
-            <div class="cause-card">
-                <img src="<?php echo BASE_URL; ?>/frontend/assets/images/educationyouth-homepage.png.png"
-                     alt="Volunteer teaching children"
-                     class="cause-image">
+                <div class="cause-card">
+                    <img src="<?php echo BASE_URL; ?>/frontend/assets/images/educationyouth-homepage.png.png"
+                         alt="Volunteer teaching children"
+                         class="cause-image">
 
-                <div class="cause-body">
-                    <h3>Education &amp; Youth</h3>
-                    <p>
-                        Inspire young minds by tutoring, reading together,
-                        and supporting learning programs.
-                    </p>
-                    <a href="<?php echo BASE_URL; ?>/frontend/pages/search.php?cause=education" class="btn-outline">
-                        Explore Cause
-                        <span class="arrow">&rarr;</span>
-                    </a>
+                    <div class="cause-body">
+                        <h3>Education &amp; Youth</h3>
+                        <p>
+                            Inspire young minds by tutoring, reading together,
+                            and supporting learning programs.
+                        </p>
+                        <a href="<?php echo BASE_URL; ?>/frontend/pages/search.php?cause=education" class="btn-outline">
+                            Explore Cause
+                            <span class="arrow">&rarr;</span>
+                        </a>
+                    </div>
                 </div>
-            </div>
 
-            <div class="cause-card">
-                <img src="<?php echo BASE_URL; ?>/frontend/assets/images/communitysupport-homepage.png.png"
-                     alt="Volunteers serving food"
-                     class="cause-image">
+                <div class="cause-card">
+                    <img src="<?php echo BASE_URL; ?>/frontend/assets/images/communitysupport-homepage.png.png"
+                         alt="Volunteers serving food"
+                         class="cause-image">
 
-                <div class="cause-body">
-                    <h3>Community Support</h3>
-                    <p>
-                        Support families and neighbors through food drives,
-                        donation programs, and outreach.
-                    </p>
-                    <a href="<?php echo BASE_URL; ?>/frontend/pages/search.php?cause=community" class="btn-outline">
-                        Explore Cause
-                        <span class="arrow">&rarr;</span>
-                    </a>
+                    <div class="cause-body">
+                        <h3>Community Support</h3>
+                        <p>
+                            Support families and neighbors through food drives,
+                            donation programs, and outreach.
+                        </p>
+                        <a href="<?php echo BASE_URL; ?>/frontend/pages/search.php?cause=community" class="btn-outline">
+                            Explore Cause
+                            <span class="arrow">&rarr;</span>
+                        </a>
+                    </div>
                 </div>
-            </div>
 
-            <div class="cause-card">
-                <img src="<?php echo BASE_URL; ?>/frontend/assets/images/animalwelfare-homepage.png.png"
-                     alt="Volunteer feeding rescued dogs"
-                     class="cause-image">
+                <div class="cause-card">
+                    <img src="<?php echo BASE_URL; ?>/frontend/assets/images/animalwelfare-homepage.png.png"
+                         alt="Volunteer feeding rescued dogs"
+                         class="cause-image">
 
-                <div class="cause-body">
-                    <h3>Animal Welfare</h3>
-                    <p>
-                        Give animals a little extra love by helping at shelters
-                        and supporting animal care.
-                    </p>
-                    <a href="<?php echo BASE_URL; ?>/frontend/pages/search.php?cause=animal" class="btn-outline">
-                        Explore Cause
-                        <span class="arrow">&rarr;</span>
-                    </a>
+                    <div class="cause-body">
+                        <h3>Animal Welfare</h3>
+                        <p>
+                            Give animals a little extra love by helping at shelters
+                            and supporting animal care.
+                        </p>
+                        <a href="<?php echo BASE_URL; ?>/frontend/pages/search.php?cause=animal" class="btn-outline">
+                            Explore Cause
+                            <span class="arrow">&rarr;</span>
+                        </a>
+                    </div>
                 </div>
-            </div>
+
+            <?php } ?>
 
         </div>
     </section>

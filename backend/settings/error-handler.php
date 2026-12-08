@@ -240,3 +240,5 @@ function handleShutdown() {
 set_exception_handler("handleUncaughtError");
 set_error_handler("handleWarning");
 register_shutdown_function("handleShutdown");
+
+include_once __DIR__ . "/csrf-protection.php";

@@ -153,7 +153,8 @@ function getAdminReturnUrl() {
         "users.php",
         "opportunities.php",
         "organizations.php",
-        "messages.php"
+        "messages.php",
+        "admins.php"
     ];
 
     $pageName = strtok($url, "?");

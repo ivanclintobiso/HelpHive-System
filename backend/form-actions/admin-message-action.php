@@ -1,6 +1,7 @@
 <?php
 include_once __DIR__ . "/../../backend/settings/error-handler.php";
 include __DIR__ . "/../access-control/admin-required.php";
+stopIfCsrfInvalid();
 
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: " . BASE_URL . "/frontend/pages/admin/dashboard.php");

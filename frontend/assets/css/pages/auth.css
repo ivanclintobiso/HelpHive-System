@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
 
 
 body.auth-open {
@@ -122,6 +123,8 @@ body.auth-open {
     font-family: inherit;
     font-size: 0.95rem;
     color: #222222;
+    text-decoration: none;
+    box-sizing: border-box;
     cursor: pointer;
 }
 
@@ -272,4 +275,157 @@ body.auth-open {
     .auth-row {
         gap: 14px;
     }
-}
+}
+
+
+.forgot-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin: 20px auto 0;
+    background-color: #efefef;
+    border-radius: 14px;
+    font-size: 1.3rem;
+    color: #1b2125;
+}
+
+.forgot-icon-green {
+    background-color: #dff0e5;
+    border-radius: 50%;
+    color: #4f9a6a;
+}
+
+#forgot-card .auth-title {
+    margin-top: 12px;
+    font-size: 1.05rem;
+}
+
+.forgot-text {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #3a4652;
+}
+
+.forgot-note {
+    margin-top: 12px;
+    padding: 9px 14px;
+    background-color: #fdf3d4;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #5c4300;
+}
+
+.auth-password-box {
+    position: relative;
+}
+
+.auth-password-box .auth-input {
+    padding-right: 52px;
+}
+
+.auth-eye {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 52px;
+    height: 51px;
+    background: none;
+    border: none;
+    font-size: 0.95rem;
+    color: #3a4652;
+    cursor: pointer;
+}
+
+.code-input {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.5em;
+    padding-left: 30px;
+}
+
+.code-input::placeholder {
+    font-size: 1.3rem;
+    font-style: normal;
+    letter-spacing: 0.5em;
+}
+
+.forgot-general {
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: #b02a2a;
+}
+
+.forgot-general:empty {
+    display: none;
+}
+
+.forgot-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px;
+    margin-top: 16px;
+    background-color: #f4bd35;
+    border: none;
+    border-radius: 30px;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1b2125;
+    cursor: pointer;
+}
+
+.forgot-submit:hover {
+    background-color: #dca62c;
+}
+
+.forgot-success .forgot-submit {
+    margin-top: 22px;
+}
+
+.forgot-resend {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: #3a4652;
+}
+
+.forgot-link-button {
+    background: none;
+    border: none;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #4e8c6d;
+    cursor: pointer;
+}
+
+.forgot-link-button:hover {
+    text-decoration: underline;
+}
+
+.forgot-back {
+    margin: 12px 0 6px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: #3a4652;
+}
+
+.forgot-back a {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-weight: 700;
+    color: #4e8c6d;
+}
+
+.forgot-back a:hover {
+    text-decoration: underline;
+}
+

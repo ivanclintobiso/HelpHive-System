@@ -140,6 +140,7 @@ $dateAndTime = getActivityDateText($opportunity["activity_date"]) . " &middot; "
                 <?php if ($opportunityStatus == "pending_review") { ?>
 
                     <form method="post" action="<?php echo $actionUrl; ?>" class="detail-form">
+                        <?php echo csrfField(); ?>
                         <input type="hidden" name="opportunity_id" value="<?php echo $opportunity["id"]; ?>">
                         <input type="hidden" name="action" value="approve">
                         <input type="hidden" name="return_url" value="<?php echo safe($returnUrl); ?>">
@@ -153,6 +154,7 @@ $dateAndTime = getActivityDateText($opportunity["activity_date"]) . " &middot; "
                     </form>
 
                     <form method="post" action="<?php echo $actionUrl; ?>" class="detail-form detail-form-small">
+                        <?php echo csrfField(); ?>
                         <input type="hidden" name="opportunity_id" value="<?php echo $opportunity["id"]; ?>">
                         <input type="hidden" name="action" value="reject">
                         <input type="hidden" name="reason" value="" class="reason-field">
@@ -169,6 +171,7 @@ $dateAndTime = getActivityDateText($opportunity["activity_date"]) . " &middot; "
                 <?php } else if ($opportunityStatus == "published") { ?>
 
                     <form method="post" action="<?php echo $actionUrl; ?>" class="detail-form">
+                        <?php echo csrfField(); ?>
                         <input type="hidden" name="opportunity_id" value="<?php echo $opportunity["id"]; ?>">
                         <input type="hidden" name="action" value="remove">
                         <input type="hidden" name="reason" value="" class="reason-field">
@@ -186,6 +189,7 @@ $dateAndTime = getActivityDateText($opportunity["activity_date"]) . " &middot; "
                 <?php } else if ($opportunityStatus == "removed") { ?>
 
                     <form method="post" action="<?php echo $actionUrl; ?>" class="detail-form">
+                        <?php echo csrfField(); ?>
                         <input type="hidden" name="opportunity_id" value="<?php echo $opportunity["id"]; ?>">
                         <input type="hidden" name="action" value="restore">
                         <input type="hidden" name="return_url" value="<?php echo safe($returnUrl); ?>">

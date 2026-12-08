@@ -1,4 +1,6 @@
 <?php
+include_once __DIR__ . "/../settings/mail-helper.php";
+
 
 function getTestNotifications() {
     if (!isset($_SESSION["test_notifications"])) {
@@ -66,7 +68,45 @@ function createNotification($connection, $userId, $type, $title, $message) {
     $statement = $connection->prepare($sql);
     $statement->bind_param("isss", $userId, $type, $title, $message);
 
-    return $statement->execute();
+    $isSaved = $statement->execute();
+
+    if ($isSaved) {
+        sendNotificationEmail($connection, $userId, $title, $message);
+    }
+
+    return $isSaved;
+}
+
+
+function sendNotificationEmail($connection, $userId, $title, $message) {
+    if (!SEND_REAL_EMAIL) {
+        return false;
+    }
+
+    $sql = "SELECT first_name, email, email_notifications FROM users WHERE id = ?";
+
+    $statement = $connection->prepare($sql);
+    $statement->bind_param("i", $userId);
+    $statement->execute();
+
+    $result = $statement->get_result();
+    $user = $result->fetch_assoc();
+
+    if ($user == null) {
+        return false;
+    }
+
+    if ($user["email_notifications"] != 1) {
+        return false;
+    }
+
+    $body = "Hello " . $user["first_name"] . ",\n\n";
+    $body = $body . $message . "\n\n";
+    $body = $body . "You can see all your notifications when you log in to HelpHive.\n";
+    $body = $body . "To stop getting these emails, turn off email notifications in your account settings.\n\n";
+    $body = $body . "HelpHive";
+
+    return sendEmail($user["email"], "HelpHive: " . $title, $body);
 }
 
 

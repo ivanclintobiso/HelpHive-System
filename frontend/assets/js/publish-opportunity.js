@@ -3,24 +3,7 @@ var uploadTitle = document.getElementById("upload-title");
 var uploadBox = document.querySelector(".upload-box");
 
 
-imageInput.addEventListener("change", function () {
-    var file = imageInput.files[0];
-
-    if (!file) {
-        uploadTitle.textContent = "Upload an Opportunity Image";
-        return;
-    }
-
-    if (file.size > 2 * 1024 * 1024) {
-        alert("The image must be 2 MB or smaller.");
-        imageInput.value = "";
-        uploadTitle.textContent = "Upload an Opportunity Image";
-        return;
-    }
-
-    uploadTitle.textContent = file.name;
-    uploadBox.classList.remove("input-error");
-});
+setupImagePreview(imageInput, uploadBox, uploadTitle, "Upload an Opportunity Image");
 
 var popupOverlay = document.getElementById("popup-overlay");
 var continueEditingButton = document.getElementById("continue-editing");

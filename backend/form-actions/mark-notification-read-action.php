@@ -1,6 +1,7 @@
 <?php
 include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
+stopIfCsrfInvalid();
 
 include __DIR__ . "/../settings/connection-with-test-mode.php";
 include __DIR__ . "/../database-queries/notification-queries.php";

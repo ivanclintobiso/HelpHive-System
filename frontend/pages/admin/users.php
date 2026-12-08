@@ -136,6 +136,7 @@ include __DIR__ . "/../../components/admin-top.php";
                                     <?php } else if ($user["status"] == "banned") { ?>
 
                                         <form method="post" action="<?php echo BASE_URL; ?>/backend/form-actions/admin-user-action.php" class="action-form">
+                                            <?php echo csrfField(); ?>
                                             <input type="hidden" name="user_id" value="<?php echo $user["id"]; ?>">
                                             <input type="hidden" name="action" value="unban">
                                             <input type="hidden" name="return_url" value="<?php echo safe($returnUrl); ?>">
@@ -151,6 +152,7 @@ include __DIR__ . "/../../components/admin-top.php";
                                     <?php } else { ?>
 
                                         <form method="post" action="<?php echo BASE_URL; ?>/backend/form-actions/admin-user-action.php" class="action-form">
+                                            <?php echo csrfField(); ?>
                                             <input type="hidden" name="user_id" value="<?php echo $user["id"]; ?>">
                                             <input type="hidden" name="action" value="ban">
                                             <input type="hidden" name="reason" value="" class="reason-field">

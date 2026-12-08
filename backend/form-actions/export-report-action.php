@@ -1,6 +1,7 @@
 <?php
 include_once __DIR__ . "/../../backend/settings/error-handler.php";
 include __DIR__ . "/../access-control/organization-required.php";
+stopIfCsrfInvalid();
 
 
 function cleanCsvText($text) {

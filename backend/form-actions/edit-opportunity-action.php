@@ -1,6 +1,7 @@
 <?php
 include_once __DIR__ . "/../../backend/settings/error-handler.php";
 include __DIR__ . "/../access-control/organization-required.php";
+stopIfCsrfInvalid();
 
 $managePage = BASE_URL . "/frontend/pages/organization/my-organization.php";
 $editPage = BASE_URL . "/frontend/pages/organization/edit-opportunity.php";

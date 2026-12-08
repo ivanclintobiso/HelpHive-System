@@ -36,6 +36,19 @@ foreach ($opportunities as $opportunity) {
     }
 }
 
+$publishedOpportunities = [];
+$featuredCount = 0;
+
+foreach ($opportunities as $opportunity) {
+    if ($opportunity["status"] == "published") {
+        $publishedOpportunities[] = $opportunity;
+
+        if ($opportunity["is_featured"] == 1) {
+            $featuredCount = $featuredCount + 1;
+        }
+    }
+}
+
 $latestOrganizations = array_slice($pendingOrganizations, 0, 5);
 $latestOpportunities = array_slice($pendingOpportunities, 0, 5);
 
@@ -123,5 +136,59 @@ include __DIR__ . "/../../components/admin-top.php";
     <?php } ?>
 
 </section>
+
+<section class="admin-panel">
+
+    <h2 class="panel-heading">Home page: Causes you can support</h2>
+
+    <p class="featured-note">
+        Choose up to 4 available opportunities to show on the home page.
+        If you choose none, the home page shows the default causes.
+    </p>
+
+    <?php if (count($publishedOpportunities) == 0) { ?>
+        <div class="empty-state">
+            <h3>No available opportunities yet</h3>
+            <p>Published opportunities will appear here so you can choose them.</p>
+        </div>
+    <?php } else { ?>
+
+        <form action="<?php echo BASE_URL; ?>/backend/form-actions/admin-featured-action.php" method="POST">
+            <?php echo csrfField(); ?>
+
+            <input type="hidden" name="return_url" value="dashboard.php">
+
+            <?php foreach ($publishedOpportunities as $opportunity) { ?>
+
+                <label class="featured-row">
+
+                    <input type="checkbox"
+                           name="featured_ids[]"
+                           class="featured-checkbox"
+                           value="<?php echo $opportunity["id"]; ?>"
+                           <?php if ($opportunity["is_featured"] == 1) { echo "checked"; } ?>>
+
+                    <span>
+                        <span class="attention-title"><?php echo safe($opportunity["title"]); ?></span>
+                        <span class="attention-note"><?php echo safe($opportunity["organization_name"]); ?></span>
+                    </span>
+
+                </label>
+
+            <?php } ?>
+
+            <p class="featured-count">
+                Selected: <span id="featured-count"><?php echo $featuredCount; ?></span> of 4
+            </p>
+
+            <button type="submit" class="action-button approve">Save home page</button>
+
+        </form>
+
+    <?php } ?>
+
+</section>
+
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/admin-featured.js"></script>
 
 <?php include __DIR__ . "/../../components/admin-bottom.php"; ?>

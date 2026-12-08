@@ -85,6 +85,7 @@ function makeAdminTestOpportunity($id, $organizationName, $ownerId, $title, $sta
         "activity_date" => date("Y-m-d", strtotime("+" . ($id + 5) . " days")),
         "status" => $status,
         "rejection_reason" => "",
+        "is_featured" => 0,
         "created_at" => date("Y-m-d H:i:s", strtotime("-" . $daysAgo . " days")),
         "organization_name" => $organizationName,
         "owner_id" => $ownerId,
@@ -218,7 +219,7 @@ function getOpportunitiesForAdmin($connection) {
     }
 
     $sql = "SELECT p.id, p.title, p.short_description, p.about, p.location, p.activity_date,
-                   p.status, p.rejection_reason, p.created_at,
+                   p.status, p.rejection_reason, p.is_featured, p.created_at,
                    p.image, p.cause, p.what_youll_do, p.location_type,
                    p.start_time, p.end_time, p.volunteers_needed,
                    p.good_for, p.duration, p.skills,
@@ -375,6 +376,36 @@ function updateOpportunityStatus($connection, $opportunityId, $status, $reason) 
 }
 
 
+function saveFeaturedOpportunities($connection, $opportunityIds) {
+    if ($connection == null) {
+        $data = getTestAdminData();
+
+        for ($i = 0; $i < count($data["opportunities"]); $i++) {
+            $data["opportunities"][$i]["is_featured"] = 0;
+
+            if (in_array($data["opportunities"][$i]["id"], $opportunityIds)) {
+                $data["opportunities"][$i]["is_featured"] = 1;
+            }
+        }
+
+        $_SESSION["test_admin_data"] = $data;
+
+        return true;
+    }
+
+    $connection->query("UPDATE opportunities SET is_featured = 0");
+
+    $statement = $connection->prepare("UPDATE opportunities SET is_featured = 1 WHERE id = ? AND status = 'published'");
+
+    foreach ($opportunityIds as $opportunityId) {
+        $statement->bind_param("i", $opportunityId);
+        $statement->execute();
+    }
+
+    return true;
+}
+
+
 function updateMessageRead($connection, $messageId, $isRead) {
     if ($connection == null) {
         $data = getTestAdminData();
@@ -397,3 +428,136 @@ function updateMessageRead($connection, $messageId, $isRead) {
 
     return $statement->execute();
 }
+
+
+function isEmailUsedByAnotherUser($connection, $email, $exceptUserId) {
+    if ($connection == null) {
+        $users = getAllUsers($connection);
+
+        foreach ($users as $user) {
+            if (strtolower($user["email"]) == strtolower($email) && $user["id"] != $exceptUserId) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    $sql = "SELECT id FROM users WHERE email = ? AND id != ?";
+
+    $statement = $connection->prepare($sql);
+    $statement->bind_param("si", $email, $exceptUserId);
+    $statement->execute();
+
+    $result = $statement->get_result();
+
+    if ($result->fetch_assoc() == null) {
+        return false;
+    }
+
+    return true;
+}
+
+
+function createAdminUser($connection, $firstName, $lastName, $email, $password) {
+    $profileImage = "profile" . rand(1, 5) . "-defaultrandomprofile.png";
+
+    if ($connection == null) {
+        $data = getTestAdminData();
+
+        $highestId = 0;
+
+        foreach ($data["users"] as $user) {
+            if ($user["id"] > $highestId && $user["id"] < 900000) {
+                $highestId = $user["id"];
+            }
+        }
+
+        array_unshift($data["users"], [
+            "id" => $highestId + 1,
+            "first_name" => $firstName,
+            "last_name" => $lastName,
+            "email" => $email,
+            "role" => "admin",
+            "status" => "active",
+            "ban_reason" => "",
+            "profile_image" => $profileImage,
+            "created_at" => date("Y-m-d H:i:s")
+        ]);
+
+        $_SESSION["test_admin_data"] = $data;
+
+        return true;
+    }
+
+    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+    $sql = "INSERT INTO users (first_name, last_name, email, password, profile_image, role)
+            VALUES (?, ?, ?, ?, ?, 'admin')";
+
+    $statement = $connection->prepare($sql);
+    $statement->bind_param("sssss", $firstName, $lastName, $email, $passwordHash, $profileImage);
+
+    return $statement->execute();
+}
+
+
+function updateAdminUser($connection, $adminId, $firstName, $lastName, $email, $newPassword) {
+    if ($connection == null) {
+        $data = getTestAdminData();
+
+        for ($i = 0; $i < count($data["users"]); $i++) {
+            if ($data["users"][$i]["id"] == $adminId) {
+                $data["users"][$i]["first_name"] = $firstName;
+                $data["users"][$i]["last_name"] = $lastName;
+                $data["users"][$i]["email"] = $email;
+            }
+        }
+
+        $_SESSION["test_admin_data"] = $data;
+
+        return true;
+    }
+
+    if ($newPassword == "") {
+        $sql = "UPDATE users SET first_name = ?, last_name = ?, email = ? WHERE id = ? AND role = 'admin'";
+
+        $statement = $connection->prepare($sql);
+        $statement->bind_param("sssi", $firstName, $lastName, $email, $adminId);
+
+        return $statement->execute();
+    }
+
+    $passwordHash = password_hash($newPassword, PASSWORD_DEFAULT);
+
+    $sql = "UPDATE users SET first_name = ?, last_name = ?, email = ?, password = ? WHERE id = ? AND role = 'admin'";
+
+    $statement = $connection->prepare($sql);
+    $statement->bind_param("ssssi", $firstName, $lastName, $email, $passwordHash, $adminId);
+
+    return $statement->execute();
+}
+
+
+function removeFeaturedOpportunity($connection, $opportunityId) {
+    if ($connection == null) {
+        $data = getTestAdminData();
+
+        for ($i = 0; $i < count($data["opportunities"]); $i++) {
+            if ($data["opportunities"][$i]["id"] == $opportunityId) {
+                $data["opportunities"][$i]["is_featured"] = 0;
+            }
+        }
+
+        $_SESSION["test_admin_data"] = $data;
+
+        return true;
+    }
+
+    $sql = "UPDATE opportunities SET is_featured = 0 WHERE id = ?";
+
+    $statement = $connection->prepare($sql);
+    $statement->bind_param("i", $opportunityId);
+
+    return $statement->execute();
+}

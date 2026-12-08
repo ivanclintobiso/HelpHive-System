@@ -73,6 +73,7 @@ $profileImageFile = __DIR__ . "/../assets/images/" . $profileImageName;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HelpHive</title>
+    <meta name="csrf-token" content="<?php echo getCsrfToken(); ?>">
 
     <link rel="icon" type="image/png" href="<?php echo BASE_URL; ?>/frontend/assets/images/logo-branding-panel.png">
 
@@ -92,6 +93,12 @@ $profileImageFile = __DIR__ . "/../assets/images/" . $profileImageName;
 
     <?php if ($pageCss != "") { ?>
         <link rel="stylesheet" href="<?php echo BASE_URL; ?>/frontend/assets/css/pages/<?php echo $pageCss; ?>.css?v=<?php echo $cssVersion; ?>">
+    <?php } ?>
+
+    <?php if (isset($extraCss)) { ?>
+        <?php foreach ($extraCss as $extraFile) { ?>
+            <link rel="stylesheet" href="<?php echo BASE_URL; ?>/frontend/assets/css/<?php echo $extraFile; ?>.css?v=<?php echo $cssVersion; ?>">
+        <?php } ?>
     <?php } ?>
 </head>
 <body>
@@ -140,7 +147,7 @@ $profileImageFile = __DIR__ . "/../assets/images/" . $profileImageName;
 
             <?php include __DIR__ . "/admin-bell.php"; ?>
 
-            <a href="<?php echo BASE_URL; ?>/backend/form-actions/logout-action.php" class="header-auth-link logout-link">Log Out</a>
+            <a href="<?php echo BASE_URL; ?>/backend/form-actions/logout-action.php?csrf_token=<?php echo getCsrfToken(); ?>" class="header-auth-link logout-link">Log Out</a>
 
         <?php } else if ($isLoggedIn) { ?>
 
@@ -217,7 +224,7 @@ $profileImageFile = __DIR__ . "/../assets/images/" . $profileImageName;
                         <span>Account Settings</span>
                     </a>
 
-                    <a href="<?php echo BASE_URL; ?>/backend/form-actions/logout-action.php" class="menu-item menu-logout logout-link">
+                    <a href="<?php echo BASE_URL; ?>/backend/form-actions/logout-action.php?csrf_token=<?php echo getCsrfToken(); ?>" class="menu-item menu-logout logout-link">
                         <img src="<?php echo BASE_URL; ?>/frontend/assets/images/logout--allprofilepage.png" alt="" class="menu-icon">
                         <span>Log Out</span>
                     </a>

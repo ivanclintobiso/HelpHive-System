@@ -94,6 +94,7 @@ include __DIR__ . "/../../components/header.php";
                   class="password-form <?php echo $openClass; ?>"
                   id="password-form"
                   novalidate>
+                <?php echo csrfField(); ?>
 
                 <label for="old-password">Old Password *</label>
                 <div class="password-box">
@@ -150,6 +151,7 @@ include __DIR__ . "/../../components/header.php";
                 </span>
 
                 <form method="post" action="<?php echo BASE_URL; ?>/backend/form-actions/email-notifications-action.php">
+                    <?php echo csrfField(); ?>
                     <label class="switch">
                         <input type="checkbox"
                                name="email_notifications"

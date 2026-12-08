@@ -1,9 +1,11 @@
 <?php
 include_once __DIR__ . "/../../backend/settings/error-handler.php";
 session_start();
+stopIfCsrfInvalid();
 
 include __DIR__ . "/../settings/connection-with-test-mode.php";
 include __DIR__ . "/../database-queries/user-queries.php";
+include __DIR__ . "/../settings/validation-helpers.php";
 
 $loginPage = BASE_URL . "/frontend/pages/home.php?auth=login";
 $profilePage = BASE_URL . "/frontend/pages/volunteer/my-profile.php";
@@ -64,8 +66,10 @@ if ($email == "") {
 
 if ($phone == "") {
     $errors["phone"] = "Please enter your phone number.";
-} else if (!preg_match("/^[0-9+() -]+$/", $phone) || strlen($phone) > 30) {
-    $errors["phone"] = "Phone number can only have numbers, spaces, +, - and ( ).";
+} else if (!isValidPhoneNumber($phone)) {
+    $errors["phone"] = getPhoneErrorText();
+} else {
+    $phone = cleanPhoneNumber($phone);
 }
 
 if ($location == "") {
@@ -102,16 +106,6 @@ if (!empty($currentProfile["profile_image"])) {
 
 $photoExtension = "";
 $hasNewPhoto = false;
-
-$hasUploadedPhoto = false;
-
-if (strpos($profileImage, "profile-uploads/") === 0) {
-    $hasUploadedPhoto = true;
-}
-
-if (!$hasUploadedPhoto && (!isset($_FILES["profile_photo"]) || $_FILES["profile_photo"]["error"] == UPLOAD_ERR_NO_FILE)) {
-    $errors["profile_photo"] = "Please upload a profile photo.";
-}
 
 if (isset($_FILES["profile_photo"]) && $_FILES["profile_photo"]["error"] != UPLOAD_ERR_NO_FILE) {
     $photo = $_FILES["profile_photo"];

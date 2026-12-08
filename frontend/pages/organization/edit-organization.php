@@ -2,6 +2,7 @@
 include_once __DIR__ . "/../../../backend/settings/error-handler.php";
 $pageTitle = "Edit Organization Details";
 $pageCss = "edit-organization";
+$extraCss = ["image-preview"];
 
 $emptyHeading = "No organization yet";
 $emptyMessage = "You need to register an organization before you can edit its details.";
@@ -133,25 +134,24 @@ include __DIR__ . "/../../components/header.php";
                   method="post"
                   enctype="multipart/form-data"
                   novalidate>
+                <?php echo csrfField(); ?>
 
                 <h2 class="edit-section-title edit-first-title">Organization Information</h2>
 
                 <div class="edit-field">
                     <span class="edit-field-label">Organization Logo</span>
 
-                    <label class="edit-upload <?php echo errorClass($errors, "logo"); ?>" for="logo-input">
+                    <label class="edit-upload <?php if ($currentLogo != "") { echo "has-preview"; } ?> <?php echo errorClass($errors, "logo"); ?>" for="logo-input">
                         <i class="fa-regular fa-image"></i>
 
-                        <span class="edit-upload-title" id="logo-title">
-                            <?php if ($currentLogo != "") { ?>
-                                Current logo: <?php echo safe($currentLogo); ?>
-                            <?php } else { ?>
-                                Upload Organization Logo
-                            <?php } ?>
-                        </span>
+                        <span class="edit-upload-title" id="logo-title">Upload Organization Logo</span>
 
                         <span class="edit-upload-text">Choose an image from your device</span>
                         <span class="edit-upload-text">JPG, PNG · Recommended: landscape image</span>
+
+                        <?php if ($currentLogo != "") { ?>
+                            <img class="upload-preview" src="<?php echo BASE_URL; ?>/frontend/assets/uploads/logos/<?php echo safe($currentLogo); ?>" alt="Current logo">
+                        <?php } ?>
                     </label>
 
                     <input type="file" name="logo" id="logo-input" accept=".jpg,.jpeg,.png" class="edit-file">
@@ -255,9 +255,9 @@ include __DIR__ . "/../../components/header.php";
                     <input type="text"
                            name="contact_number"
                            id="contact-number"
-                           class="edit-input <?php echo errorClass($errors, "contact_number"); ?>"
+                           class="edit-input phone-input <?php echo errorClass($errors, "contact_number"); ?>"
                            value="<?php echo formValue($form, "contact_number"); ?>"
-                           placeholder="e.g. (0XXX) XXX XXXX">
+                           placeholder="09XX XXX XXXX">
                     <p class="field-error"><?php echo errorText($errors, "contact_number"); ?></p>
                 </div>
 
@@ -313,6 +313,8 @@ include __DIR__ . "/../../components/header.php";
 
 </main>
 
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/phone-input.js"></script>
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/image-preview.js"></script>
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/edit-organization.js"></script>
 
 <?php include __DIR__ . "/../../components/footer-simple.php"; ?>

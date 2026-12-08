@@ -150,6 +150,7 @@ include __DIR__ . "/../../components/header.php";
                       action="<?php echo BASE_URL; ?>/backend/form-actions/register-activity-action.php"
                       id="register-form"
                       novalidate>
+                    <?php echo csrfField(); ?>
 
                     <input type="hidden" name="opportunity_id" value="<?php echo $opportunityId; ?>">
 
@@ -189,8 +190,8 @@ include __DIR__ . "/../../components/header.php";
                             <input type="text"
                                    id="contact-number"
                                    name="contact_number"
-                                   class="form-input <?php echo errorClass($errors, "contact_number"); ?>"
-                                   placeholder="Enter your contact number"
+                                   class="form-input phone-input <?php echo errorClass($errors, "contact_number"); ?>"
+                                   placeholder="09XX XXX XXXX"
                                    value="<?php echo safe($contactNumber); ?>">
                             <p class="field-error" id="contact_number-error"><?php echo errorText($errors, "contact_number"); ?></p>
                         </div>
@@ -252,6 +253,7 @@ include __DIR__ . "/../../components/header.php";
 </main>
 
 <?php if ($opportunity != null && $existingApplication == null) { ?>
+    <script src="<?php echo BASE_URL; ?>/frontend/assets/js/phone-input.js"></script>
     <script src="<?php echo BASE_URL; ?>/frontend/assets/js/register-activity.js"></script>
 <?php } ?>
 

@@ -2,6 +2,7 @@
 include_once __DIR__ . "/../../../backend/settings/error-handler.php";
 $pageTitle = "Post an Opportunity";
 $pageCss = "organization-dashboard";
+$extraCss = ["image-preview"];
 
 $pageSubtitle = "Share a volunteering activity and connect with people who care about your cause.";
 $emptyHeading = "No organization yet";
@@ -37,6 +38,7 @@ if (isset($_SESSION["opportunity_popup"])) {
 }
 
 $draftId = 0;
+$currentImage = "";
 $editId = (int) getTextFromUrl("id");
 
 if ($editId > 0) {
@@ -44,6 +46,7 @@ if ($editId > 0) {
 
     if ($draft != null && ($draft["status"] == "draft" || $draft["status"] == "rejected")) {
         $draftId = $draft["id"];
+        $currentImage = $draft["image"];
 
         if (count($old) == 0) {
             $draftStartTime = "";
@@ -172,6 +175,7 @@ include __DIR__ . "/../../components/header.php";
               method="post"
               enctype="multipart/form-data"
               novalidate>
+            <?php echo csrfField(); ?>
 
             <input type="hidden" name="opportunity_id" value="<?php echo $draftId; ?>">
 
@@ -183,11 +187,15 @@ include __DIR__ . "/../../components/header.php";
                 <div class="form-field">
                     <span class="field-label">Opportunity Image *</span>
 
-                    <label class="upload-box <?php echo errorClass($errors, "image"); ?>" for="image-input">
+                    <label class="upload-box <?php if ($currentImage != "") { echo "has-preview"; } ?> <?php echo errorClass($errors, "image"); ?>" for="image-input">
                         <i class="fa-regular fa-image"></i>
                         <p class="upload-title" id="upload-title">Upload an Opportunity Image</p>
                         <p class="upload-text">Choose an image from your device</p>
                         <p class="upload-hint">JPG, PNG · Recommended: landscape image</p>
+
+                        <?php if ($currentImage != "") { ?>
+                            <img class="upload-preview" src="<?php echo BASE_URL; ?>/frontend/assets/uploads/opportunities/<?php echo safe($currentImage); ?>" alt="Current image">
+                        <?php } ?>
                     </label>
 
                     <input type="file" name="image" id="image-input" accept=".jpg,.jpeg,.png" class="hidden-input">
@@ -491,6 +499,7 @@ include __DIR__ . "/../../components/header.php";
     </div>
 <?php } ?>
 
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/image-preview.js"></script>
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/publish-opportunity.js"></script>
 
 <?php include __DIR__ . "/../../components/footer.php"; ?>

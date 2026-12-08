@@ -1,6 +1,8 @@
 <?php
 include_once __DIR__ . "/../../backend/settings/error-handler.php";
 include __DIR__ . "/../access-control/organization-required.php";
+stopIfCsrfInvalid();
+include __DIR__ . "/../settings/validation-helpers.php";
 
 $managePage = BASE_URL . "/frontend/pages/organization/my-organization.php";
 $editPage = BASE_URL . "/frontend/pages/organization/edit-organization.php";
@@ -103,12 +105,8 @@ if ($email == "") {
 }
 
 if ($contactNumber != "") {
-    $digitsOnly = preg_replace("/[^0-9]/", "", $contactNumber);
-
-    if (preg_match('/[^0-9+() -]/', $contactNumber)) {
-        $errors["contact_number"] = "Contact number can only have numbers, spaces, +, - and ( ).";
-    } else if (strlen($digitsOnly) < 7 || strlen($digitsOnly) > 15) {
-        $errors["contact_number"] = "Please enter a valid contact number.";
+    if (!isValidPhoneNumber($contactNumber)) {
+        $errors["contact_number"] = getPhoneErrorText();
     }
 }
 
@@ -185,7 +183,7 @@ $updatedOrganization = [
     "city_province" => $cityProvince,
     "street_address" => $streetAddress,
     "email" => $email,
-    "contact_number" => $contactNumber,
+    "contact_number" => cleanPhoneNumber($contactNumber),
     "website" => $website,
     "contact_name" => $contactName,
     "position_role" => $position

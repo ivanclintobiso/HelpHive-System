@@ -64,6 +64,12 @@ if (isset($adminCounts)) {
         <span>Users</span>
     </a>
 
+    <a href="<?php echo $adminPages; ?>admins.php"
+       class="<?php echo getAdminSidebarClass("admins.php", $currentPage); ?>">
+        <i class="fa-solid fa-user-shield sidebar-fa"></i>
+        <span>Admins</span>
+    </a>
+
     <a href="<?php echo $adminPages; ?>opportunities.php"
        class="<?php echo getAdminSidebarClass("opportunities.php", $currentPage); ?>">
         <i class="fa-regular fa-calendar-days sidebar-fa"></i>
@@ -87,7 +93,7 @@ if (isset($adminCounts)) {
 
     <hr class="sidebar-divider">
 
-    <a href="<?php echo BASE_URL; ?>/backend/form-actions/logout-action.php" class="sidebar-link logout-link">
+    <a href="<?php echo BASE_URL; ?>/backend/form-actions/logout-action.php?csrf_token=<?php echo getCsrfToken(); ?>" class="sidebar-link logout-link">
         <i class="fa-solid fa-right-from-bracket sidebar-fa"></i>
         <span>Log Out</span>
     </a>

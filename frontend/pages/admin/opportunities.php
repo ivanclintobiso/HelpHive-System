@@ -96,6 +96,9 @@ include __DIR__ . "/../../components/admin-top.php";
                             <td>
                                 <p class="cell-title"><?php echo safe($opportunity["title"]); ?></p>
                                 <p class="cell-note"><?php echo safe($opportunity["location"]); ?></p>
+                                <?php if ($opportunity["is_featured"] == 1) { ?>
+                                    <span class="featured-chip">On the home page</span>
+                                <?php } ?>
                             </td>
 
                             <td><?php echo safe($opportunity["organization_name"]); ?></td>
@@ -113,6 +116,21 @@ include __DIR__ . "/../../components/admin-top.php";
                                     <button type="button"
                                             class="action-button neutral"
                                             data-target="opp-popup-<?php echo $opportunity["id"]; ?>">View</button>
+
+                                    <?php if ($opportunity["is_featured"] == 1) { ?>
+                                        <form method="post" action="<?php echo BASE_URL; ?>/backend/form-actions/admin-featured-action.php" class="action-form">
+                                            <?php echo csrfField(); ?>
+                                            <input type="hidden" name="remove_id" value="<?php echo $opportunity["id"]; ?>">
+                                            <input type="hidden" name="return_url" value="<?php echo safe($returnUrl); ?>">
+                                            <button type="button"
+                                                    class="action-button danger confirm-button"
+                                                    data-title="Remove from home page?"
+                                                    data-message="<?php echo safe("Remove " . $opportunity["title"] . " from the home page? The opportunity will stay published."); ?>"
+                                                    data-yes="Remove"
+                                                    data-style="danger"
+                                                    data-reason="no">Unfeature</button>
+                                        </form>
+                                    <?php } ?>
                                 </div>
                             </td>
 

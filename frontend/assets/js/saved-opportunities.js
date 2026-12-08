@@ -22,7 +22,9 @@ function removeSavedOpportunity(button) {
 
     button.disabled = true;
 
-    fetch(url, { method: "POST", body: formData })
+    var csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+
+    fetch(url, { method: "POST", body: formData, headers: { "X-CSRF-Token": csrfToken } })
         .then(function (response) {
             return response.json();
         })
