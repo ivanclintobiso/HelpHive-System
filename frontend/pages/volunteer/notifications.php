@@ -61,6 +61,10 @@ function getTimeAgoText($dateText) {
 
 $typeIcons = [
     "approved" => "fa-regular fa-calendar-check",
+    "declined" => "fa-regular fa-circle-xmark",
+    "absent" => "fa-regular fa-circle-xmark",
+    "correction_request" => "fa-regular fa-pen-to-square",
+    "correction_reviewed" => "fa-regular fa-circle-check",
     "hours_verified" => "fa-solid fa-hourglass-half",
     "new_registration" => "fa-solid fa-user-group",
     "upcoming" => "fa-regular fa-calendar",

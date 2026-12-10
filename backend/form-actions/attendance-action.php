@@ -28,8 +28,9 @@ function getPostText($name) {
 $recordId = (int) getPostText("record_id");
 $returnOpportunity = (int) getPostText("opportunity");
 $returnStatus = getPostText("status");
+$result = getPostText("result");
 
-$validStatuses = ["registered", "pending", "verified"];
+$validStatuses = ["registered", "pending", "verified", "absent"];
 
 $returnQuery = [];
 
@@ -70,15 +71,79 @@ if ($opportunity == null) {
     exit;
 }
 
-$hours = getExpectedHours($opportunity);
-
-confirmVolunteerHours($connection, $organization["id"], $recordId, $hours);
+if ($result != "present" && $result != "absent" && $result != "keep") {
+    header("Location: " . $returnPage);
+    exit;
+}
 
 $volunteerId = getApplicationUserId($connection, $recordId);
 
-if ($volunteerId > 0) {
+if ($result == "keep") {
+    $isCleared = clearCorrectionRequest($connection, $organization["id"], $recordId);
+
+    if (!$isCleared) {
+        $_SESSION["volunteer_message"] = [
+            "type" => "error",
+            "text" => "This record has no correction request."
+        ];
+
+        header("Location: " . $returnPage);
+        exit;
+    }
+
+    if ($volunteerId > 0) {
+        createNotification($connection, $volunteerId, "correction_reviewed", "Correction request reviewed", "The organization reviewed your correction request for " . $opportunity["title"] . " and kept the record as it is.");
+    }
+
+    $_SESSION["volunteer_message"] = [
+        "type" => "success",
+        "text" => "Correction request closed. The record was kept."
+    ];
+
+    header("Location: " . $returnPage);
+    exit;
+}
+
+if (!isReadyForVerification($selectedRecord)) {
+    $_SESSION["volunteer_message"] = [
+        "type" => "error",
+        "text" => "Attendance can only be recorded for approved volunteers on or after the activity date."
+    ];
+
+    header("Location: " . $returnPage);
+    exit;
+}
+
+$hours = 0;
+
+if ($result == "present") {
+    $hours = getExpectedHours($opportunity);
+}
+
+$isSaved = saveAttendance($connection, $organization["id"], $recordId, $result, $hours);
+
+if (!$isSaved) {
+    $_SESSION["volunteer_message"] = [
+        "type" => "error",
+        "text" => "The attendance could not be saved. It may already be recorded."
+    ];
+
+    header("Location: " . $returnPage);
+    exit;
+}
+
+if ($volunteerId > 0 && $result == "present") {
     createNotification($connection, $volunteerId, "hours_verified", "Volunteer hours verified", "Your " . formatHours($hours) . " for " . $opportunity["title"] . " have been verified.");
 }
 
+if ($volunteerId > 0 && $result == "absent") {
+    createNotification($connection, $volunteerId, "absent", "Marked absent", "You were marked absent for " . $opportunity["title"] . ". If this is a mistake, you can request a correction in My Applications.");
+}
+
+$_SESSION["volunteer_message"] = [
+    "type" => "success",
+    "text" => "Attendance saved."
+];
+
 header("Location: " . $returnPage);
-exit;
+exit;

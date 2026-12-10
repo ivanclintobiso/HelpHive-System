@@ -1,0 +1,94 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap");
+
+
+.signup-success-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.55);
+    z-index: 700;
+}
+
+.signup-success-overlay.open {
+    display: flex;
+}
+
+.signup-success-card {
+    width: 100%;
+    max-width: 422px;
+    padding: 40px 41px 34px;
+    background-color: #ffffff;
+    border-radius: 38px;
+    text-align: center;
+}
+
+.signup-success-logo {
+    display: flex;
+    justify-content: center;
+}
+
+.signup-success-logo img {
+    width: auto;
+    height: 40px;
+}
+
+.signup-success-line {
+    margin: 14px 0 22px;
+    border: none;
+    border-top: 1px solid #888888;
+}
+
+.signup-success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    background-color: #dff0e5;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: #4f9a6a;
+}
+
+.signup-success-title {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #000000;
+}
+
+.signup-success-text {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #3a4652;
+}
+
+.signup-success-count {
+    margin-top: 18px;
+    padding: 10px;
+    background-color: #fff6df;
+    border-radius: 10px;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1b2125;
+}
+
+.signup-success-count span {
+    color: #4e8c6d;
+}
+
+
+@media (max-width: 480px) {
+    .signup-success-card {
+        padding: 34px 24px 28px;
+        border-radius: 30px;
+    }
+}

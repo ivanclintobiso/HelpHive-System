@@ -78,7 +78,8 @@ if ($editId > 0) {
                 "volunteers_needed" => $draftVolunteers,
                 "good_for" => explode(",", $draft["good_for"]),
                 "duration" => $draft["duration"],
-                "skills" => $draft["skills"],
+                "skills" => explode(",", $draft["skills"]),
+                "requirements" => $draft["requirements"],
                 "instructions" => $draft["instructions"]
             ];
         }
@@ -388,14 +389,33 @@ include __DIR__ . "/../../components/header.php";
                 </div>
 
                 <div class="form-field">
-                    <label class="field-label" for="skills">Skills or Requirements *</label>
-                    <input type="text"
-                           name="skills"
-                           id="skills"
-                           class="text-input <?php echo errorClass($errors, "skills"); ?>"
-                           value="<?php echo getOldText($old, "skills"); ?>"
-                           placeholder="Enter the skills or requirements">
+                    <span class="field-label">Skills Needed</span>
+
+                    <div class="option-list <?php echo errorClass($errors, "skills"); ?>">
+                        <?php foreach ($skillOptions as $value => $label) { ?>
+                            <label class="option-row">
+                                <input type="checkbox"
+                                       name="skills[]"
+                                       class="checkbox-input"
+                                       value="<?php echo $value; ?>"
+                                       <?php echo getOldChecked($old, "skills", $value); ?>>
+                                <?php echo $label; ?>
+                            </label>
+                        <?php } ?>
+                    </div>
                     <p class="field-error"><?php echo errorText($errors, "skills"); ?></p>
+                </div>
+
+                <div class="form-field">
+                    <label class="field-label" for="requirements">Requirements *</label>
+                    <input type="text"
+                           name="requirements"
+                           id="requirements"
+                           class="text-input <?php echo errorClass($errors, "requirements"); ?>"
+                           value="<?php echo getOldText($old, "requirements"); ?>"
+                           maxlength="255"
+                           placeholder="Example: Must be 18 years old and above">
+                    <p class="field-error"><?php echo errorText($errors, "requirements"); ?></p>
                 </div>
 
                 <div class="form-field form-field-last">

@@ -57,60 +57,29 @@ if ($confirmPassword == "") {
 }
 
 
-$testPassword = "";
-$isTestUser = false;
-
-if (TEST_ACCOUNT_ENABLED) {
-    if ($_SESSION["user_id"] == TEST_ACCOUNT_ID) {
-        $isTestUser = true;
-        $testPassword = TEST_ACCOUNT_PASSWORD;
-    }
-
-    if ($_SESSION["user_id"] == TEST_ADMIN_ID) {
-        $isTestUser = true;
-        $testPassword = TEST_ADMIN_PASSWORD;
-    }
-
-    if ($_SESSION["user_id"] == TEST_BANNED_ID) {
-        $isTestUser = true;
-        $testPassword = TEST_BANNED_PASSWORD;
-    }
-}
-
-
 if (count($errors) == 0) {
 
-    if ($isTestUser) {
+    $keepGoingOnFailure = true;
+    include __DIR__ . "/../settings/database-connection.php";
+    include __DIR__ . "/../database-queries/user-queries.php";
 
-        if ($currentPassword != $testPassword) {
-            $errors["current_password"] = "Your current password is incorrect.";
-        }
-
+    if ($connectionFailed) {
+        $errors["general"] = "We could not reach the database right now. Please try again later.";
     } else {
+        $user = getUserById($connection, $_SESSION["user_id"]);
 
-        $keepGoingOnFailure = true;
-        include __DIR__ . "/../settings/database-connection.php";
-        include __DIR__ . "/../database-queries/user-queries.php";
-
-        if ($connectionFailed) {
-            $errors["general"] = "We could not reach the database right now. Please try again later.";
+        if ($user == null) {
+            $errors["general"] = "We could not find your account.";
+        } else if (!password_verify($currentPassword, $user["password"])) {
+            $errors["current_password"] = "Your current password is incorrect.";
         } else {
-            $user = getUserById($connection, $_SESSION["user_id"]);
+            $newPasswordHash = password_hash($newPassword, PASSWORD_DEFAULT);
+            $isSaved = updateUserPassword($connection, $_SESSION["user_id"], $newPasswordHash);
 
-            if ($user == null) {
-                $errors["general"] = "We could not find your account.";
-            } else if (!password_verify($currentPassword, $user["password"])) {
-                $errors["current_password"] = "Your current password is incorrect.";
-            } else {
-                $newPasswordHash = password_hash($newPassword, PASSWORD_DEFAULT);
-                $isSaved = updateUserPassword($connection, $_SESSION["user_id"], $newPasswordHash);
-
-                if (!$isSaved) {
-                    $errors["general"] = "Something went wrong while saving. Please try again.";
-                }
+            if (!$isSaved) {
+                $errors["general"] = "Something went wrong while saving. Please try again.";
             }
         }
-
     }
 }
 

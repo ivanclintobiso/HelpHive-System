@@ -60,18 +60,16 @@ body.auth-open {
 }
 
 
-.auth-logo img {
-    display: block;
-    mix-blend-mode: multiply;
-    width: 243px;
-    max-width: none;
-    margin: -26px 0 0 -26px;
+.auth-logo {
+    display: flex;
+    justify-content: center;
+    padding-top: 10px;
 }
 
 .auth-logo img {
-    width: 243px;
-    max-width: none;
-    margin: -26px 0 0 -26px;
+    display: block;
+    width: auto;
+    height: 40px;
 }
 
 .auth-line {
@@ -190,7 +188,6 @@ body.auth-open {
 .auth-input::placeholder {
     font-size: 0.75rem;
     color: #9a9a9a;
-    font-style: italic;
 }
 
 .auth-input:focus {

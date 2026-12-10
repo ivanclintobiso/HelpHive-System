@@ -54,49 +54,69 @@ $old = [
 
 $errors = [];
 
+$currentProfile = getUserProfile($connection, $_SESSION["user_id"]);
+
+$currentFullName = trim($currentProfile["first_name"] . " " . $currentProfile["last_name"]);
+
 if ($fullName == "") {
-    $errors["full_name"] = "Please enter your full name.";
+    $fullName = $currentFullName;
 }
 
 if ($email == "") {
-    $errors["email"] = "Please enter your email.";
-} else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $errors["email"] = "Please enter a valid email address.";
+    $email = $currentProfile["email"];
 }
 
 if ($phone == "") {
-    $errors["phone"] = "Please enter your phone number.";
-} else if (!isValidPhoneNumber($phone)) {
-    $errors["phone"] = getPhoneErrorText();
-} else {
-    $phone = cleanPhoneNumber($phone);
+    $phone = $currentProfile["phone"];
 }
 
 if ($location == "") {
-    $errors["location"] = "Please enter your location.";
-} else if (strlen($location) > 150) {
-    $errors["location"] = "Location must be 150 characters or less.";
+    $location = $currentProfile["location"];
 }
 
 if ($aboutMe == "") {
-    $errors["about_me"] = "Please write something about yourself.";
-} else if (strlen($aboutMe) > 255) {
-    $errors["about_me"] = "About me must be 255 characters or less.";
+    $aboutMe = $currentProfile["about_me"];
 }
 
 if ($causes == "") {
-    $errors["causes"] = "Please enter the causes you are interested in.";
-} else if (strlen($causes) > 255) {
-    $errors["causes"] = "Causes must be 255 characters or less.";
+    $causes = $currentProfile["causes"];
 }
 
 if ($skills == "") {
-    $errors["skills"] = "Please enter your skills.";
-} else if (strlen($skills) > 255) {
-    $errors["skills"] = "Skills must be 255 characters or less.";
+    $skills = $currentProfile["skills"];
 }
 
-$currentProfile = getUserProfile($connection, $_SESSION["user_id"]);
+if (strlen($fullName) > 200) {
+    $errors["full_name"] = "Full name must be 200 characters or less.";
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors["email"] = "Please enter a valid email address.";
+}
+
+if ($phone != "" && $phone != $currentProfile["phone"]) {
+    if (!isValidPhoneNumber($phone)) {
+        $errors["phone"] = getPhoneErrorText();
+    } else {
+        $phone = cleanPhoneNumber($phone);
+    }
+}
+
+if (strlen($location) > 150) {
+    $errors["location"] = "Location must be 150 characters or less.";
+}
+
+if (strlen($aboutMe) > 255) {
+    $errors["about_me"] = "About me must be 255 characters or less.";
+}
+
+if (strlen($causes) > 255) {
+    $errors["causes"] = "Causes must be 255 characters or less.";
+}
+
+if (strlen($skills) > 255) {
+    $errors["skills"] = "Skills must be 255 characters or less.";
+}
 
 $profileImage = "profile1-defaultrandomprofile.png";
 
@@ -135,7 +155,7 @@ if (isset($_FILES["profile_photo"]) && $_FILES["profile_photo"]["error"] != UPLO
     }
 }
 
-if (count($errors) == 0 && $connection != null) {
+if (count($errors) == 0 && $connection != null && $email != $currentProfile["email"]) {
     $existingUser = getUserByEmail($connection, $email);
 
     if ($existingUser != null && $existingUser["id"] != $_SESSION["user_id"]) {

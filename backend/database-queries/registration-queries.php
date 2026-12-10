@@ -5,14 +5,6 @@ include_once __DIR__ . "/opportunity-queries.php";
 function getTestApplicationRows() {
     $rows = [];
 
-    if (TEST_ACCOUNT_HAS_APPLICATIONS) {
-        $rows = [
-            ["id" => 1, "opportunity_id" => 2, "status" => "approved"],
-            ["id" => 2, "opportunity_id" => 1, "status" => "pending"],
-            ["id" => 3, "opportunity_id" => 4, "status" => "approved"]
-        ];
-    }
-
     if (isset($_SESSION["test_new_applications"])) {
         foreach ($_SESSION["test_new_applications"] as $newApplication) {
             $rows[] = $newApplication;
@@ -63,6 +55,8 @@ function getApplicationDetails($connection, $userId) {
     }
 
     $sql = "SELECT a.id AS application_id, a.status AS application_status,
+                   a.attendance, a.volunteer_hours, a.hours_verified,
+                   a.correction_requested, a.correction_reason,
                    p.id, p.image, p.title, p.cause, p.short_description, p.activity_date,
                    p.location_type, p.start_time, p.end_time, p.location, p.good_for,
                    p.duration, p.skills,
@@ -113,7 +107,26 @@ function getMyApplications($connection, $userId) {
             $status = "cancelled";
         }
 
+        $attendance = "not_recorded";
+        $hours = 0;
+        $hoursVerified = 0;
+        $correctionRequested = 0;
+        $correctionReason = "";
+
+        if (isset($row["attendance"])) {
+            $attendance = $row["attendance"];
+            $hours = $row["volunteer_hours"];
+            $hoursVerified = $row["hours_verified"];
+            $correctionRequested = $row["correction_requested"];
+            $correctionReason = $row["correction_reason"];
+        }
+
         $applications[] = [
+            "attendance" => $attendance,
+            "hours" => $hours,
+            "hours_verified" => $hoursVerified,
+            "correction_requested" => $correctionRequested,
+            "correction_reason" => $correctionReason,
             "id" => $row["application_id"],
             "opportunity_id" => $card["id"],
             "title" => $card["title"],
@@ -138,7 +151,7 @@ function getMyVolunteerHistory($connection, $userId) {
     $sql = "SELECT a.volunteer_hours, p.title
             FROM applications a
             LEFT JOIN opportunities p ON p.id = a.opportunity_id
-            WHERE a.user_id = ? AND a.hours_verified = 1
+            WHERE a.user_id = ? AND a.hours_verified = 1 AND a.attendance = 'present'
             ORDER BY a.id DESC";
 
     $statement = $connection->prepare($sql);
@@ -223,4 +236,41 @@ function saveApplication($connection, $userId, $application) {
     );
 
     return $statement->execute();
+}
+
+
+function requestHoursCorrection($connection, $userId, $applicationId, $reason) {
+    if ($connection == null) {
+        return null;
+    }
+
+    $sql = "SELECT a.hours_verified, a.correction_requested, p.title, o.user_id AS owner_id
+            FROM applications a
+            JOIN opportunities p ON p.id = a.opportunity_id
+            JOIN organizations o ON o.id = p.organization_id
+            WHERE a.id = ? AND a.user_id = ?";
+
+    $statement = $connection->prepare($sql);
+    $statement->bind_param("ii", $applicationId, $userId);
+    $statement->execute();
+
+    $result = $statement->get_result();
+    $row = $result->fetch_assoc();
+
+    if ($row == null) {
+        return null;
+    }
+
+    if ($row["hours_verified"] != 1 || $row["correction_requested"] == 1) {
+        return null;
+    }
+
+    $sql = "UPDATE applications SET correction_requested = 1, correction_reason = ?
+            WHERE id = ? AND user_id = ?";
+
+    $statement = $connection->prepare($sql);
+    $statement->bind_param("sii", $reason, $applicationId, $userId);
+    $statement->execute();
+
+    return $row;
 }

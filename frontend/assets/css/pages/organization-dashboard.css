@@ -476,7 +476,6 @@
 
 .text-input::placeholder {
     color: #9a9a9a;
-    font-style: italic;
 }
 
 .text-input:focus {
@@ -1039,4 +1038,43 @@
 
 .field-error:empty {
     display: none;
+}
+
+
+.flash-message {
+    padding: 10px 16px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+
+.flash-success {
+    background-color: #e6f4ea;
+    color: #1f7a3a;
+}
+
+.flash-error {
+    background-color: #fdecea;
+    color: #a12622;
+}
+
+.decision-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.decision-buttons form {
+    flex: 1;
+}
+
+
+.chip-absent {
+    background-color: #fdecea;
+    color: #a12622;
+}
+
+.correction-note {
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    color: #8a5a00;
 }

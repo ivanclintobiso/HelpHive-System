@@ -236,6 +236,63 @@
 }
 
 
+.attendance-note {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: #3a4652;
+}
+
+.correction-note {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: #8a5a00;
+}
+
+.correction-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.correction-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #999999;
+    border-radius: 20px;
+    font-size: 0.75rem;
+}
+
+.correction-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    background-color: #efefef;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.correction-button:hover {
+    background-color: #e0e0e0;
+}
+
+.flash-message {
+    padding: 10px 16px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+
+.flash-success {
+    background-color: #e6f4ea;
+    color: #1f7a3a;
+}
+
+.flash-error {
+    background-color: #fdecea;
+    color: #a12622;
+}
+
+
 @media (max-width: 800px) {
     .stat-cards {
         grid-template-columns: 1fr;

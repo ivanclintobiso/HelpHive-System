@@ -87,7 +87,7 @@ function getTestProfile() {
         $_SESSION["test_user_profile"] = [
             "first_name" => "Test",
             "last_name" => "User",
-            "email" => TEST_ACCOUNT_EMAIL,
+            "email" => "",
             "phone" => "",
             "location" => "",
             "about_me" => "",

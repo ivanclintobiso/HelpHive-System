@@ -21,7 +21,28 @@ function makePageLink($pageNumber) {
 }
 
 
-$allResults = searchOpportunities($connection, $filters);
+$hasMyOrganization = false;
+
+if (isset($_SESSION["user_id"])) {
+    include __DIR__ . "/../../backend/database-queries/organization-queries.php";
+
+    $myOrganization = getMyOrganization($connection, $_SESSION["user_id"]);
+
+    if ($myOrganization != null) {
+        $hasMyOrganization = true;
+    }
+}
+
+if (!$hasMyOrganization) {
+    $searchView = "all";
+}
+
+if ($searchView == "mine") {
+    $allResults = getMyOrganizationCards($connection, $_SESSION["user_id"]);
+} else {
+    $allResults = searchOpportunities($connection, $filters);
+}
+
 $totalResults = count($allResults);
 
 $resultsPerPage = 5;
@@ -65,9 +86,29 @@ if ($isLoggedIn) {
 
 <main class="results-section">
 
+    <?php if ($hasMyOrganization) { ?>
+        <div class="view-tabs">
+            <a href="search.php" class="view-tab <?php if ($searchView == "all") { echo "active"; } ?>">
+                All Opportunities
+            </a>
+
+            <a href="search.php?view=mine" class="view-tab <?php if ($searchView == "mine") { echo "active"; } ?>">
+                My Organization's Opportunities
+            </a>
+        </div>
+    <?php } ?>
+
     <p class="result-count"><?php echo $countText; ?></p>
 
-    <?php if ($totalResults == 0) { ?>
+    <?php if ($totalResults == 0 && $searchView == "mine") { ?>
+        <div class="no-results">
+            <h3>Your organization has no posted opportunities yet</h3>
+            <p>Opportunities you publish will show up here, even while they wait for admin approval.</p>
+            <a href="<?php echo BASE_URL; ?>/frontend/pages/organization/publish-opportunity.php" class="clear-link">Post an opportunity</a>
+        </div>
+    <?php } ?>
+
+    <?php if ($totalResults == 0 && $searchView == "all") { ?>
         <div class="no-results">
             <h3>No opportunities found</h3>
             <p>Try changing your keyword, location, or filters.</p>
@@ -77,7 +118,15 @@ if ($isLoggedIn) {
 
     <?php foreach ($pageResults as $opportunity) { ?>
 
-        <article class="opportunity-card" data-url="<?php echo BASE_URL; ?>/frontend/pages/opportunity.php?id=<?php echo $opportunity["id"]; ?>">
+        <?php
+            $cardLink = BASE_URL . "/frontend/pages/opportunity.php?id=" . $opportunity["id"];
+
+            if ($searchView == "mine" && $opportunity["status_text"] != "Live") {
+                $cardLink = BASE_URL . "/frontend/pages/organization/my-organization.php";
+            }
+        ?>
+
+        <article class="opportunity-card" data-url="<?php echo $cardLink; ?>">
 
             <div class="card-image">
                 <img src="<?php echo $opportunity["image_url"]; ?>"
@@ -102,8 +151,14 @@ if ($isLoggedIn) {
                     <img src="<?php echo BASE_URL; ?>/frontend/assets/images/saveoppurtunity-searchoppurtunitiespage.png" alt="" class="bookmark-icon">
                 </button>
 
+                <?php if ($searchView == "mine") { ?>
+                    <span class="status-badge <?php echo $opportunity["status_class"]; ?>">
+                        <?php echo $opportunity["status_text"]; ?>
+                    </span>
+                <?php } ?>
+
                 <h3 class="card-title">
-                    <a href="<?php echo BASE_URL; ?>/frontend/pages/opportunity.php?id=<?php echo $opportunity["id"]; ?>">
+                    <a href="<?php echo $cardLink; ?>">
                         <?php echo safe($opportunity["title"]); ?>
                     </a>
                 </h3>

@@ -423,7 +423,6 @@
 
 .reason-box textarea::placeholder {
     color: #9a9a9a;
-    font-style: italic;
 }
 
 .reason-box textarea:focus {
@@ -1124,7 +1123,6 @@ body.popup-open {
 
 .message-input::placeholder {
     color: #9a9a9a;
-    font-style: italic;
 }
 
 .message-input:focus {

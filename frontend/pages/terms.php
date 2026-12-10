@@ -9,9 +9,9 @@ $cssVersion = time();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Use - HelpHive</title>
+    <title>HelpHive</title>
 
-    <link rel="icon" type="image/png" href="<?php echo BASE_URL; ?>/frontend/assets/images/logo-branding-panel.png">
+    <link rel="icon" type="image/png" href="<?php echo BASE_URL; ?>/frontend/assets/images/favicon-helphive.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

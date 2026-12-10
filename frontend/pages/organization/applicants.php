@@ -10,6 +10,18 @@ $emptyMessage = "Register your organization and post an opportunity to start rec
 include __DIR__ . "/../../../backend/access-control/organization-required.php";
 
 
+function showAttendanceForm($recordId, $result, $label, $buttonClass, $opportunityId, $status) {
+    echo '<form action="' . BASE_URL . '/backend/form-actions/attendance-action.php" method="post">';
+    echo csrfField();
+    echo '<input type="hidden" name="record_id" value="' . $recordId . '">';
+    echo '<input type="hidden" name="result" value="' . $result . '">';
+    echo '<input type="hidden" name="opportunity" value="' . $opportunityId . '">';
+    echo '<input type="hidden" name="status" value="' . $status . '">';
+    echo '<button type="submit" class="pill-button ' . $buttonClass . ' pill-wide">' . $label . '</button>';
+    echo '</form>';
+}
+
+
 function makeVolunteersLink($opportunityId, $status) {
     $query = [];
 
@@ -33,13 +45,15 @@ $statusOptions = [
     "all" => "All Volunteers",
     "registered" => "Registered",
     "pending" => "Pending",
-    "verified" => "Verified"
+    "verified" => "Verified",
+    "absent" => "Absent"
 ];
 
 $statusLabels = [
     "registered" => "Registered",
     "pending" => "Pending",
-    "verified" => "Verified"
+    "verified" => "Verified",
+    "absent" => "Absent"
 ];
 
 $attendanceLabels = [
@@ -48,6 +62,13 @@ $attendanceLabels = [
     "not_recorded" => "Not recorded"
 ];
 
+
+$flashMessage = null;
+
+if (isset($_SESSION["volunteer_message"])) {
+    $flashMessage = $_SESSION["volunteer_message"];
+    unset($_SESSION["volunteer_message"]);
+}
 
 $opportunities = getOrganizationOpportunities($connection, $organization["id"]);
 $allRecords = getOrganizationVolunteerRecords($connection, $organization["id"]);
@@ -88,6 +109,11 @@ include __DIR__ . "/../../components/header.php";
         <h1 class="page-title">Manage Volunteers &amp; Hours</h1>
         <p class="page-subtitle">Review registrations, record attendance, and confirm completed service hours.</p>
 
+        <?php if ($flashMessage != null) { ?>
+            <p class="flash-message flash-<?php echo safe($flashMessage["type"]); ?>">
+                <?php echo safe($flashMessage["text"]); ?>
+            </p>
+        <?php } ?>
 
         <?php if (count($opportunities) == 0) { ?>
 
@@ -186,6 +212,27 @@ include __DIR__ . "/../../components/header.php";
                     if ($record["hours"] > 0) {
                         $durationText = formatHours($record["hours"]);
                     }
+
+                    $applicationStatus = "approved";
+                    if (isset($record["application_status"])) {
+                        $applicationStatus = $record["application_status"];
+                    }
+
+                    $correctionRequested = 0;
+                    $correctionReason = "";
+
+                    if (isset($record["correction_requested"])) {
+                        $correctionRequested = $record["correction_requested"];
+                        $correctionReason = $record["correction_reason"];
+                    }
+
+                    $chipClass = "chip-" . $recordStatus;
+                    $chipLabel = $statusLabels[$recordStatus];
+
+                    if ($applicationStatus == "pending") {
+                        $chipClass = "chip-pending";
+                        $chipLabel = "Awaiting Approval";
+                    }
                     ?>
 
                     <div class="record-row">
@@ -196,8 +243,8 @@ include __DIR__ . "/../../components/header.php";
                                 <p class="record-email"><?php echo safe($record["email"]); ?></p>
                             </div>
 
-                            <span class="chip chip-<?php echo $recordStatus; ?>">
-                                <?php echo $statusLabels[$recordStatus]; ?>
+                            <span class="chip <?php echo $chipClass; ?>">
+                                <?php echo $chipLabel; ?>
                             </span>
                         </div>
 
@@ -213,19 +260,60 @@ include __DIR__ . "/../../components/header.php";
                             </div>
                         </div>
 
-                        <?php if ($recordStatus == "verified") { ?>
+                        <?php if ($correctionRequested == 1) { ?>
+
+                            <p class="correction-note">Correction requested: <?php echo safe($correctionReason); ?></p>
+
+                            <div class="decision-buttons">
+                                <?php showAttendanceForm($record["id"], "present", "Mark Present", "pill-yellow", $selectedOpportunityId, $selectedStatus); ?>
+                                <?php showAttendanceForm($record["id"], "absent", "Mark Absent", "pill-gray", $selectedOpportunityId, $selectedStatus); ?>
+                                <?php showAttendanceForm($record["id"], "keep", "Keep Record", "pill-outline", $selectedOpportunityId, $selectedStatus); ?>
+                            </div>
+
+                        <?php } else if ($recordStatus == "verified") { ?>
 
                             <button type="button" class="pill-button pill-yellow pill-wide" disabled>Confirmed</button>
 
+                        <?php } else if ($recordStatus == "absent") { ?>
+
+                            <button type="button" class="pill-button pill-gray pill-wide" disabled>Marked Absent</button>
+
+                        <?php } else if ($applicationStatus == "pending") { ?>
+
+                            <div class="decision-buttons">
+
+                                <form action="<?php echo BASE_URL; ?>/backend/form-actions/applicant-status-action.php" method="post">
+                                    <?php echo csrfField(); ?>
+                                    <input type="hidden" name="record_id" value="<?php echo $record["id"]; ?>">
+                                    <input type="hidden" name="decision" value="approve">
+                                    <input type="hidden" name="opportunity" value="<?php echo $selectedOpportunityId; ?>">
+                                    <input type="hidden" name="status" value="<?php echo $selectedStatus; ?>">
+                                    <button type="submit" class="pill-button pill-yellow pill-wide">Approve</button>
+                                </form>
+
+                                <form action="<?php echo BASE_URL; ?>/backend/form-actions/applicant-status-action.php" method="post">
+                                    <?php echo csrfField(); ?>
+                                    <input type="hidden" name="record_id" value="<?php echo $record["id"]; ?>">
+                                    <input type="hidden" name="decision" value="decline">
+                                    <input type="hidden" name="opportunity" value="<?php echo $selectedOpportunityId; ?>">
+                                    <input type="hidden" name="status" value="<?php echo $selectedStatus; ?>">
+                                    <button type="submit" class="pill-button pill-outline pill-wide">Decline</button>
+                                </form>
+
+                            </div>
+
+                        <?php } else if (!isReadyForVerification($record)) { ?>
+
+                            <button type="button" class="pill-button pill-gray pill-wide" disabled>
+                                Available on <?php echo formatDateText($record["activity_date"]); ?>
+                            </button>
+
                         <?php } else { ?>
 
-                            <form action="<?php echo BASE_URL; ?>/backend/form-actions/attendance-action.php" method="post">
-                                <?php echo csrfField(); ?>
-                                <input type="hidden" name="record_id" value="<?php echo $record["id"]; ?>">
-                                <input type="hidden" name="opportunity" value="<?php echo $selectedOpportunityId; ?>">
-                                <input type="hidden" name="status" value="<?php echo $selectedStatus; ?>">
-                                <button type="submit" class="pill-button pill-gray pill-wide">Confirm &amp; Verify Hours</button>
-                            </form>
+                            <div class="decision-buttons">
+                                <?php showAttendanceForm($record["id"], "present", "Confirm &amp; Verify Hours", "pill-gray", $selectedOpportunityId, $selectedStatus); ?>
+                                <?php showAttendanceForm($record["id"], "absent", "Mark Absent", "pill-outline", $selectedOpportunityId, $selectedStatus); ?>
+                            </div>
 
                         <?php } ?>
 

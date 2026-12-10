@@ -57,16 +57,4 @@ document.addEventListener("click", function (event) {
         closeCard();
         return;
     }
-
-    if (event.target == overlay) {
-        closeCard();
-        return;
-    }
-});
-
-
-document.addEventListener("keydown", function (event) {
-    if (event.key == "Escape") {
-        closeCard();
-    }
 });

@@ -68,6 +68,13 @@ if (!isset($statusOptions[$selectedStatus])) {
     $selectedStatus = "all";
 }
 
+$flashMessage = null;
+
+if (isset($_SESSION["application_message"])) {
+    $flashMessage = $_SESSION["application_message"];
+    unset($_SESSION["application_message"]);
+}
+
 $allApplications = getMyApplications($connection, $_SESSION["user_id"]);
 
 $totalCount = count($allApplications);
@@ -165,6 +172,12 @@ include __DIR__ . "/../../components/header.php";
         <?php } ?>
 
 
+        <?php if ($flashMessage != null) { ?>
+            <p class="flash-message flash-<?php echo safe($flashMessage["type"]); ?>">
+                <?php echo safe($flashMessage["text"]); ?>
+            </p>
+        <?php } ?>
+
         <?php foreach ($visibleApplications as $application) { ?>
 
             <article class="application-card">
@@ -184,6 +197,35 @@ include __DIR__ . "/../../components/header.php";
                         <strong><?php echo $statusOptions[$application["status"]]; ?></strong>
                         <span><?php echo $statusMessages[$application["status"]]; ?></span>
                     </div>
+
+                    <?php if ($application["hours_verified"] == 1) { ?>
+
+                        <p class="attendance-note">
+                            <?php if ($application["attendance"] == "absent") { ?>
+                                Attendance: Absent
+                            <?php } else { ?>
+                                Attendance: Present, <?php echo $application["hours"]; ?> hrs verified
+                            <?php } ?>
+                        </p>
+
+                        <?php if ($application["correction_requested"] == 1) { ?>
+
+                            <p class="correction-note">
+                                Correction request sent: <?php echo safe($application["correction_reason"]); ?>
+                            </p>
+
+                        <?php } else { ?>
+
+                            <form action="<?php echo BASE_URL; ?>/backend/form-actions/request-correction-action.php" method="post" class="correction-form">
+                                <?php echo csrfField(); ?>
+                                <input type="hidden" name="application_id" value="<?php echo $application["id"]; ?>">
+                                <input type="text" name="reason" class="correction-input" maxlength="255" placeholder="What needs to be corrected?">
+                                <button type="submit" class="correction-button">Request Correction</button>
+                            </form>
+
+                        <?php } ?>
+
+                    <?php } ?>
 
                     <hr class="application-line">
 

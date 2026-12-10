@@ -75,7 +75,7 @@ $profileImageFile = __DIR__ . "/../assets/images/" . $profileImageName;
     <title>HelpHive</title>
     <meta name="csrf-token" content="<?php echo getCsrfToken(); ?>">
 
-    <link rel="icon" type="image/png" href="<?php echo BASE_URL; ?>/frontend/assets/images/logo-branding-panel.png">
+    <link rel="icon" type="image/png" href="<?php echo BASE_URL; ?>/frontend/assets/images/favicon-helphive.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,6 +251,11 @@ if (!$isLoggedIn) {
 
 if ($isLoggedIn) {
     include __DIR__ . "/logout-modal.php";
+}
+
+if ($isLoggedIn && isset($_SESSION["signup_success"])) {
+    unset($_SESSION["signup_success"]);
+    include __DIR__ . "/signup-success.php";
 }
 
 if ($isLoggedIn && !$isAdminUser) {

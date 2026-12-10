@@ -171,6 +171,16 @@ if ($isLoggedIn) {
 
                     <div class="info-item">
                         <span class="info-icon">
+                            <img src="<?php echo BASE_URL; ?>/frontend/assets/images/temp-name-requirements-icon.png" alt="">
+                        </span>
+                        <div>
+                            <p class="info-label">Requirements</p>
+                            <p class="info-value"><?php echo safe($opportunity["requirements"]); ?></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-icon">
                             <img src="<?php echo BASE_URL; ?>/frontend/assets/images/goodfor-searchoppurtunitiespage.png" alt="">
                         </span>
                         <div>

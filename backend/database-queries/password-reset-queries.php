@@ -2,21 +2,6 @@
 include_once __DIR__ . "/../settings/mail-helper.php";
 
 
-function isTestEmail($email) {
-    if (!TEST_ACCOUNT_ENABLED) {
-        return false;
-    }
-
-    $testEmails = [
-        strtolower(TEST_ACCOUNT_EMAIL),
-        strtolower(TEST_ADMIN_EMAIL),
-        strtolower(TEST_BANNED_EMAIL)
-    ];
-
-    return in_array(strtolower($email), $testEmails);
-}
-
-
 function makeResetCode() {
     return str_pad((string) random_int(0, 999999), 6, "0", STR_PAD_LEFT);
 }

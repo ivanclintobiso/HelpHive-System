@@ -97,19 +97,8 @@ $skillOptions = [
 ];
 
 
-$defaultLocation = "";
-
-if (isset($_SESSION["user_id"])) {
-    $userProfile = getUserProfile($connection, $_SESSION["user_id"]);
-
-    if ($userProfile != null) {
-        $defaultLocation = $userProfile["location"];
-    }
-}
-
-
 $keyword = getTextFromUrl("keyword", "");
-$location = getTextFromUrl("location", $defaultLocation);
+$location = getTextFromUrl("location", "");
 $fromDate = getTextFromUrl("date", "");
 
 $selectedLocationTypes = getListFromUrl("location_type");
@@ -139,6 +128,12 @@ if (count($selectedLocationTypes) > 0 || count($selectedCauses) > 0 || count($se
 
 if (count($selectedDurations) > 0 || count($selectedSkills) > 0 || $fromDate != "") {
     $hasFilters = true;
+}
+
+$searchView = getTextFromUrl("view", "all");
+
+if ($searchView != "mine") {
+    $searchView = "all";
 }
 
 $filters = [

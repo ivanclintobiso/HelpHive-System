@@ -156,6 +156,7 @@ $_SESSION["user_id"] = $userId;
 $_SESSION["user_name"] = $firstName;
 $_SESSION["role"] = "volunteer";
 $_SESSION["profile_image"] = $user["profile_image"];
+$_SESSION["signup_success"] = true;
 
 header("Location: " . $returnUrl);
 exit;

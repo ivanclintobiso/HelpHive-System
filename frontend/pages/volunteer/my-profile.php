@@ -142,7 +142,7 @@ include __DIR__ . "/../../components/header.php";
     <main class="account-main">
 
         <h1 class="page-title">My Profile</h1>
-        <p class="page-subtitle">Manage your personal information and tell organizations a little about yourself.</p>
+        <p class="page-subtitle">Manage your personal information and tell organizations a little about yourself. You only need to change the fields you want to update.</p>
 
         <?php if ($successMessage != "") { ?>
             <p class="profile-message profile-success"><?php echo safe($successMessage); ?></p>
@@ -187,7 +187,12 @@ include __DIR__ . "/../../components/header.php";
 
                     <div class="profile-info">
                         <h2 class="profile-name">
-                            <?php echo safe($fullName); ?>
+                            <input type="text"
+                                   id="top-name"
+                                   class="name-input"
+                                   placeholder="Enter your full name"
+                                   value="<?php echo safe($values["full_name"]); ?>"
+                                   readonly>
                             <i class="fa-solid fa-pencil name-pencil" id="name-pencil"></i>
                         </h2>
                         <p class="profile-role"><?php echo $roleText; ?></p>
@@ -234,7 +239,7 @@ include __DIR__ . "/../../components/header.php";
                 <div class="profile-grid">
 
                     <div class="form-field">
-                        <label for="full-name" class="field-label">Full Name *</label>
+                        <label for="full-name" class="field-label">Full Name</label>
                         <div class="field-box">
                             <input type="text"
                                    id="full-name"
@@ -249,7 +254,7 @@ include __DIR__ . "/../../components/header.php";
                     </div>
 
                     <div class="form-field">
-                        <label for="email" class="field-label">Email Address *</label>
+                        <label for="email" class="field-label">Email Address</label>
                         <div class="field-box">
                             <input type="email"
                                    id="email"
@@ -264,7 +269,7 @@ include __DIR__ . "/../../components/header.php";
                     </div>
 
                     <div class="form-field">
-                        <label for="phone" class="field-label">Phone Number *</label>
+                        <label for="phone" class="field-label">Phone Number</label>
                         <div class="field-box">
                             <input type="text"
                                    id="phone"
@@ -279,7 +284,7 @@ include __DIR__ . "/../../components/header.php";
                     </div>
 
                     <div class="form-field">
-                        <label for="location" class="field-label">Location *</label>
+                        <label for="location" class="field-label">Location</label>
                         <div class="field-box">
                             <input type="text"
                                    id="location"
@@ -301,7 +306,7 @@ include __DIR__ . "/../../components/header.php";
                 <p class="card-note">Introduce yourself and share why you enjoy volunteering.</p>
 
                 <div class="form-field">
-                    <label for="about-me" class="field-label">About Me *</label>
+                    <label for="about-me" class="field-label">About Me</label>
                     <div class="field-box">
                         <input type="text"
                                id="about-me"
@@ -323,7 +328,7 @@ include __DIR__ . "/../../components/header.php";
                 <div class="profile-grid">
 
                     <div class="form-field">
-                        <label for="causes" class="field-label">Causes I'm interested in *</label>
+                        <label for="causes" class="field-label">Causes I'm interested in</label>
                         <div class="field-box">
                             <input type="text"
                                    id="causes"
@@ -339,7 +344,7 @@ include __DIR__ . "/../../components/header.php";
                     </div>
 
                     <div class="form-field">
-                        <label for="skills" class="field-label">My skills *</label>
+                        <label for="skills" class="field-label">My skills</label>
                         <div class="field-box">
                             <input type="text"
                                    id="skills"

@@ -80,33 +80,19 @@ if ($password == "") {
 }
 
 $user = null;
-$isTestAccount = false;
-$isTestAdmin = false;
-$isTestBanned = false;
 $attemptConnection = null;
 
 if (count($errors) == 0) {
 
-    $lowerEmail = strtolower($email);
-    $isTestEmail = false;
-
-    if (TEST_ACCOUNT_ENABLED) {
-        if ($lowerEmail == TEST_ACCOUNT_EMAIL || $lowerEmail == TEST_BANNED_EMAIL || $lowerEmail == TEST_ADMIN_EMAIL) {
-            $isTestEmail = true;
-        }
-    }
-
     $databaseFailed = false;
 
-    if (!$isTestEmail) {
-        $keepGoingOnFailure = true;
-        include __DIR__ . "/../settings/database-connection.php";
+    $keepGoingOnFailure = true;
+    include __DIR__ . "/../settings/database-connection.php";
 
-        if ($connectionFailed) {
-            $databaseFailed = true;
-        } else {
-            $attemptConnection = $connection;
-        }
+    if ($connectionFailed) {
+        $databaseFailed = true;
+    } else {
+        $attemptConnection = $connection;
     }
 
     if ($databaseFailed) {
@@ -117,18 +103,6 @@ if (count($errors) == 0) {
 
         $minutesLeft = getLoginLockMinutesLeft($attemptConnection, $email);
         $errors["password"] = "Too many wrong passwords. Please try again in " . $minutesLeft . " minute(s).";
-
-    } else if ($isTestEmail) {
-
-        if ($lowerEmail == TEST_ACCOUNT_EMAIL && $password == TEST_ACCOUNT_PASSWORD) {
-            $isTestAccount = true;
-        } else if ($lowerEmail == TEST_BANNED_EMAIL && $password == TEST_BANNED_PASSWORD) {
-            $isTestBanned = true;
-        } else if ($lowerEmail == TEST_ADMIN_EMAIL && $password == TEST_ADMIN_PASSWORD) {
-            $isTestAdmin = true;
-        } else {
-            $errors["password"] = "Incorrect password. Please try again.";
-        }
 
     } else {
 
@@ -163,44 +137,6 @@ if (count($errors) > 0) {
 }
 
 session_regenerate_id(true);
-
-if ($isTestAdmin) {
-    $_SESSION["user_id"] = TEST_ADMIN_ID;
-    $_SESSION["user_name"] = "Admin";
-    $_SESSION["role"] = "admin";
-    $_SESSION["profile_image"] = "profile1-defaultrandomprofile.png";
-    unset($_SESSION["test_admin_data"]);
-
-    header("Location: " . $dashboardPage);
-    exit;
-}
-
-if ($isTestBanned) {
-    $_SESSION["user_id"] = TEST_BANNED_ID;
-    $_SESSION["user_name"] = "Banned";
-    $_SESSION["role"] = "volunteer";
-    $_SESSION["profile_image"] = "profile2-defaultrandomprofile.png";
-    $_SESSION["is_banned"] = true;
-    $_SESSION["ban_reason"] = TEST_BANNED_REASON;
-
-    header("Location: " . $returnUrl);
-    exit;
-}
-
-if ($isTestAccount) {
-    include_once __DIR__ . "/../database-queries/user-queries.php";
-
-    $_SESSION["user_id"] = TEST_ACCOUNT_ID;
-    $_SESSION["user_name"] = "Test";
-    $_SESSION["role"] = "volunteer";
-    $_SESSION["is_test_account"] = true;
-    $_SESSION["test_has_applications"] = TEST_ACCOUNT_HAS_APPLICATIONS;
-    $_SESSION["profile_image"] = getRandomProfileImage();
-    unset($_SESSION["test_user_profile"]);
-
-    header("Location: " . $returnUrl);
-    exit;
-}
 
 $_SESSION["user_id"] = $user["id"];
 $_SESSION["user_name"] = $user["first_name"];

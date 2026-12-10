@@ -16,7 +16,8 @@ function getOrganizationOpportunities($connection, $organizationId) {
 
     $sql = "SELECT id, organization_id, image, title, cause, short_description, about,
                    what_youll_do, activity_date, location_type, start_time, end_time,
-                   location, volunteers_needed, good_for, duration, skills, instructions, status
+                   location, volunteers_needed, good_for, duration, skills, requirements,
+                   instructions, status
             FROM opportunities
             WHERE organization_id = ?
             ORDER BY activity_date IS NULL, activity_date ASC, id ASC";
@@ -89,13 +90,14 @@ function saveOrganizationOpportunity($connection, $organizationId, $opportunity)
     $sql = "INSERT INTO opportunities (
                 organization_id, image, title, cause, short_description, about,
                 what_youll_do, activity_date, location_type, start_time, end_time,
-                location, volunteers_needed, good_for, duration, skills, instructions, status
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                location, volunteers_needed, good_for, duration, skills, requirements,
+                instructions, status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
     $statement = $connection->prepare($sql);
 
     $statement->bind_param(
-        "isssssssssssisssss",
+        "isssssssssssissssss",
         $organizationId,
         $opportunity["image"],
         $opportunity["title"],
@@ -112,6 +114,7 @@ function saveOrganizationOpportunity($connection, $organizationId, $opportunity)
         $opportunity["good_for"],
         $opportunity["duration"],
         $opportunity["skills"],
+        $opportunity["requirements"],
         $opportunity["instructions"],
         $opportunity["status"]
     );
@@ -163,13 +166,13 @@ function updateOrganizationOpportunity($connection, $organizationId, $opportunit
                 image = ?, title = ?, cause = ?, short_description = ?, about = ?,
                 what_youll_do = ?, activity_date = ?, location_type = ?, start_time = ?, end_time = ?,
                 location = ?, volunteers_needed = ?, good_for = ?, duration = ?, skills = ?,
-                instructions = ?, status = ?
+                requirements = ?, instructions = ?, status = ?
             WHERE id = ? AND organization_id = ?";
 
     $statement = $connection->prepare($sql);
 
     $statement->bind_param(
-        "sssssssssssisssssii",
+        "sssssssssssissssssii",
         $opportunity["image"],
         $opportunity["title"],
         $opportunity["cause"],
@@ -185,6 +188,7 @@ function updateOrganizationOpportunity($connection, $organizationId, $opportunit
         $opportunity["good_for"],
         $opportunity["duration"],
         $opportunity["skills"],
+        $opportunity["requirements"],
         $opportunity["instructions"],
         $opportunity["status"],
         $opportunityId,

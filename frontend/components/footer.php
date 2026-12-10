@@ -3,11 +3,11 @@
     <div class="footer-top">
 
         <div class="footer-brand">
-            <div class="footer-logo-box">
+            <a href="<?php echo BASE_URL; ?>/frontend/pages/home.php" class="footer-logo-box">
                 <img src="<?php echo BASE_URL; ?>/frontend/assets/images/logo.png"
                      alt="HelpHive logo"
                      class="footer-logo">
-            </div>
+            </a>
 
             <p class="footer-tagline">Small Acts, Lasting Impact.</p>
 

@@ -21,6 +21,11 @@ a {
     text-decoration: none;
 }
 
+input::placeholder,
+textarea::placeholder {
+    font-style: normal;
+}
+
 img {
     max-width: 100%;
     display: block;
@@ -49,15 +54,11 @@ img {
 .header-logo {
     display: block;
     flex-shrink: 0;
-    width: 162px;
-    height: 40px;
-    overflow: hidden;
 }
 
 .header-logo img {
-    width: 201px;
-    max-width: none;
-    margin: -21px 0 0 -21px;
+    width: auto;
+    height: 30px;
 }
 
 .header-nav {
@@ -175,24 +176,20 @@ img {
 }
 
 .footer-logo-box {
-    width: 300px;
-    height: 62px;
-    overflow: hidden;
+    display: block;
 }
 
 .footer-logo {
-    width: 382px;
-    max-width: none;
-    margin: -30px 0 0 -41px;
+    width: 220px;
+    height: auto;
 }
 
 .footer-tagline {
-    margin: 6px 0 0 66px;
-    font-size: 1.25rem;
+    margin-top: 10px;
+    font-size: 1.1rem;
 }
 
 .footer-legal {
-    margin: 0 0 0 69px;
     font-size: 0.8rem;
 }
 
@@ -234,6 +231,31 @@ img {
 }
 
 
+@media (max-width: 1000px) {
+    .header-left {
+        gap: 20px;
+    }
+
+    .header-nav {
+        gap: 6px;
+    }
+
+    .header-nav a {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+
+    .footer-brand {
+        padding-left: 0;
+    }
+
+    .footer-columns {
+        gap: 60px;
+        padding: 0;
+    }
+}
+
+
 @media (max-width: 800px) {
     .site-header {
         height: auto;
@@ -250,6 +272,24 @@ img {
     .header-nav {
         flex-wrap: wrap;
         justify-content: center;
+        gap: 6px;
+    }
+
+    .header-nav a {
+        padding: 4px 10px;
+        font-size: 0.85rem;
+    }
+
+    .header-logo img {
+        height: 24px;
+    }
+
+    .footer-logo {
+        width: 160px;
+    }
+
+    .footer-tagline {
+        font-size: 1rem;
     }
 
     .site-footer {
@@ -267,9 +307,10 @@ img {
 
     .footer-columns {
         gap: 40px;
-        padding: 0; 
+        padding: 0;
     }
 }
+
 
 .account-layout {
     display: flex;
@@ -365,8 +406,7 @@ img {
     }
 
     .sidebar {
-        position: static;
-        width: 100%;
+        display: none;
     }
 
     .account-main {

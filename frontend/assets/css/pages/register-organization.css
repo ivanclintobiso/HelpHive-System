@@ -108,7 +108,6 @@
 
 .form-input::placeholder {
     color: #9a9a9a;
-    font-style: italic;
 }
 
 .form-input:focus {

@@ -5,27 +5,6 @@ include_once __DIR__ . "/../settings/mail-helper.php";
 function getTestNotifications() {
     if (!isset($_SESSION["test_notifications"])) {
         $_SESSION["test_notifications"] = [];
-
-        if (TEST_ACCOUNT_HAS_NOTIFICATIONS) {
-            $_SESSION["test_notifications"] = [
-                [
-                    "id" => 2,
-                    "type" => "organization_suspended",
-                    "title" => "Organization suspended",
-                    "message" => "Your organization Sample Organization was suspended by the admin. Reason: Some of your posts did not follow the community rules.",
-                    "is_read" => 0,
-                    "created_at" => date("Y-m-d H:i:s", strtotime("-1 hour"))
-                ],
-                [
-                    "id" => 1,
-                    "type" => "opportunity_removed",
-                    "title" => "Opportunity removed",
-                    "message" => "Your opportunity Sample Beach Cleanup was removed by the admin. Reason: The activity details were incomplete.",
-                    "is_read" => 0,
-                    "created_at" => date("Y-m-d H:i:s", strtotime("-1 day"))
-                ]
-            ];
-        }
     }
 
     return $_SESSION["test_notifications"];

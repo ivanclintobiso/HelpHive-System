@@ -150,6 +150,39 @@
     color: #3a4652;
 }
 
+.name-input {
+    width: 100%;
+    max-width: 320px;
+    padding: 2px 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    color: #1b2125;
+    cursor: text;
+}
+
+.name-input:focus {
+    outline: none;
+}
+
+.profile-form.editing .name-input {
+    padding: 4px 10px;
+    background-color: #efefef;
+    border-color: #bbbbbb;
+}
+
+.profile-form.editing .name-input:focus {
+    border-color: #5c9679;
+}
+
+.profile-name {
+    display: flex;
+    align-items: center;
+}
+
 .name-pencil {
     display: none;
     margin-left: 8px;
@@ -277,7 +310,6 @@
 
 .profile-form.editing .field-input::placeholder {
     color: #9a9a9a;
-    font-style: italic;
 }
 
 .profile-form.editing .field-pencil {

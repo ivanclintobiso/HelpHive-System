@@ -77,7 +77,8 @@ if (count($old) == 0) {
         "volunteers_needed" => $savedVolunteers,
         "good_for" => explode(",", $opportunity["good_for"]),
         "duration" => $opportunity["duration"],
-        "skills" => $opportunity["skills"],
+        "skills" => explode(",", $opportunity["skills"]),
+        "requirements" => $opportunity["requirements"],
         "instructions" => $opportunity["instructions"]
     ];
 }
@@ -391,14 +392,32 @@ include __DIR__ . "/../../components/header.php";
                 </div>
 
                 <div class="edit-field">
-                    <label class="edit-field-label" for="skills">Skills or Requirements *</label>
-                    <input type="text"
-                           name="skills"
-                           id="skills"
-                           class="edit-input <?php echo errorClass($errors, "skills"); ?>"
-                           value="<?php echo getOldText($old, "skills"); ?>"
-                           placeholder="Enter the skills or requirements">
+                    <span class="edit-field-label">Skills Needed</span>
+
+                    <div class="edit-options <?php echo errorClass($errors, "skills"); ?>">
+                        <?php foreach ($skillOptions as $value => $label) { ?>
+                            <label class="edit-option">
+                                <input type="checkbox"
+                                       name="skills[]"
+                                       value="<?php echo $value; ?>"
+                                       <?php echo getOldChecked($old, "skills", $value); ?>>
+                                <span><?php echo $label; ?></span>
+                            </label>
+                        <?php } ?>
+                    </div>
                     <p class="field-error"><?php echo errorText($errors, "skills"); ?></p>
+                </div>
+
+                <div class="edit-field">
+                    <label class="edit-field-label" for="requirements">Requirements *</label>
+                    <input type="text"
+                           name="requirements"
+                           id="requirements"
+                           class="edit-input <?php echo errorClass($errors, "requirements"); ?>"
+                           value="<?php echo getOldText($old, "requirements"); ?>"
+                           maxlength="255"
+                           placeholder="Example: Must be 18 years old and above">
+                    <p class="field-error"><?php echo errorText($errors, "requirements"); ?></p>
                 </div>
 
                 <div class="edit-field">

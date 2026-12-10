@@ -18,6 +18,12 @@ include __DIR__ . "/../database-queries/volunteer-hour-queries.php";
 $organization = getMyOrganization($connection, $_SESSION["user_id"]);
 
 if ($organization == null) {
+    if (basename($_SERVER["SCRIPT_NAME"]) == "export-report-action.php") {
+        http_response_code(403);
+        echo "You need an approved organization to export reports.";
+        exit;
+    }
+
     include __DIR__ . "/../../frontend/components/no-organization.php";
     exit;
 }
@@ -91,4 +97,12 @@ $causeOptions = [
     "education" => "Education",
     "community" => "Community Support",
     "animal" => "Animal Welfare"
+];
+
+$skillOptions = [
+    "Animal Care" => "Animal Care",
+    "Communication" => "Communication",
+    "Digital Design" => "Digital Design",
+    "Physical Work" => "Physical Work",
+    "Teaching" => "Teaching"
 ];

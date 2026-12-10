@@ -3,12 +3,33 @@
 include_once __DIR__ . "/admin-queries.php";
 
 
-function getCardImageUrl($image) {
-    if ($image == "") {
-        return BASE_URL . "/frontend/assets/images/abstractbackground.png";
+function getCauseImageName($causeText) {
+    $causeImages = [
+        "environment" => "environmentnatureoriginal-homepage.png",
+        "animal" => "animalwelfare-homepage.png.png",
+        "community" => "communitysupport-homepage.png.png",
+        "education" => "educationyouth-homepage.png.png"
+    ];
+
+    $causes = explode(",", $causeText);
+    $firstCause = trim($causes[0]);
+
+    if (isset($causeImages[$firstCause])) {
+        return $causeImages[$firstCause];
     }
 
-    return BASE_URL . "/frontend/assets/uploads/opportunities/" . $image;
+    return "abstractbackground.png";
+}
+
+
+function getCardImageUrl($image, $causeText = "") {
+    $uploadedFile = __DIR__ . "/../../frontend/assets/uploads/opportunities/" . $image;
+
+    if ($image != "" && file_exists($uploadedFile)) {
+        return BASE_URL . "/frontend/assets/uploads/opportunities/" . $image;
+    }
+
+    return BASE_URL . "/frontend/assets/images/" . getCauseImageName($causeText);
 }
 
 
@@ -78,7 +99,7 @@ function makeOpportunityCard($row) {
         "description" => $row["short_description"],
         "skills" => $skills,
         "skills_text" => $row["skills"],
-        "image_url" => getCardImageUrl($row["image"])
+        "image_url" => getCardImageUrl($row["image"], $row["cause"])
     ];
 }
 
@@ -124,7 +145,9 @@ function getPublishedRows($connection) {
                    p.duration, p.skills, p.is_featured, o.organization_name, o.city_province
             FROM opportunities p
             INNER JOIN organizations o ON o.id = p.organization_id
-            WHERE p.status = 'published' AND o.status = 'approved'
+            WHERE p.status = 'published'
+              AND o.status = 'approved'
+              AND (p.activity_date IS NULL OR p.activity_date >= CURDATE())
             ORDER BY p.activity_date IS NULL, p.activity_date ASC, p.id DESC";
 
     $result = $connection->query($sql);
@@ -350,7 +373,7 @@ function getOpportunityRow($connection, $opportunityId) {
 
     $sql = "SELECT p.id, p.image, p.title, p.cause, p.short_description, p.about,
                    p.what_youll_do, p.activity_date, p.location_type, p.start_time,
-                   p.end_time, p.location, p.good_for, p.duration, p.skills,
+                   p.end_time, p.location, p.good_for, p.duration, p.skills, p.requirements,
                    o.organization_name, o.city_province
             FROM opportunities p
             INNER JOIN organizations o ON o.id = p.organization_id
@@ -386,7 +409,69 @@ function getOpportunityDetails($connection, $opportunityId) {
     $details["time_text"] = makeDetailsTimeText($row);
     $details["duration_text"] = getDurationText($row["duration"]);
     $details["skills_needed"] = $skillsNeeded;
+
+    $requirementsText = "None";
+
+    if (trim($row["requirements"]) != "") {
+        $requirementsText = $row["requirements"];
+    }
+
+    $details["requirements"] = $requirementsText;
     $details["suitable_for"] = makeSuitableText($details["good_for_list"]);
 
     return $details;
+}
+
+
+function getMyOrganizationCards($connection, $userId) {
+    $sql = "SELECT p.id, p.image, p.title, p.cause, p.short_description, p.activity_date,
+                   p.location_type, p.start_time, p.end_time, p.location, p.good_for,
+                   p.duration, p.skills, p.status, o.organization_name, o.city_province
+            FROM opportunities p
+            INNER JOIN organizations o ON o.id = p.organization_id
+            WHERE o.user_id = ? AND p.status != 'draft'
+            ORDER BY p.id DESC";
+
+    $statement = $connection->prepare($sql);
+    $statement->bind_param("i", $userId);
+    $statement->execute();
+
+    $result = $statement->get_result();
+
+    $cards = [];
+
+    while ($row = $result->fetch_assoc()) {
+        $card = makeOpportunityCard($row);
+
+        $statusText = "Live";
+        $statusClass = "status-live";
+
+        if ($row["status"] == "pending_review") {
+            $statusText = "Waiting for admin approval";
+            $statusClass = "status-pending";
+        }
+
+        if ($row["status"] == "rejected") {
+            $statusText = "Rejected";
+            $statusClass = "status-ended";
+        }
+
+        if ($row["status"] == "removed") {
+            $statusText = "Removed";
+            $statusClass = "status-ended";
+        }
+
+        if ($row["activity_date"] != "" && $row["activity_date"] < date("Y-m-d")) {
+            $statusText = "Ended";
+            $statusClass = "status-ended";
+        }
+
+        $card["status"] = $row["status"];
+        $card["status_text"] = $statusText;
+        $card["status_class"] = $statusClass;
+
+        $cards[] = $card;
+    }
+
+    return $cards;
 }

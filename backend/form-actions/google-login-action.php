@@ -39,21 +39,6 @@ $returnUrl = getReturnUrl($homePage);
 
 if (GOOGLE_CLIENT_ID == "" || GOOGLE_CLIENT_SECRET == "") {
 
-    if (TEST_ACCOUNT_ENABLED) {
-        session_regenerate_id(true);
-
-        $_SESSION["user_id"] = TEST_ACCOUNT_ID;
-        $_SESSION["user_name"] = "Test";
-        $_SESSION["role"] = "volunteer";
-        $_SESSION["is_test_account"] = true;
-        $_SESSION["test_has_applications"] = TEST_ACCOUNT_HAS_APPLICATIONS;
-        $_SESSION["profile_image"] = getRandomProfileImage();
-        unset($_SESSION["test_user_profile"]);
-
-        header("Location: " . $returnUrl);
-        exit;
-    }
-
     $_SESSION["auth_errors"] = ["email" => "Google sign-in is not set up yet. Please use your email and password."];
     $_SESSION["auth_mode"] = "login";
 

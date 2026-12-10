@@ -4,14 +4,14 @@
 -- to reset: drop the database and re-import schema.sql then seed.sql.
 --
 -- Sample login password for every account except the admin: password123
--- (admin keeps the hash already used in the original schema.sql)
+-- (the admin has its own separate password)
 -- =====================================================================
 
 USE helphive;
 
 -- Users (ids 1-6) ------------------------------------------------------
 INSERT INTO users (id, first_name, last_name, email, password, location, role, status, causes, skills) VALUES
-(1, 'Hive',  'Keeper', 'hivekeeper.ops@helphive.com', '$2y$10$X4LlFFE9GzvoDGh8xSEhTOsHZet/c0.TBCtxKpfUhtit3/UPx7rf2', 'Cebu City', 'admin', 'active', '', ''),
+(1, 'Hive',  'Keeper', 'hivekeeper.ops@helphive.com', '$2y$12$rmeRorHrHZc5Q4O0Q3xPKe1GQqkBbqADPE4lwJQsU3p3btZQjWATG', 'Cebu City', 'admin', 'active', '', ''),
 (2, 'Maria', 'Santos',  'maria.santos@example.com',   '$2y$12$1qqN0KUNWF4SbQwsvAhuB.Afs6pGzn7noTB4j61yphb9ZuSth6Edq', 'Cebu City',   'volunteer',    'active', 'environment,education', 'teaching,communication'),
 (3, 'Juan',  'Dela Cruz', 'juan.delacruz@example.com', '$2y$12$1qqN0KUNWF4SbQwsvAhuB.Afs6pGzn7noTB4j61yphb9ZuSth6Edq', 'Mandaue City', 'volunteer',  'active', 'community', 'first aid'),
 (4, 'Ana',   'Reyes',  'ana.reyes@example.com',      '$2y$12$1qqN0KUNWF4SbQwsvAhuB.Afs6pGzn7noTB4j61yphb9ZuSth6Edq', 'Lapu-Lapu City', 'volunteer', 'active', 'animal', ''),

@@ -83,10 +83,6 @@ function clearResetSession() {
 }
 
 function openResetConnection($email) {
-    if (isTestEmail($email)) {
-        return null;
-    }
-
     $keepGoingOnFailure = true;
     include __DIR__ . "/../settings/database-connection.php";
 

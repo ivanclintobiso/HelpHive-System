@@ -90,7 +90,8 @@ $location = getPostText("location");
 $volunteersNeeded = (int) getPostText("volunteers_needed");
 $goodFor = getPostList("good_for");
 $duration = getPostText("duration");
-$skills = getPostText("skills");
+$skills = getPostList("skills");
+$requirements = getPostText("requirements");
 $instructions = getPostText("instructions");
 
 
@@ -166,12 +167,22 @@ if (count($goodFor) == 0) {
     $errors["good_for"] = "Please choose at least one Good For option.";
 }
 
-if ($skills == "") {
-    $errors["skills"] = "Please enter the skills or requirements.";
+if ($requirements == "") {
+    $errors["requirements"] = "Please enter the requirements.";
 }
 
 if ($instructions == "") {
     $errors["instructions"] = "Please enter the additional instructions.";
+}
+
+foreach ($skills as $skill) {
+    if (!isset($skillOptions[$skill])) {
+        $errors["skills"] = "One of the selected skills is not valid.";
+    }
+}
+
+if (strlen($requirements) > 255) {
+    $errors["requirements"] = "The requirements must be 255 characters or less.";
 }
 
 foreach ($goodFor as $value) {
@@ -253,7 +264,8 @@ $updatedOpportunity = [
     "volunteers_needed" => $volunteersNeeded,
     "good_for" => implode(",", $goodFor),
     "duration" => $duration,
-    "skills" => $skills,
+    "skills" => implode(",", $skills),
+    "requirements" => $requirements,
     "instructions" => $instructions,
     "status" => "published"
 ];

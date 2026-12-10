@@ -3,6 +3,7 @@ var profileInputs = document.querySelectorAll(".field-input");
 var editButtons = document.querySelectorAll(".edit-trigger");
 var namePencil = document.getElementById("name-pencil");
 var fullNameInput = document.getElementById("full-name");
+var topNameInput = document.getElementById("top-name");
 
 
 function startEditing() {
@@ -11,7 +12,27 @@ function startEditing() {
     profileInputs.forEach(function (input) {
         input.readOnly = false;
     });
+
+    topNameInput.readOnly = false;
 }
+
+
+topNameInput.addEventListener("input", function () {
+    fullNameInput.value = topNameInput.value;
+});
+
+
+fullNameInput.addEventListener("input", function () {
+    topNameInput.value = fullNameInput.value;
+});
+
+
+topNameInput.addEventListener("click", function () {
+    if (!profileForm.classList.contains("editing")) {
+        startEditing();
+        topNameInput.focus();
+    }
+});
 
 
 editButtons.forEach(function (button) {
@@ -24,7 +45,7 @@ editButtons.forEach(function (button) {
 
 namePencil.addEventListener("click", function () {
     startEditing();
-    fullNameInput.focus();
+    topNameInput.focus();
 });
 
 

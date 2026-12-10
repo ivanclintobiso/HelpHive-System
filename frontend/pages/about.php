@@ -12,6 +12,19 @@ if (!$isLoggedIn) {
     $registerLink = BASE_URL . "/frontend/pages/auth/signup.php";
     $registerClass = "open-signup";
 }
+
+$showRegisterBanner = true;
+
+if ($isLoggedIn) {
+    include_once __DIR__ . "/../../backend/settings/connection-with-test-mode.php";
+    include_once __DIR__ . "/../../backend/database-queries/organization-queries.php";
+
+    $myOrganization = getMyOrganization($connection, $_SESSION["user_id"]);
+
+    if ($myOrganization != null) {
+        $showRegisterBanner = false;
+    }
+}
 ?>
 
 <main>
@@ -161,6 +174,7 @@ if (!$isLoggedIn) {
     </section>
 
 
+    <?php if ($showRegisterBanner) { ?>
     <section class="about-cta-section">
 
         <div class="about-cta-box">
@@ -173,6 +187,7 @@ if (!$isLoggedIn) {
         </div>
 
     </section>
+    <?php } ?>
 
 </main>
 

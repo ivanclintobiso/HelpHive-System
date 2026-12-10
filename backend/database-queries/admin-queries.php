@@ -26,18 +26,6 @@ function makeAdminTestUsers() {
         ];
     }
 
-    $users[] = [
-        "id" => TEST_ADMIN_ID,
-        "first_name" => "Test",
-        "last_name" => "Admin",
-        "email" => TEST_ADMIN_EMAIL,
-        "role" => "admin",
-        "status" => "active",
-        "ban_reason" => "",
-        "profile_image" => "profile1-defaultrandomprofile.png",
-        "created_at" => date("Y-m-d H:i:s", strtotime("-30 days"))
-    ];
-
     return array_reverse($users);
 }
 
