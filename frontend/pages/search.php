@@ -148,7 +148,7 @@ if ($isLoggedIn) {
                         data-id="<?php echo $opportunity["id"]; ?>"
                         data-url="<?php echo BASE_URL; ?>/backend/form-actions/save-opportunity-action.php"
                         title="Save opportunity">
-                    <img src="<?php echo BASE_URL; ?>/frontend/assets/images/saveoppurtunity-searchoppurtunitiespage.png" alt="" class="bookmark-icon">
+                    <img src="<?php echo BASE_URL; ?>/frontend/assets/icons/bookmark.svg" alt="" class="bookmark-icon">
                 </button>
 
                 <?php if ($searchView == "mine") { ?>

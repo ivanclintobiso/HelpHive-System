@@ -22,7 +22,7 @@ $notificationsPageUrl = BASE_URL . "/frontend/pages/volunteer/notifications.php"
 
 <div class="bell-menu" id="bell-menu">
 
-    <button type="button" class="header-bell" id="bell-button" title="Notifications">
+    <button type="button" class="header-bell" id="bell-button" title="Notifications" data-url="<?php echo $notificationsPageUrl; ?>">
         <i class="fa-regular fa-bell"></i>
 
         <?php if ($bellUnreadCount > 0) { ?>

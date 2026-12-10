@@ -159,11 +159,18 @@ if (isset($afterLoginPath)) {
 
             <div class="auth-field">
                 <label for="login-password" class="auth-label">Password</label>
-                <input type="password"
-                       id="login-password"
-                       name="password"
-                       class="auth-input <?php if (isset($loginErrors["password"])) { echo "input-error"; } ?>"
-                       placeholder="Enter your password">
+                <div class="auth-password-box">
+                    <input type="password"
+                           id="login-password"
+                           name="password"
+                           class="auth-input <?php if (isset($loginErrors["password"])) { echo "input-error"; } ?>"
+                           placeholder="Enter your password">
+                    <button type="button" class="auth-eye" data-target="login-password"
+                            data-eye="<?php echo BASE_URL; ?>/frontend/assets/icons/eye.svg"
+                            data-eye-closed="<?php echo BASE_URL; ?>/frontend/assets/icons/eye-closed.svg">
+                        <img src="<?php echo BASE_URL; ?>/frontend/assets/icons/eye-closed.svg" alt="" class="auth-eye-icon">
+                    </button>
+                </div>
                 <p class="field-error"><?php if (isset($loginErrors["password"])) { echo htmlspecialchars($loginErrors["password"]); } ?></p>
             </div>
 
@@ -249,11 +256,18 @@ if (isset($afterLoginPath)) {
 
             <div class="auth-field">
                 <label for="signup-password" class="auth-label">Password</label>
-                <input type="password"
-                       id="signup-password"
-                       name="password"
-                       class="auth-input <?php if (isset($signupErrors["password"])) { echo "input-error"; } ?>"
-                       placeholder="Enter your password">
+                <div class="auth-password-box">
+                    <input type="password"
+                           id="signup-password"
+                           name="password"
+                           class="auth-input <?php if (isset($signupErrors["password"])) { echo "input-error"; } ?>"
+                           placeholder="Enter your password">
+                    <button type="button" class="auth-eye" data-target="signup-password"
+                            data-eye="<?php echo BASE_URL; ?>/frontend/assets/icons/eye.svg"
+                            data-eye-closed="<?php echo BASE_URL; ?>/frontend/assets/icons/eye-closed.svg">
+                        <img src="<?php echo BASE_URL; ?>/frontend/assets/icons/eye-closed.svg" alt="" class="auth-eye-icon">
+                    </button>
+                </div>
                 <p class="field-error"><?php if (isset($signupErrors["password"])) { echo htmlspecialchars($signupErrors["password"]); } ?></p>
             </div>
 
@@ -328,8 +342,10 @@ if (isset($afterLoginPath)) {
                                id="reset-new-password"
                                name="new_password"
                                class="auth-input <?php if (isset($resetErrors["new_password"])) { echo "input-error"; } ?>">
-                        <button type="button" class="auth-eye" data-target="reset-new-password">
-                            <i class="fa-regular fa-eye-slash"></i>
+                        <button type="button" class="auth-eye" data-target="reset-new-password"
+                                data-eye="<?php echo BASE_URL; ?>/frontend/assets/icons/eye.svg"
+                                data-eye-closed="<?php echo BASE_URL; ?>/frontend/assets/icons/eye-closed.svg">
+                            <img src="<?php echo BASE_URL; ?>/frontend/assets/icons/eye-closed.svg" alt="" class="auth-eye-icon">
                         </button>
                     </div>
                     <p class="field-error"><?php if (isset($resetErrors["new_password"])) { echo htmlspecialchars($resetErrors["new_password"]); } ?></p>
@@ -342,8 +358,10 @@ if (isset($afterLoginPath)) {
                                id="reset-confirm-password"
                                name="confirm_password"
                                class="auth-input <?php if (isset($resetErrors["confirm_password"])) { echo "input-error"; } ?>">
-                        <button type="button" class="auth-eye" data-target="reset-confirm-password">
-                            <i class="fa-regular fa-eye-slash"></i>
+                        <button type="button" class="auth-eye" data-target="reset-confirm-password"
+                                data-eye="<?php echo BASE_URL; ?>/frontend/assets/icons/eye.svg"
+                                data-eye-closed="<?php echo BASE_URL; ?>/frontend/assets/icons/eye-closed.svg">
+                            <img src="<?php echo BASE_URL; ?>/frontend/assets/icons/eye-closed.svg" alt="" class="auth-eye-icon">
                         </button>
                     </div>
                     <p class="field-error"><?php if (isset($resetErrors["confirm_password"])) { echo htmlspecialchars($resetErrors["confirm_password"]); } ?></p>

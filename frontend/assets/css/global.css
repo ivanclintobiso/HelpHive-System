@@ -417,4 +417,296 @@ img {
     .account-layout ~ .site-footer {
         margin-left: 0;
     }
-}
+}
+/* Unified icon sizing */
+.icon-ui,
+.nav-icon,
+.menu-icon,
+.sidebar-icon,
+.mobile-drawer-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.profile-user-icon {
+    display: none;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.mobile-menu-button {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.mobile-menu-button img {
+    width: 24px;
+    height: 24px;
+}
+
+
+/* Mobile navigation drawer */
+.mobile-drawer-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 500;
+}
+
+.mobile-drawer-overlay.open {
+    display: block;
+}
+
+.mobile-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(86vw, 340px);
+    padding: 18px 22px 32px;
+    background-color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    overflow-y: auto;
+    z-index: 510;
+    transform: translateX(-105%);
+    transition: transform 0.28s ease;
+}
+
+.mobile-drawer.open {
+    transform: translateX(0);
+}
+
+.mobile-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.mobile-drawer-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.mobile-drawer-close {
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #3a4652;
+    cursor: pointer;
+}
+
+.mobile-drawer-close:hover {
+    background-color: #efefef;
+}
+
+.mobile-drawer-label {
+    margin: 18px 0 4px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #3a4652;
+}
+
+.mobile-drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 4px;
+    font-size: 0.9rem;
+    color: #1b2125;
+    border-radius: 10px;
+}
+
+.mobile-drawer-link:hover {
+    background-color: #f2f2f2;
+    color: #5c9679;
+}
+
+.mobile-drawer-logout {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #dddddd;
+    font-weight: 700;
+}
+
+
+@media (max-width: 800px) {
+    .site-header {
+        flex-direction: row;
+        align-items: center;
+        height: 60px;
+        padding: 0 16px;
+    }
+
+    .header-left {
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .header-nav {
+        display: none;
+    }
+
+    .header-auth-link {
+        display: none;
+    }
+
+    .header-logo img {
+        height: 26px;
+    }
+
+    .mobile-menu-button {
+        display: inline-flex;
+    }
+
+    .profile-user-icon {
+        display: block;
+    }
+
+    .profile-button {
+        padding: 4px 6px;
+        gap: 6px;
+        background-color: transparent;
+    }
+
+    .profile-button:hover {
+        background-color: transparent;
+    }
+
+    .profile-photo {
+        display: none;
+    }
+
+    .profile-label,
+    .profile-arrow {
+        display: none;
+    }
+
+    .profile-dropdown {
+        display: none !important;
+    }
+}
+
+
+.mobile-drawer[data-mode="browse"] #mobile-drawer-profile {
+    display: none;
+}
+
+.mobile-drawer[data-mode="profile"] #mobile-drawer-browse {
+    display: none;
+}
+
+
+@media (max-width: 600px) {
+    body {
+        font-size: 15px;
+    }
+
+    .site-footer {
+        padding: 0 16px 20px;
+    }
+
+    .footer-top {
+        gap: 22px;
+        padding: 22px 0 16px;
+    }
+
+    .footer-logo {
+        width: 140px;
+    }
+
+    .footer-tagline {
+        margin-top: 6px;
+        font-size: 0.85rem;
+    }
+
+    .footer-legal {
+        font-size: 0.72rem;
+    }
+
+    .footer-columns {
+        flex-wrap: wrap;
+        gap: 20px 36px;
+    }
+
+    .footer-column h4 {
+        font-size: 0.9rem;
+    }
+
+    .footer-column a {
+        font-size: 0.78rem;
+        line-height: 1.6;
+    }
+
+    .footer-bottom {
+        padding-top: 12px;
+        font-size: 0.68rem;
+    }
+}
+
+/* Fluid responsive typography and layout safety */
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+@media (max-width: 600px) {
+    .page-title {
+        font-size: 1.45rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.8rem;
+    }
+
+    .account-main {
+        padding: 22px 14px 34px;
+    }
+
+    .btn-outline,
+    .btn-white {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Unified mobile gutters across page wrappers */
+@media (max-width: 800px) {
+    :root {
+        --mobile-gutter: 16px;
+    }
+
+    .site-header,
+    .site-footer,
+    .account-main,
+    .results-section,
+    .edit-section,
+    .register-section,
+    .contact-section,
+    .success-section,
+    .details-section,
+    .submitted-section {
+        padding-left: var(--mobile-gutter) !important;
+        padding-right: var(--mobile-gutter) !important;
+    }
+}

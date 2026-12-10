@@ -86,9 +86,9 @@
 
 
 @media (max-width: 800px) {
-    .profile-dropdown {
-        right: 50%;
-        transform: translateX(50%);
+    .profile-button,
+    .profile-button:hover {
+        background-color: transparent;
     }
 }
 

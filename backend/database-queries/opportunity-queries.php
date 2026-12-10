@@ -147,7 +147,6 @@ function getPublishedRows($connection) {
             INNER JOIN organizations o ON o.id = p.organization_id
             WHERE p.status = 'published'
               AND o.status = 'approved'
-              AND (p.activity_date IS NULL OR p.activity_date >= CURDATE())
             ORDER BY p.activity_date IS NULL, p.activity_date ASC, p.id DESC";
 
     $result = $connection->query($sql);

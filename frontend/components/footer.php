@@ -1,10 +1,10 @@
-<footer class="site-footer">
+﻿<footer class="site-footer">
 
     <div class="footer-top">
 
         <div class="footer-brand">
             <a href="<?php echo BASE_URL; ?>/frontend/pages/home.php" class="footer-logo-box">
-                <img src="<?php echo BASE_URL; ?>/frontend/assets/images/logo.png"
+                <img src="<?php echo BASE_URL; ?>/frontend/assets/images/logo/Transparent%20HelpHive%20Golden%20Heart%20Logo.png"
                      alt="HelpHive logo"
                      class="footer-logo">
             </a>

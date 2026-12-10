@@ -2,6 +2,10 @@ var profileMenu = document.getElementById("profile-menu");
 var profileButton = document.getElementById("profile-button");
 
 profileButton.addEventListener("click", function () {
+    if (window.matchMedia("(max-width: 800px)").matches) {
+        return;
+    }
+
     profileMenu.classList.toggle("open");
 });
 

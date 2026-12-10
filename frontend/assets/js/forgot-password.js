@@ -5,14 +5,14 @@ var codeInput = document.getElementById("reset-code");
 eyeButtons.forEach(function (button) {
     button.addEventListener("click", function () {
         var input = document.getElementById(button.dataset.target);
-        var icon = button.querySelector("i");
+        var icon = button.querySelector("img");
 
         if (input.type == "password") {
             input.type = "text";
-            icon.className = "fa-regular fa-eye";
+            icon.src = button.dataset.eye;
         } else {
             input.type = "password";
-            icon.className = "fa-regular fa-eye-slash";
+            icon.src = button.dataset.eyeClosed;
         }
     });
 });

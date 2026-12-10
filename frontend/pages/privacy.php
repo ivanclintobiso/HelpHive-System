@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 include_once __DIR__ . "/../../backend/settings/error-handler.php";
 include_once __DIR__ . "/../../backend/settings/app-settings.php";
 
@@ -11,7 +11,7 @@ $cssVersion = time();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HelpHive</title>
 
-    <link rel="icon" type="image/png" href="<?php echo BASE_URL; ?>/frontend/assets/images/favicon-helphive.png">
+    <link rel="icon" type="image/png" href="<?php echo BASE_URL; ?>/frontend/assets/images/logo/HelpHive%20Symbol.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

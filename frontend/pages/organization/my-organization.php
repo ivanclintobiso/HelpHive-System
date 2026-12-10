@@ -51,7 +51,7 @@ foreach ($opportunities as $opportunity) {
     }
 }
 
-$visibleOpportunities = array_slice($opportunities, 0, 5);
+$visibleOpportunities = $opportunities;
 
 include __DIR__ . "/../../components/header.php";
 ?>

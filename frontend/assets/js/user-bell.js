@@ -3,6 +3,11 @@ var bellButton = document.getElementById("bell-button");
 
 
 bellButton.addEventListener("click", function () {
+    if (window.matchMedia("(max-width: 800px)").matches) {
+        window.location.href = bellButton.getAttribute("data-url");
+        return;
+    }
+
     bellMenu.classList.toggle("open");
 });
 

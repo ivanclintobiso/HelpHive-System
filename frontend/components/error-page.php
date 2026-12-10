@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 $baseUrl = "";
 
 if (defined("BASE_URL")) {
@@ -13,7 +13,7 @@ if (defined("BASE_URL")) {
     <meta name="robots" content="noindex, nofollow">
     <title>HelpHive</title>
 
-    <link rel="icon" type="image/png" href="<?php echo $baseUrl; ?>/frontend/assets/images/favicon-helphive.png">
+    <link rel="icon" type="image/png" href="<?php echo $baseUrl; ?>/frontend/assets/images/logo/HelpHive%20Symbol.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

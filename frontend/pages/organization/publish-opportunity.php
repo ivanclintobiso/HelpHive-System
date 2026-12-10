@@ -347,6 +347,9 @@ include __DIR__ . "/../../components/header.php";
                            id="volunteers-needed"
                            class="text-input <?php echo errorClass($errors, "volunteers_needed"); ?>"
                            min="1"
+                           step="1"
+                           inputmode="numeric"
+                           pattern="[0-9]*"
                            value="<?php echo getOldText($old, "volunteers_needed"); ?>"
                            placeholder="Enter the number of volunteers needed">
                     <p class="field-error"><?php echo errorText($errors, "volunteers_needed"); ?></p>
@@ -521,5 +524,6 @@ include __DIR__ . "/../../components/header.php";
 
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/image-preview.js"></script>
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/publish-opportunity.js"></script>
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/integer-input.js"></script>
 
 <?php include __DIR__ . "/../../components/footer.php"; ?>

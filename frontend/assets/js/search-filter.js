@@ -80,3 +80,66 @@ clearLocationButton.addEventListener("click", function () {
     locationInput.value = "";
     locationInput.focus();
 });
+
+
+var mobileSearchOpen = document.getElementById("mobile-search-open");
+var mobileFilterOpen = document.getElementById("mobile-filter-open");
+var mobilePanelCloseButtons = document.querySelectorAll(".mobile-panel-close");
+var mobileFilterToggles = document.querySelectorAll(".mobile-filter-toggle");
+
+
+function openMobilePanel(panelId) {
+    var panel = document.getElementById(panelId);
+
+    if (panel) {
+        panel.classList.add("open");
+        document.body.style.overflow = "hidden";
+    }
+}
+
+
+function closeMobilePanels() {
+    document.querySelectorAll(".mobile-panel.open").forEach(function (panel) {
+        panel.classList.remove("open");
+    });
+
+    document.body.style.overflow = "";
+}
+
+
+if (mobileSearchOpen) {
+    mobileSearchOpen.addEventListener("click", function () {
+        openMobilePanel("mobile-search-panel");
+        var keywordField = document.getElementById("mobile-keyword");
+
+        if (keywordField) {
+            keywordField.focus();
+        }
+    });
+}
+
+
+if (mobileFilterOpen) {
+    mobileFilterOpen.addEventListener("click", function () {
+        openMobilePanel("mobile-filter-panel");
+    });
+}
+
+
+mobilePanelCloseButtons.forEach(function (button) {
+    button.addEventListener("click", closeMobilePanels);
+});
+
+
+mobileFilterToggles.forEach(function (toggle) {
+    toggle.addEventListener("click", function () {
+        toggle.parentElement.classList.toggle("open");
+    });
+});
+
+
+document.addEventListener("keydown", function (event) {
+    if (event.key == "Escape") {
+        closeMobilePanels();
+    }
+});
