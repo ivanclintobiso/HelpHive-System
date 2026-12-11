@@ -1,0 +1,8 @@
+.git
+.gitignore
+tests
+**/*.log
+backend/settings/private-settings.php
+database
+*.zip
+*.patch
