@@ -1,4 +1,7 @@
 <?php
+// Opportunities publish automatically and are no longer reviewed by admins.
+header("Location: dashboard.php");
+exit;
 include_once __DIR__ . "/../../../backend/settings/error-handler.php";
 $pageTitle = "Opportunities";
 $pageSubtitle = "All opportunities on HelpHive. Remove one that should not be there.";

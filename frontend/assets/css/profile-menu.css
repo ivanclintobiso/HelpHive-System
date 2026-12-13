@@ -24,8 +24,7 @@
 }
 
 .profile-menu.open .profile-arrow {
-    margin-top: 0;
-    transform: rotate(225deg);
+    transform: rotate(180deg);
 }
 
 
@@ -298,6 +297,12 @@ button.header-bell {
 
 .bell-item-note {
     white-space: normal;
+}
+
+.bell-item-time {
+    margin-top: 2px;
+    font-size: 0.65rem;
+    color: #999999;
 }
 
 .bell-see-all {

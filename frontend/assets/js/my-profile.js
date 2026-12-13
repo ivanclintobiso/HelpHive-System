@@ -53,28 +53,51 @@ if (profileForm.classList.contains("editing")) {
     startEditing();
 }
 
-var photoInput = document.getElementById("profile-photo-input");
-var avatarPreview = document.getElementById("avatar-preview");
 
+// My skills: checklist dropdown (same behaviour as the search page skills filter).
+var skillButton = document.getElementById("skill-dropdown-button");
+var skillMenu = document.getElementById("skill-menu");
+var skillHidden = document.getElementById("skills");
+var skillText = document.getElementById("skill-dropdown-text");
+var skillBoxes = skillMenu.querySelectorAll("input[type='checkbox']");
+var skillFilter = skillButton.parentElement;
 
-photoInput.addEventListener("change", function () {
-    var file = photoInput.files[0];
+function syncSkills() {
+    var chosen = [];
 
-    if (!file) {
-        return;
+    skillBoxes.forEach(function (box) {
+        if (box.checked) {
+            chosen.push(box.value);
+        }
+    });
+
+    skillHidden.value = chosen.join(", ");
+    skillText.textContent = chosen.length > 0 ? chosen.join(", ") : "Choose your skills";
+    skillButton.classList.toggle("has-selection", chosen.length > 0);
+}
+
+skillButton.addEventListener("click", function (event) {
+    event.stopPropagation();
+
+    if (!profileForm.classList.contains("editing")) {
+        startEditing();
     }
 
-    if (file.type.indexOf("image/") != 0) {
-        alert("Please choose an image file only.");
-        photoInput.value = "";
-        return;
-    }
+    var isOpen = skillFilter.classList.toggle("open");
+    skillButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+});
 
-    var reader = new FileReader();
+skillMenu.addEventListener("click", function (event) {
+    event.stopPropagation();
+});
 
-    reader.onload = function (event) {
-        avatarPreview.src = event.target.result;
-    };
+skillBoxes.forEach(function (box) {
+    box.addEventListener("change", syncSkills);
+});
 
-    reader.readAsDataURL(file);
-});
+document.addEventListener("click", function () {
+    skillFilter.classList.remove("open");
+    skillButton.setAttribute("aria-expanded", "false");
+});
+
+syncSkills();

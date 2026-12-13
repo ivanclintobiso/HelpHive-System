@@ -315,15 +315,19 @@ include __DIR__ . "/../../components/header.php";
 <?php if ($popup == "updated" || $popup == "opportunity_updated") { ?>
     <div class="popup-overlay" id="organization-toast-overlay">
 
-        <div class="toast-popup">
+        <div class="toast-popup" role="dialog" aria-modal="true" aria-labelledby="organization-toast-title">
+
+            <button type="button" class="manage-close toast-close" id="organization-toast-close" aria-label="Close">
+                <i class="fa-regular fa-circle-xmark"></i>
+            </button>
 
             <span class="popup-icon"><i class="fa-regular fa-circle-check"></i></span>
 
             <?php if ($popup == "updated") { ?>
-                <h2 class="popup-title">Organization details updated successfully!</h2>
+                <h2 class="popup-title" id="organization-toast-title">Organization details updated successfully!</h2>
                 <p class="popup-text">Your organization's information has been saved.</p>
             <?php } else { ?>
-                <h2 class="popup-title">Opportunity updated successfully!</h2>
+                <h2 class="popup-title" id="organization-toast-title">Opportunity updated successfully!</h2>
                 <p class="popup-text">Your opportunity details have been saved.</p>
             <?php } ?>
 

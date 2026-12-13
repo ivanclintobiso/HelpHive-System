@@ -143,3 +143,13 @@ document.addEventListener("keydown", function (event) {
         closeMobilePanels();
     }
 });
+
+
+// Keyword: collapse extra spaces and never submit a keyword that is only spaces.
+document.querySelectorAll("form.search-form, form.mobile-panel-form").forEach(function (form) {
+    form.addEventListener("submit", function () {
+        form.querySelectorAll("input[name='keyword']").forEach(function (input) {
+            input.value = input.value.replace(/\s+/g, " ").trim();
+        });
+    });
+});

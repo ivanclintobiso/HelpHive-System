@@ -5,7 +5,7 @@ function showError(fieldName, message) {
     var field = registerForm.elements[fieldName];
     var errorText = document.getElementById(fieldName + "-error");
 
-    if (field.type != "checkbox") {
+    if (field.type != "checkbox" && field.type != "radio") {
         field.classList.add("input-error");
     }
 

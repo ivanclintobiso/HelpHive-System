@@ -1,5 +1,10 @@
 <?php
-define("BASE_URL", "");
+// All dates and times in HelpHive are Philippine time (PHT, UTC+8).
+define("APP_TIMEZONE", "Asia/Manila");
+define("APP_DB_TIME_OFFSET", "+08:00");
+date_default_timezone_set(APP_TIMEZONE);
+
+define("BASE_URL", "/helphive_ui_updates");
 
 define("SEND_REAL_EMAIL", true);
 define("MAIL_HOST", "smtp.gmail.com");

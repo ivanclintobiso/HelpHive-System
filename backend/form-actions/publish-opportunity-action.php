@@ -290,11 +290,8 @@ if ($endTime != "") {
     $endTime = $endTime . ":00";
 }
 
+// Posted opportunities go live straight away and show in search.
 $savedStatus = $status;
-
-if ($status == "published" && $connection != null) {
-    $savedStatus = "pending_review";
-}
 
 $opportunity = [
     "image" => $imageFileName,

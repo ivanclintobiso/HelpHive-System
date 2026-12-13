@@ -343,19 +343,40 @@ include __DIR__ . "/../../components/header.php";
                         <p class="field-error"><?php echo errorText($errors, "causes"); ?></p>
                     </div>
 
-                    <div class="form-field">
-                        <label for="skills" class="field-label">My skills</label>
-                        <div class="field-box">
-                            <input type="text"
-                                   id="skills"
-                                   name="skills"
-                                   class="field-input <?php echo errorClass($errors, "skills"); ?>"
-                                   maxlength="255"
-                                   placeholder="Enter your skills, separated by commas"
-                                   value="<?php echo safe($values["skills"]); ?>"
-                                   readonly>
-                            <i class="fa-solid fa-pencil field-pencil"></i>
+                    <?php
+                    // Same skill list as the search filter (backend/settings/search-form-data.php).
+                    $skillChecklist = ["Animal Care", "Communication", "Digital Design", "Physical Work", "Teaching"];
+                    $selectedSkills = array_filter(array_map("trim", explode(",", $values["skills"])));
+                    $selectedSkillText = count($selectedSkills) > 0 ? implode(", ", $selectedSkills) : "Choose your skills";
+                    ?>
+
+                    <div class="form-field skill-dropdown" id="skill-dropdown">
+                        <span class="field-label" id="skills-label">My skills</span>
+
+                        <input type="hidden" id="skills" name="skills" value="<?php echo safe(implode(", ", $selectedSkills)); ?>">
+
+                        <div class="filter-dropdown">
+                            <button type="button"
+                                    class="dropdown-button<?php echo count($selectedSkills) > 0 ? " has-selection" : ""; ?>"
+                                    id="skill-dropdown-button"
+                                    aria-haspopup="true"
+                                    aria-expanded="false"
+                                    aria-labelledby="skills-label">
+                                <span id="skill-dropdown-text"><?php echo safe($selectedSkillText); ?></span>
+                                <i class="fa-solid fa-chevron-up chevron"></i>
+                            </button>
+
+                            <div class="dropdown-menu" id="skill-menu">
+                                <?php foreach ($skillChecklist as $skill) { ?>
+                                    <label class="dropdown-option">
+                                        <input type="checkbox" value="<?php echo safe($skill); ?>"
+                                               <?php if (in_array($skill, $selectedSkills)) { echo "checked"; } ?>>
+                                        <?php echo safe($skill); ?>
+                                    </label>
+                                <?php } ?>
+                            </div>
                         </div>
+
                         <p class="field-error"><?php echo errorText($errors, "skills"); ?></p>
                     </div>
 
@@ -414,6 +435,6 @@ include __DIR__ . "/../../components/header.php";
 </div>
 
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/phone-input.js"></script>
-<script src="<?php echo BASE_URL; ?>/frontend/assets/js/my-profile.js"></script>
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/my-profile.js?v=<?php echo filemtime(__DIR__ . "/../../assets/js/my-profile.js"); ?>"></script>
 
 <?php include __DIR__ . "/../../components/footer.php"; ?>

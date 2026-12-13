@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set("Asia/Manila");
 define("ERROR_DEBUG_MODE", false);
 
 ini_set("display_errors", 0);

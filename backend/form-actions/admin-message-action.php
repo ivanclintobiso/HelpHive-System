@@ -25,7 +25,23 @@ if ($action == "reply") {
         finishAdminAction("Please write your reply first.", true);
     }
 
-    finishAdminAction("Reply box is ready. Sending replies to users will be added soon.", false);
+    // Replies go to the sender's email, the same address they gave on the Contact Us page.
+    $replySubject = "HelpHive: Re: " . $message["subject"];
+    $replyBody = "Hello " . $message["full_name"] . ",\n\n";
+    $replyBody = $replyBody . $replyText . "\n\n";
+    $replyBody = $replyBody . "HelpHive";
+
+    $isSent = sendEmail($message["email"], $replySubject, $replyBody);
+
+    if (!$isSent) {
+        finishAdminAction("The reply could not be emailed. Check the mail settings and try again.", true);
+    }
+
+    if ($connection != null) {
+        updateMessageRead($connection, $messageId, 1);
+    }
+
+    finishAdminAction("Reply emailed to " . $message["email"] . ".", false);
 }
 
 if ($action == "read") {

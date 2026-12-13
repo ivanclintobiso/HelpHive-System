@@ -50,7 +50,8 @@ foreach ($opportunities as $opportunity) {
 }
 
 $latestOrganizations = array_slice($pendingOrganizations, 0, 5);
-$latestOpportunities = array_slice($pendingOpportunities, 0, 5);
+// Opportunities publish automatically, so there is nothing to review here.
+$latestOpportunities = [];
 
 include __DIR__ . "/../../components/admin-top.php";
 ?>
@@ -59,7 +60,7 @@ include __DIR__ . "/../../components/admin-top.php";
 
     <div class="stat-card">
         <span class="stat-icon"><i class="fa-solid fa-user-group"></i></span>
-        <p class="stat-number"><?php echo count($users); ?></p>
+        <p class="stat-number"><?php echo count(array_filter($users, function ($user) { return $user["role"] != "admin"; })); ?></p>
         <p class="stat-label">Total Users</p>
     </div>
 

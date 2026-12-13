@@ -113,6 +113,7 @@ CREATE TABLE IF NOT EXISTS applications (
     hours_verified       TINYINT       NOT NULL DEFAULT 0,
     correction_requested TINYINT       NOT NULL DEFAULT 0,
     correction_reason    VARCHAR(255)  NOT NULL DEFAULT '',
+    organizer_notes      VARCHAR(255)  NOT NULL DEFAULT '',
     contact_number       VARCHAR(30)   NOT NULL DEFAULT '',
     reason               TEXT          NULL,
     notes                TEXT          NULL,
@@ -128,7 +129,7 @@ CREATE TABLE IF NOT EXISTS applications (
     CONSTRAINT chk_applications_status
         CHECK (status IN ('pending', 'approved', 'declined', 'rejected', 'cancelled', 'completed')),
     CONSTRAINT chk_applications_attendance
-        CHECK (attendance IN ('not_recorded', 'present', 'absent')),
+        CHECK (attendance IN ('not_recorded', 'present', 'absent', 'excused')),
     CONSTRAINT chk_applications_hours CHECK (volunteer_hours >= 0)
 ) ENGINE=InnoDB;
 

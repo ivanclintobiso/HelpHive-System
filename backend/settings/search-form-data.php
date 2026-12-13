@@ -98,6 +98,9 @@ $skillOptions = [
 
 
 $keyword = getTextFromUrl("keyword", "");
+
+// Collapse repeated spaces; a keyword of only spaces counts as no keyword.
+$keyword = trim(preg_replace("/\s+/", " ", $keyword));
 $location = getTextFromUrl("location", "");
 $fromDate = getTextFromUrl("date", "");
 

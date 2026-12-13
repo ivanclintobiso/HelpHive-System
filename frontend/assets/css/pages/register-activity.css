@@ -239,35 +239,6 @@ main {
     cursor: pointer;
 }
 
-.check-item input {
-    position: relative;
-    flex-shrink: 0;
-    width: 16px;
-    height: 16px;
-    margin: 0;
-    appearance: none;
-    -webkit-appearance: none;
-    background-color: #d4d4d4;
-    border: 1px solid #3a4652;
-    border-radius: 50%;
-    cursor: pointer;
-}
-
-.check-item input:checked {
-    background-color: #5c9679;
-    border-color: #5c9679;
-}
-
-.check-item input:checked::after {
-    content: "\2713";
-    position: absolute;
-    top: 0;
-    left: 3px;
-    font-size: 10px;
-    line-height: 14px;
-    color: #ffffff;
-}
-
 .check-list .field-error {
     margin-top: 4px;
     padding-left: 26px;
@@ -314,4 +285,25 @@ main {
         padding: 20px;
         text-align: center;
     }
+}
+
+/* Consent choices are circle radio buttons, like the other choices on the site */
+.check-item input[type="radio"] {
+    position: relative;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #ffffff;
+    border: 1.5px solid #3a4652;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.check-item input[type="radio"]:checked {
+    background-color: #5c9679;
+    border-color: #5c9679;
+    box-shadow: inset 0 0 0 3px #ffffff;
 }

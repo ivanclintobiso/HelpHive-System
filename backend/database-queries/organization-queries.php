@@ -16,9 +16,33 @@ function saveOrganization($connection, $organization) {
             "website" => $organization["website"],
             "contact_name" => $organization["contact_name"],
             "position_role" => $organization["position_role"],
-            "status" => "approved",
+            "status" => "pending",
             "rejection_reason" => ""
         ];
+
+        // Show the new request in the admin's Organization Requests list, as the database does.
+        if (isset($_SESSION["test_admin_data"])) {
+            $_SESSION["test_admin_data"]["organizations"][] = [
+                "id" => 900 + count($_SESSION["test_admin_data"]["organizations"]),
+                // A test-mode id of its own, so the request does not pick up another account's opportunities.
+                "user_id" => 900 + count($_SESSION["test_admin_data"]["organizations"]),
+                "owner_name" => "",
+                "organization_name" => $organization["organization_name"],
+                "organization_type" => $organization["organization_type"],
+                "about" => $organization["about"],
+                "cause_areas" => $organization["cause_areas"],
+                "city_province" => $organization["city_province"],
+                "email" => $organization["email"],
+                "contact_name" => $organization["contact_name"],
+                "position_role" => $organization["position_role"],
+                "logo" => $organization["logo"],
+                "contact_number" => $organization["contact_number"],
+                "website" => $organization["website"],
+                "status" => "pending",
+                "rejection_reason" => "",
+                "created_at" => date("Y-m-d H:i:s")
+            ];
+        }
 
         return true;
     }
@@ -36,8 +60,9 @@ function saveOrganization($connection, $organization) {
                 contact_number,
                 website,
                 contact_name,
-                position_role
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                position_role,
+                status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')";
 
     $statement = $connection->prepare($sql);
 

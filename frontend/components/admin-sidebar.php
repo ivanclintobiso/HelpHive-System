@@ -28,7 +28,7 @@ if (isset($adminCounts)) {
 
     <a href="<?php echo $adminPages; ?>dashboard.php"
        class="<?php echo getAdminSidebarClass("dashboard.php", $currentPage); ?>">
-        <i class="fa-solid fa-gauge sidebar-fa"></i>
+        <span class="icon-mask sidebar-svg" style="--icon: url('<?php echo BASE_URL; ?>/frontend/assets/icons/dashboard.svg')" aria-hidden="true"></span>
         <span>Dashboard</span>
     </a>
 
@@ -38,19 +38,10 @@ if (isset($adminCounts)) {
 
     <a href="<?php echo $adminPages; ?>organization-requests.php"
        class="<?php echo getAdminSidebarClass("organization-requests.php", $currentPage); ?>">
-        <i class="fa-solid fa-clipboard-check sidebar-fa"></i>
+        <span class="icon-mask sidebar-svg" style="--icon: url('<?php echo BASE_URL; ?>/frontend/assets/icons/clipboard-check.svg')" aria-hidden="true"></span>
         <span>Organization Requests</span>
         <?php if ($sidebarCounts["pending_organizations"] > 0) { ?>
             <span class="sidebar-badge"><?php echo $sidebarCounts["pending_organizations"]; ?></span>
-        <?php } ?>
-    </a>
-
-    <a href="<?php echo $adminPages; ?>opportunity-requests.php"
-       class="<?php echo getAdminSidebarClass("opportunity-requests.php", $currentPage); ?>">
-        <i class="fa-solid fa-hourglass-half sidebar-fa"></i>
-        <span>Opportunity Requests</span>
-        <?php if ($sidebarCounts["pending_opportunities"] > 0) { ?>
-            <span class="sidebar-badge"><?php echo $sidebarCounts["pending_opportunities"]; ?></span>
         <?php } ?>
     </a>
 
@@ -66,14 +57,8 @@ if (isset($adminCounts)) {
 
     <a href="<?php echo $adminPages; ?>admins.php"
        class="<?php echo getAdminSidebarClass("admins.php", $currentPage); ?>">
-        <i class="fa-solid fa-user-shield sidebar-fa"></i>
+        <span class="icon-mask sidebar-svg" style="--icon: url('<?php echo BASE_URL; ?>/frontend/assets/icons/user-settings.svg')" aria-hidden="true"></span>
         <span>Admins</span>
-    </a>
-
-    <a href="<?php echo $adminPages; ?>opportunities.php"
-       class="<?php echo getAdminSidebarClass("opportunities.php", $currentPage); ?>">
-        <i class="fa-regular fa-calendar-days sidebar-fa"></i>
-        <span>Opportunities</span>
     </a>
 
     <a href="<?php echo $adminPages; ?>organizations.php"
@@ -84,7 +69,7 @@ if (isset($adminCounts)) {
 
     <a href="<?php echo $adminPages; ?>messages.php"
        class="<?php echo getAdminSidebarClass("messages.php", $currentPage); ?>">
-        <i class="fa-regular fa-envelope sidebar-fa"></i>
+        <span class="icon-mask sidebar-svg" style="--icon: url('<?php echo BASE_URL; ?>/frontend/assets/icons/mail.svg')" aria-hidden="true"></span>
         <span>Messages</span>
         <?php if ($sidebarCounts["unread_messages"] > 0) { ?>
             <span class="sidebar-badge"><?php echo $sidebarCounts["unread_messages"]; ?></span>
@@ -94,7 +79,7 @@ if (isset($adminCounts)) {
     <hr class="sidebar-divider">
 
     <a href="<?php echo BASE_URL; ?>/backend/form-actions/logout-action.php?csrf_token=<?php echo getCsrfToken(); ?>" class="sidebar-link logout-link">
-        <i class="fa-solid fa-right-from-bracket sidebar-fa"></i>
+        <span class="icon-mask sidebar-icon" style="--icon: url('<?php echo BASE_URL; ?>/frontend/assets/icons/arrow-end-from-line.svg')" aria-hidden="true"></span>
         <span>Log Out</span>
     </a>
 

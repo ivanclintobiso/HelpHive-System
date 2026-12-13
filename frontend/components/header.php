@@ -80,8 +80,7 @@ if ($isAdminUser) {
     $exploreGroups[] = [
         "label" => "Requests",
         "items" => [
-            ["Organization Requests", BASE_URL . "/frontend/pages/admin/organization-requests.php", "buildings.svg"],
-            ["Opportunity Requests", BASE_URL . "/frontend/pages/admin/opportunity-requests.php", "clipboard-list.svg"]
+            ["Organization Requests", BASE_URL . "/frontend/pages/admin/organization-requests.php", "buildings.svg"]
         ]
     ];
 
@@ -90,7 +89,6 @@ if ($isAdminUser) {
         "items" => [
             ["Users", BASE_URL . "/frontend/pages/admin/users.php", "user-background.svg"],
             ["Admins", BASE_URL . "/frontend/pages/admin/admins.php", "user.svg"],
-            ["Opportunities", BASE_URL . "/frontend/pages/admin/opportunities.php", "calendar-check.svg"],
             ["Organizations", BASE_URL . "/frontend/pages/admin/organizations.php", "buildings.svg"],
             ["Messages", BASE_URL . "/frontend/pages/admin/messages.php", "bell.svg"]
         ]
@@ -163,6 +161,8 @@ if ($isLoggedIn) {
     <?php if ($pageCss != "") { ?>
         <link rel="stylesheet" href="<?php echo BASE_URL; ?>/frontend/assets/css/pages/<?php echo $pageCss; ?>.css?v=<?php echo $cssVersion; ?>">
     <?php } ?>
+
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/frontend/assets/css/interactions.css?v=<?php echo $cssVersion; ?>">
 
     <?php if (isset($extraCss)) { ?>
         <?php foreach ($extraCss as $extraFile) { ?>
@@ -239,7 +239,7 @@ if ($isLoggedIn) {
                     <img src="<?php echo BASE_URL; ?>/frontend/assets/icons/user.svg" alt="" class="profile-user-icon">
 
                     <span class="profile-label">Profile</span>
-                    <span class="profile-arrow"></span>
+                    <i class="fa-solid fa-chevron-down profile-arrow" aria-hidden="true"></i>
                 </button>
 
                 <div class="profile-dropdown">

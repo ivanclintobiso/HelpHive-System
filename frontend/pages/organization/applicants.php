@@ -8,6 +8,7 @@ $emptyHeading = "No volunteers to manage yet";
 $emptyMessage = "Register your organization and post an opportunity to start receiving volunteers.";
 
 include __DIR__ . "/../../../backend/access-control/organization-required.php";
+include_once __DIR__ . "/../../../backend/database-queries/user-queries.php";
 
 
 function showAttendanceForm($recordId, $result, $label, $buttonClass, $opportunityId, $status) {
@@ -19,6 +20,78 @@ function showAttendanceForm($recordId, $result, $label, $buttonClass, $opportuni
     echo '<input type="hidden" name="status" value="' . $status . '">';
     echo '<button type="submit" class="pill-button ' . $buttonClass . ' pill-wide">' . $label . '</button>';
     echo '</form>';
+}
+
+
+function showVerifyButton($record, $opportunity, $label) {
+    $expectedHours = 1;
+    $activityDate = "";
+
+    if ($opportunity != null) {
+        $expectedHours = getExpectedHours($opportunity);
+    }
+
+    if (isset($record["activity_date"]) && $record["activity_date"] != "") {
+        $activityDate = formatDateText($record["activity_date"]);
+    }
+
+    $attendance = "present";
+
+    if (isset($record["attendance"]) && $record["attendance"] != "not_recorded") {
+        $attendance = $record["attendance"];
+    }
+
+    $confirmedHours = $expectedHours;
+
+    if ($record["hours_verified"] == 1 && $record["attendance"] == "present" && $record["hours"] > 0) {
+        $confirmedHours = (float) $record["hours"];
+    }
+
+    $notes = "";
+
+    if (isset($record["organizer_notes"])) {
+        $notes = $record["organizer_notes"];
+    }
+
+    echo '<button type="button" class="pill-button pill-dark pill-wide open-verify-modal"'
+        . ' data-record-id="' . (int) $record["id"] . '"'
+        . ' data-name="' . safe($record["name"]) . '"'
+        . ' data-date="' . safe($activityDate) . '"'
+        . ' data-expected="' . safe((string) $expectedHours) . '"'
+        . ' data-confirmed="' . safe((string) $confirmedHours) . '"'
+        . ' data-attendance="' . safe($attendance) . '"'
+        . ' data-notes="' . safe($notes) . '">'
+        . $label
+        . '</button>';
+}
+
+
+function showProfileButton($record, $profile) {
+    $imageName = "profile1-defaultrandomprofile.png";
+
+    if ($profile != null && !empty($profile["profile_image"])) {
+        $imageName = $profile["profile_image"];
+    }
+
+    $fields = [
+        "name" => $record["name"],
+        "email" => ($profile != null && $profile["email"] != "") ? $profile["email"] : $record["email"],
+        "phone" => $profile != null ? $profile["phone"] : "",
+        "location" => $profile != null ? $profile["location"] : "",
+        "about" => $profile != null ? $profile["about_me"] : "",
+        "causes" => $profile != null ? $profile["causes"] : "",
+        "skills" => $profile != null ? $profile["skills"] : "",
+        "joined" => $profile != null ? date("F Y", strtotime($profile["created_at"])) : "",
+        "image" => BASE_URL . "/frontend/assets/images/" . $imageName
+    ];
+
+    echo '<button type="button" class="pill-button pill-outline pill-small open-profile-modal"';
+
+    foreach ($fields as $key => $value) {
+        echo ' data-' . $key . '="' . safe((string) $value) . '"';
+    }
+
+    echo '>View profile</button>';
 }
 
 
@@ -46,19 +119,22 @@ $statusOptions = [
     "registered" => "Registered",
     "pending" => "Pending",
     "verified" => "Verified",
-    "absent" => "Absent"
+    "absent" => "Absent",
+    "excused" => "Excused"
 ];
 
 $statusLabels = [
     "registered" => "Registered",
     "pending" => "Pending",
     "verified" => "Verified",
-    "absent" => "Absent"
+    "absent" => "Absent",
+    "excused" => "Excused"
 ];
 
 $attendanceLabels = [
     "present" => "Present",
     "absent" => "Absent",
+    "excused" => "Excused",
     "not_recorded" => "Not recorded"
 ];
 
@@ -72,6 +148,12 @@ if (isset($_SESSION["volunteer_message"])) {
 
 $opportunities = getOrganizationOpportunities($connection, $organization["id"]);
 $allRecords = getOrganizationVolunteerRecords($connection, $organization["id"]);
+
+$opportunitiesById = [];
+
+foreach ($opportunities as $opportunity) {
+    $opportunitiesById[$opportunity["id"]] = $opportunity;
+}
 $totals = getVolunteerTotals($allRecords);
 
 $selectedOpportunityId = (int) getTextFromUrl("opportunity");
@@ -226,12 +308,31 @@ include __DIR__ . "/../../components/header.php";
                         $correctionReason = $record["correction_reason"];
                     }
 
+                    $recordOpportunity = null;
+
+                    if (isset($opportunitiesById[$record["opportunity_id"]])) {
+                        $recordOpportunity = $opportunitiesById[$record["opportunity_id"]];
+                    }
+
+                    if ($durationText == "—" && $recordOpportunity != null && $recordStatus != "absent" && $recordStatus != "excused") {
+                        $durationText = formatHours(getExpectedHours($recordOpportunity));
+                    }
+
+                    $organizerNotes = "";
+
+                    if (isset($record["organizer_notes"])) {
+                        $organizerNotes = $record["organizer_notes"];
+                    }
+
                     $chipClass = "chip-" . $recordStatus;
                     $chipLabel = $statusLabels[$recordStatus];
 
                     if ($applicationStatus == "pending") {
                         $chipClass = "chip-pending";
                         $chipLabel = "Awaiting Approval";
+                    } else if ($recordStatus == "registered") {
+                        $chipClass = "chip-approved";
+                        $chipLabel = "Approved";
                     }
                     ?>
 
@@ -254,19 +355,26 @@ include __DIR__ . "/../../components/header.php";
                                 <p class="detail-value"><?php echo $attendanceLabels[$record["attendance"]]; ?></p>
                             </div>
 
-                            <div>
-                                <p class="detail-label">Expected Duration</p>
-                                <p class="detail-value"><?php echo $durationText; ?></p>
+                            <div class="duration-cell">
+                                <div>
+                                    <p class="detail-label">Expected Duration</p>
+                                    <p class="detail-value"><?php echo $durationText; ?></p>
+                                </div>
+
+                                <?php showProfileButton($record, getUserProfile($connection, $record["user_id"])); ?>
                             </div>
                         </div>
+
+                        <?php if ($organizerNotes != "") { ?>
+                            <p class="organizer-note">Organizer note: <?php echo safe($organizerNotes); ?></p>
+                        <?php } ?>
 
                         <?php if ($correctionRequested == 1) { ?>
 
                             <p class="correction-note">Correction requested: <?php echo safe($correctionReason); ?></p>
 
                             <div class="decision-buttons">
-                                <?php showAttendanceForm($record["id"], "present", "Mark Present", "pill-yellow", $selectedOpportunityId, $selectedStatus); ?>
-                                <?php showAttendanceForm($record["id"], "absent", "Mark Absent", "pill-gray", $selectedOpportunityId, $selectedStatus); ?>
+                                <?php showVerifyButton($record, $recordOpportunity, "Confirm &amp; Verify Hours"); ?>
                                 <?php showAttendanceForm($record["id"], "keep", "Keep Record", "pill-outline", $selectedOpportunityId, $selectedStatus); ?>
                             </div>
 
@@ -278,11 +386,18 @@ include __DIR__ . "/../../components/header.php";
 
                             <button type="button" class="pill-button pill-gray pill-wide" disabled>Marked Absent</button>
 
+                        <?php } else if ($recordStatus == "excused") { ?>
+
+                            <button type="button" class="pill-button pill-gray pill-wide" disabled>Marked Excused</button>
+
                         <?php } else if ($applicationStatus == "pending") { ?>
 
                             <div class="decision-buttons">
 
-                                <form action="<?php echo BASE_URL; ?>/backend/form-actions/applicant-status-action.php" method="post">
+                                <form action="<?php echo BASE_URL; ?>/backend/form-actions/applicant-status-action.php"
+                                      method="post"
+                                      class="approve-form"
+                                      data-name="<?php echo safe($record["name"]); ?>">
                                     <?php echo csrfField(); ?>
                                     <input type="hidden" name="record_id" value="<?php echo $record["id"]; ?>">
                                     <input type="hidden" name="decision" value="approve">
@@ -291,7 +406,10 @@ include __DIR__ . "/../../components/header.php";
                                     <button type="submit" class="pill-button pill-yellow pill-wide">Approve</button>
                                 </form>
 
-                                <form action="<?php echo BASE_URL; ?>/backend/form-actions/applicant-status-action.php" method="post">
+                                <form action="<?php echo BASE_URL; ?>/backend/form-actions/applicant-status-action.php"
+                                      method="post"
+                                      class="decline-form"
+                                      data-name="<?php echo safe($record["name"]); ?>">
                                     <?php echo csrfField(); ?>
                                     <input type="hidden" name="record_id" value="<?php echo $record["id"]; ?>">
                                     <input type="hidden" name="decision" value="decline">
@@ -304,16 +422,17 @@ include __DIR__ . "/../../components/header.php";
 
                         <?php } else if (!isReadyForVerification($record)) { ?>
 
-                            <button type="button" class="pill-button pill-gray pill-wide" disabled>
-                                Available on <?php echo formatDateText($record["activity_date"]); ?>
+                            <button type="button" class="pill-button pill-dark pill-wide" disabled>
+                                Confirm &amp; Verify Hours
                             </button>
+                            <p class="available-note">
+                                <i class="fa-regular fa-calendar"></i>
+                                Available on <?php echo formatDateText($record["activity_date"]); ?>, after the activity
+                            </p>
 
                         <?php } else { ?>
 
-                            <div class="decision-buttons">
-                                <?php showAttendanceForm($record["id"], "present", "Confirm &amp; Verify Hours", "pill-gray", $selectedOpportunityId, $selectedStatus); ?>
-                                <?php showAttendanceForm($record["id"], "absent", "Mark Absent", "pill-outline", $selectedOpportunityId, $selectedStatus); ?>
-                            </div>
+                            <?php showVerifyButton($record, $recordOpportunity, "Confirm &amp; Verify Hours"); ?>
 
                         <?php } ?>
 
@@ -328,5 +447,133 @@ include __DIR__ . "/../../components/header.php";
     </main>
 
 </div>
+
+
+<div class="popup-overlay closed" id="profile-overlay">
+
+    <div class="verify-card profile-card" role="dialog" aria-modal="true" aria-labelledby="profile-name">
+
+        <button type="button" class="manage-close modal-close" id="profile-close" aria-label="Close">
+            <i class="fa-regular fa-circle-xmark"></i>
+        </button>
+
+        <div class="profile-head">
+            <img src="" alt="" class="profile-avatar" id="profile-image">
+            <div>
+                <h2 class="verify-title" id="profile-name"></h2>
+                <p class="verify-subtitle" id="profile-email"></p>
+            </div>
+        </div>
+
+        <div class="profile-grid">
+            <div><p class="verify-label">Phone</p><p class="profile-value" id="profile-phone"></p></div>
+            <div><p class="verify-label">Location</p><p class="profile-value" id="profile-location"></p></div>
+            <div><p class="verify-label">Member since</p><p class="profile-value" id="profile-joined"></p></div>
+            <div><p class="verify-label">Skills</p><p class="profile-value" id="profile-skills"></p></div>
+            <div class="profile-wide"><p class="verify-label">Causes</p><p class="profile-value" id="profile-causes"></p></div>
+            <div class="profile-wide"><p class="verify-label">About</p><p class="profile-value" id="profile-about"></p></div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="popup-overlay closed" id="verify-overlay">
+
+    <div class="verify-card" role="dialog" aria-modal="true" aria-labelledby="verify-title">
+
+        <button type="button" class="manage-close modal-close" id="verify-close" aria-label="Close">
+            <i class="fa-regular fa-circle-xmark"></i>
+        </button>
+
+        <h2 class="verify-title" id="verify-title">
+            <i class="fa-solid fa-hourglass-half"></i>
+            Verify Volunteer Hours
+        </h2>
+
+        <p class="verify-subtitle" id="verify-subtitle"></p>
+
+        <form action="<?php echo BASE_URL; ?>/backend/form-actions/attendance-action.php" method="post" id="verify-form">
+            <?php echo csrfField(); ?>
+            <input type="hidden" name="record_id" id="verify-record-id" value="">
+            <input type="hidden" name="opportunity" value="<?php echo $selectedOpportunityId; ?>">
+            <input type="hidden" name="status" value="<?php echo safe($selectedStatus); ?>">
+
+            <fieldset class="verify-attendance">
+                <legend class="verify-label">Attendance</legend>
+
+                <label class="verify-radio">
+                    <input type="radio" name="result" value="present" checked>
+                    <span>Present</span>
+                </label>
+
+                <label class="verify-radio">
+                    <input type="radio" name="result" value="absent">
+                    <span>Absent</span>
+                </label>
+
+                <label class="verify-radio">
+                    <input type="radio" name="result" value="excused">
+                    <span>Excused</span>
+                </label>
+            </fieldset>
+
+            <div class="verify-hours">
+                <div>
+                    <label class="verify-label" for="verify-expected">Expected Duration</label>
+                    <input type="text" id="verify-expected" class="verify-input" value="" readonly>
+                </div>
+
+                <div>
+                    <label class="verify-label" for="verify-confirmed">Confirmed Hours</label>
+                    <input type="number"
+                           id="verify-confirmed"
+                           name="confirmed_hours"
+                           class="verify-input verify-input-muted"
+                           min="0.5"
+                           max="24"
+                           step="0.5"
+                           value="">
+                </div>
+            </div>
+
+            <label class="verify-label" for="verify-notes">Organizer Notes (optional)</label>
+            <input type="text"
+                   id="verify-notes"
+                   name="organizer_notes"
+                   class="verify-input verify-input-muted"
+                   maxlength="255"
+                   placeholder="Add a note if the confirmed hours differ.">
+
+            <button type="submit" class="pill-button pill-yellow pill-wide verify-submit">Confirm &amp; Verify Hours</button>
+        </form>
+
+    </div>
+
+</div>
+
+
+<div class="popup-overlay closed" id="decline-overlay">
+
+    <div class="confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="decline-title" aria-describedby="decline-text">
+
+        <button type="button" class="manage-close modal-close" id="decline-close" aria-label="Close">
+            <i class="fa-regular fa-circle-xmark"></i>
+        </button>
+
+        <h2 class="confirm-title" id="decline-title">Decline this volunteer?</h2>
+        <p class="confirm-text" id="decline-text"></p>
+
+        <div class="confirm-buttons">
+            <button type="button" class="pill-button pill-outline confirm-cancel" id="decline-cancel">Cancel</button>
+            <button type="button" class="pill-button confirm-submit" id="decline-confirm">Decline</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/manage-volunteers.js?v=<?php echo filemtime(__DIR__ . "/../../assets/js/manage-volunteers.js"); ?>"></script>
 
 <?php include __DIR__ . "/../../components/footer.php"; ?>

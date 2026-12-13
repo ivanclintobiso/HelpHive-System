@@ -18,51 +18,11 @@ function safe($text) {
     return htmlspecialchars($text);
 }
 
-function getTimeAgoText($dateText) {
-    $seconds = time() - strtotime($dateText);
-
-    if ($seconds < 60) {
-        return "Just now";
-    }
-
-    if ($seconds < 3600) {
-        $minutes = floor($seconds / 60);
-
-        if ($minutes == 1) {
-            return "1 minute ago";
-        }
-
-        return $minutes . " minutes ago";
-    }
-
-    if ($seconds < 86400) {
-        $hours = floor($seconds / 3600);
-
-        if ($hours == 1) {
-            return "1 hour ago";
-        }
-
-        return $hours . " hours ago";
-    }
-
-    $days = floor($seconds / 86400);
-
-    if ($days == 1) {
-        return "Yesterday";
-    }
-
-    if ($days < 7) {
-        return $days . " days ago";
-    }
-
-    return date("F j, Y", strtotime($dateText));
-}
-
-
 $typeIcons = [
     "approved" => "fa-regular fa-calendar-check",
     "declined" => "fa-regular fa-circle-xmark",
     "absent" => "fa-regular fa-circle-xmark",
+    "excused" => "fa-regular fa-calendar-minus",
     "correction_request" => "fa-regular fa-pen-to-square",
     "correction_reviewed" => "fa-regular fa-circle-check",
     "hours_verified" => "fa-solid fa-hourglass-half",
@@ -191,7 +151,10 @@ include __DIR__ . "/../../components/header.php";
                     <div class="notification-text">
                         <h3><?php echo safe($notification["title"]); ?></h3>
                         <p><?php echo safe($notification["message"]); ?></p>
-                        <span><?php echo getTimeAgoText($notification["created_at"]); ?></span>
+                        <time datetime="<?php echo safe(date("c", strtotime($notification["created_at"]))); ?>"
+                              title="<?php echo safe(getNotificationFullTime($notification["created_at"])); ?>">
+                            <?php echo safe(getNotificationTimeText($notification["created_at"])); ?>
+                        </time>
                     </div>
 
                     <div class="notification-actions">
@@ -244,4 +207,4 @@ include __DIR__ . "/../../components/header.php";
 
 <script src="<?php echo BASE_URL; ?>/frontend/assets/js/notifications.js"></script>
 
-<?php include __DIR__ . "/../../components/footer.php"; ?>
+<?php include __DIR__ . "/../../components/footer.php"; ?>

@@ -13,3 +13,9 @@ if ($connection->connect_error) {
         showErrorPage("database", "Database connection failed: " . $connection->connect_error, __FILE__, __LINE__);
     }
 }
+
+if (!$connectionFailed) {
+    // Keep MySQL NOW()/CURRENT_TIMESTAMP on the same clock as PHP so
+    // notification times and event dates line up.
+    $connection->query("SET time_zone = '" . APP_DB_TIME_OFFSET . "'");
+}

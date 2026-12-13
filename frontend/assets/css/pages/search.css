@@ -806,10 +806,6 @@
     cursor: pointer;
 }
 
-.mobile-filter-option input[type="checkbox"] {
-    accent-color: #5c9679;
-}
-
 .mobile-filter-date {
     flex-direction: column;
     align-items: flex-start;

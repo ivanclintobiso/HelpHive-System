@@ -171,16 +171,6 @@ if ($isLoggedIn) {
 
                     <div class="info-item">
                         <span class="info-icon">
-                            <img src="<?php echo BASE_URL; ?>/frontend/assets/images/temp-name-requirements-icon.png" alt="">
-                        </span>
-                        <div>
-                            <p class="info-label">Requirements</p>
-                            <p class="info-value"><?php echo safe($opportunity["requirements"]); ?></p>
-                        </div>
-                    </div>
-
-                    <div class="info-item">
-                        <span class="info-icon">
                             <img src="<?php echo BASE_URL; ?>/frontend/assets/images/goodfor-searchoppurtunitiespage.png" alt="">
                         </span>
                         <div>
@@ -204,7 +194,11 @@ if ($isLoggedIn) {
                     <?php } ?>
                 </ul>
 
-                <?php if ($isLoggedIn) { ?>
+                <?php if ($opportunity["has_ended"]) { ?>
+                    <span class="register-button register-closed" aria-disabled="true">
+                        Registration closed · This event has ended
+                    </span>
+                <?php } else if ($isLoggedIn) { ?>
                     <a href="<?php echo BASE_URL; ?>/frontend/pages/volunteer/register-activity.php?id=<?php echo $opportunity["id"]; ?>"
                        class="register-button">
                         Register Now

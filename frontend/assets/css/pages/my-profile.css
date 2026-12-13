@@ -486,4 +486,102 @@
 
 .photo-input {
     display: none;
-}
+}
+
+/* Skills checklist: same look as the search page skills filter */
+.skill-dropdown .filter-icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+.skill-dropdown .filter-dropdown {
+    position: relative;
+}
+.skill-dropdown .dropdown-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    min-width: 150px;
+    padding: 0 12px;
+    background-color: #ffffff;
+    border: 1px solid #999999;
+    border-radius: 20px;
+    color: #3a4652;
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+.skill-dropdown .dropdown-button span {
+    flex: 1;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.skill-dropdown .dropdown-button:hover {
+    background-color: #f5f5f5;
+}
+.skill-dropdown .dropdown-button.has-selection {
+    background-color: #eaf3ee;
+    border-color: #5c9679;
+    color: #1b2125;
+}
+.skill-dropdown .dropdown-button.has-selection span {
+    font-weight: 600;
+}
+.skill-dropdown .chevron {
+    font-size: 0.8rem;
+}
+.skill-dropdown .filter-dropdown.open .chevron {
+    transform: rotate(180deg);
+}
+.skill-dropdown .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 100%;
+    padding: 8px;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    z-index: 120;
+}
+.skill-dropdown .filter-dropdown.open .dropdown-menu {
+    display: block;
+}
+.skill-dropdown .dropdown-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.skill-dropdown .dropdown-option:hover {
+    background-color: #e4e4e4;
+}
+.skill-dropdown .dropdown-option input {
+    accent-color: #5c9679;
+}
+
+.skill-dropdown .filter-dropdown,
+.skill-dropdown .dropdown-button {
+    width: 100%;
+}
+
+.skill-dropdown .dropdown-button {
+    height: 46px;
+    border-radius: 10px;
+    padding: 0 16px;
+    font-size: 0.8rem;
+}
+
+.skill-dropdown .dropdown-menu {
+    min-width: 100%;
+    width: 100%;
+}

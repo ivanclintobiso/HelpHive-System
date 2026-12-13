@@ -151,14 +151,46 @@ function findRowById($rows, $id) {
 }
 
 
+// Returns organization owner accounts plus admin accounts (including the
+// signed-in admin). Volunteers are managed by their organization on
+// Manage Volunteers & Hours, so they are not listed here.
 function getAllUsers($connection) {
     if ($connection == null) {
         $data = getTestAdminData();
-        return $data["users"];
+        $ownerIds = array_column(getOrganizationsForAdmin(null), "user_id");
+        $accountUsers = [];
+        $hasSignedInAdmin = false;
+
+        foreach ($data["users"] as $user) {
+            if (in_array($user["id"], $ownerIds) || $user["role"] == "admin") {
+                $accountUsers[] = $user;
+            }
+
+            if ($user["id"] == $_SESSION["user_id"] && $user["role"] == "admin") {
+                $hasSignedInAdmin = true;
+            }
+        }
+
+        if (!$hasSignedInAdmin && isset($_SESSION["role"]) && $_SESSION["role"] == "admin") {
+            $accountUsers[] = [
+                "id" => $_SESSION["user_id"],
+                "first_name" => $_SESSION["first_name"] ?? "Admin",
+                "last_name" => "",
+                "email" => "",
+                "role" => "admin",
+                "status" => "active",
+                "ban_reason" => "",
+                "profile_image" => "",
+                "created_at" => date("Y-m-d H:i:s")
+            ];
+        }
+
+        return $accountUsers;
     }
 
     $sql = "SELECT id, first_name, last_name, email, role, status, ban_reason, profile_image, created_at
             FROM users
+            WHERE id IN (SELECT user_id FROM organizations) OR role = 'admin'
             ORDER BY id DESC";
 
     $result = $connection->query($sql);
@@ -283,7 +315,10 @@ function getAdminCounts($connection) {
         }
     }
 
-    $counts["total"] = $counts["pending_organizations"] + $counts["pending_opportunities"] + $counts["unread_messages"];
+    // Opportunities are published as soon as they are posted, so there is no review queue.
+    $counts["pending_opportunities"] = 0;
+
+    $counts["total"] = $counts["pending_organizations"] + $counts["unread_messages"];
 
     return $counts;
 }

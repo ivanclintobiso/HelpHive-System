@@ -157,6 +157,15 @@
     background-color: #4e8368;
 }
 
+.register-button.register-closed,
+.register-button.register-closed:hover {
+    background-color: #d9d9d9;
+    color: #555555;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
 
 .after-activity {
     padding: 28px;

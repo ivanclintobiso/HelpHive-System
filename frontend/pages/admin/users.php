@@ -23,6 +23,10 @@ $users = getAllUsers($connection);
 $visibleUsers = [];
 
 foreach ($users as $user) {
+    if ($user["role"] == "admin") {
+        continue;
+    }
+
     $searchableText = $user["first_name"] . " " . $user["last_name"] . " " . $user["email"];
 
     if ($searchText != "" && stripos($searchableText, $searchText) === false) {

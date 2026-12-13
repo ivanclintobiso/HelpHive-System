@@ -198,3 +198,69 @@ if (searchInput) {
         searchTimer = setTimeout(loadResults, 250);
     });
 }
+
+
+// Add Admin and Edit Admin pop-ups on the Admins page
+(function () {
+    function openModal(modal) {
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(modal) {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-open-modal]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            var modal = document.getElementById(button.dataset.openModal);
+
+            if (modal) {
+                openModal(modal);
+                modal.querySelector("input[name='first_name']").focus();
+            }
+        });
+    });
+
+    document.addEventListener("click", function (event) {
+        var closeButton = event.target.closest("[data-close-modal]");
+
+        if (closeButton) {
+            closeModal(closeButton.closest(".admin-modal-overlay"));
+        } else if (event.target.classList.contains("admin-modal-overlay")) {
+            closeModal(event.target);
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key == "Escape") {
+            document.querySelectorAll(".admin-modal-overlay.open").forEach(closeModal);
+        }
+    });
+
+    if (document.querySelector(".admin-modal-overlay.open")) {
+        document.body.style.overflow = "hidden";
+    }
+})();
+
+
+// Show or hide password text on admin forms (same eye icons as the sign-in pop-up)
+(function () {
+    var adminEyeButtons = document.querySelectorAll(".admin-eye");
+
+    adminEyeButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            var input = document.getElementById(button.dataset.target);
+            var icon = button.querySelector(".admin-eye-icon");
+
+            if (input.type == "password") {
+                input.type = "text";
+                icon.src = button.dataset.eye;
+            } else {
+                input.type = "password";
+                icon.src = button.dataset.eyeClosed;
+            }
+        });
+    });
+})();

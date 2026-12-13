@@ -1,0 +1,216 @@
+/* =====================================================================
+   Shared hover / press motion for HelpHive.
+   Loaded on every page after the page stylesheet, so it only adds
+   movement and smooth transitions; colors still come from each page.
+   ===================================================================== */
+
+/* Smooth color, shadow and movement changes on interactive elements */
+a,
+button,
+.pill-button,
+.filter-pill,
+.chip,
+.opportunity-card,
+.summary-card,
+.stat-card,
+.cause-card,
+.join-card,
+.why-card,
+.notification-item,
+.bell-item,
+.manage-option {
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* Buttons lift a little on hover and press down on click */
+.pill-button:not(:disabled):hover,
+.popup-button:hover,
+.register-button:hover,
+.green-button:hover,
+.action-button:hover,
+.submit-button:hover,
+.search-button:hover,
+.view-button:hover,
+.edit-button:hover,
+.save-button:hover,
+.cancel-button:hover,
+.outline-button:hover,
+.contact-button:hover,
+.community-button:hover,
+.about-cta-button:hover,
+.btn-outline:hover,
+.btn-white:hover,
+.social-button:hover,
+.mark-read-button:hover,
+.correction-button:hover,
+.change-password-button:hover,
+.clear-filters-button:hover,
+.detail-button-green:hover,
+.detail-button-outline:hover,
+.detail-button-red:hover,
+.success-button-green:hover,
+.success-button-outline:hover,
+.error-button-green:hover,
+.error-button-outline:hover,
+.submitted-button:hover,
+.unsave-cancel:hover,
+.unsave-confirm:hover,
+.confirm-cancel:hover,
+.confirm-submit:hover,
+.verify-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(27, 34, 39, 0.14);
+}
+
+.pill-button:not(:disabled):active,
+.popup-button:active,
+.register-button:active,
+.green-button:active,
+.action-button:active,
+.submit-button:active,
+.search-button:active,
+.view-button:active,
+.edit-button:active,
+.save-button:active,
+.cancel-button:active,
+.outline-button:active,
+.contact-button:active,
+.community-button:active,
+.about-cta-button:active,
+.btn-outline:active,
+.btn-white:active,
+.social-button:active,
+.mark-read-button:active,
+.correction-button:active,
+.change-password-button:active,
+.clear-filters-button:active,
+.detail-button-green:active,
+.detail-button-outline:active,
+.detail-button-red:active,
+.success-button-green:active,
+.success-button-outline:active,
+.error-button-green:active,
+.error-button-outline:active,
+.submitted-button:active,
+.unsave-cancel:active,
+.unsave-confirm:active,
+.confirm-cancel:active,
+.confirm-submit:active,
+.verify-submit:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 6px rgba(27, 34, 39, 0.12);
+}
+
+/* Disabled buttons never move */
+.pill-button:disabled,
+button:disabled {
+    transform: none;
+    box-shadow: none;
+    cursor: default;
+}
+
+
+/* Filter pills nudge up */
+.filter-pill:hover {
+    transform: translateY(-1px);
+}
+
+
+/* Cards rise on hover */
+.opportunity-card:not(.details-hero):hover,
+.cause-card:hover,
+.summary-card:hover,
+.stat-card:hover,
+.join-card:hover,
+.why-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Rows inside lists slide slightly instead of lifting */
+.manage-option:hover,
+.bell-item:hover {
+    transform: translateX(3px);
+}
+
+
+/* Round icon buttons (close X, bookmark, delete) */
+.manage-close,
+.modal-close,
+.bookmark-button,
+.notification-delete-button,
+.notification-read-button {
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.manage-close:hover,
+.modal-close:hover {
+    transform: rotate(90deg);
+}
+
+.bookmark-button:hover,
+.notification-delete-button:hover,
+.notification-read-button:hover {
+    transform: scale(1.1);
+}
+
+
+/* Keyboard users get a clear focus ring */
+a:focus-visible,
+button:focus-visible,
+.filter-pill:focus-visible {
+    outline: 2px solid #5c9679;
+    outline-offset: 2px;
+}
+
+
+/* Respect people who turn off motion in their system settings */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    *:hover,
+    *:active {
+        transform: none !important;
+    }
+}
+
+
+/* Checkboxes: an empty square, and the check-square icon once checked */
+input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    background: url("../icons/square.svg") center / contain no-repeat;
+    cursor: pointer;
+}
+
+input[type="checkbox"]:checked {
+    background-image: url("../icons/check-square.svg");
+}
+
+input[type="checkbox"]:focus-visible {
+    outline: 2px solid #5c9679;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+input[type="checkbox"]:disabled {
+    opacity: 0.5;
+    cursor: default;
+}

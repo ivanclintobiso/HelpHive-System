@@ -25,7 +25,7 @@ if ($adminId > 0) {
     $isNewAdmin = false;
 }
 
-$formPage = BASE_URL . "/frontend/pages/admin/edit-admin.php";
+$formPage = BASE_URL . "/frontend/pages/admin/admins.php";
 
 if (!$isNewAdmin) {
     $users = getAllUsers($connection);
@@ -35,7 +35,6 @@ if (!$isNewAdmin) {
         finishAdminAction("That admin was not found.", true);
     }
 
-    $formPage = $formPage . "?id=" . $adminId;
 }
 
 $errors = [];
@@ -69,6 +68,7 @@ if (count($errors) > 0) {
         "last_name" => $lastName,
         "email" => $email
     ];
+    $_SESSION["admin_form_target"] = $isNewAdmin ? "admin-modal-add" : "admin-modal-edit-" . $adminId;
 
     header("Location: " . $formPage);
     exit;

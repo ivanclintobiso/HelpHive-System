@@ -388,6 +388,28 @@ function getOpportunityRow($connection, $opportunityId) {
 }
 
 
+// An opportunity has ended once its date (and end time, if set) is in the past.
+function hasOpportunityEnded($row) {
+    if (!isset($row["activity_date"]) || $row["activity_date"] == "") {
+        return false;
+    }
+
+    $endTime = "23:59:59";
+
+    if (isset($row["end_time"]) && $row["end_time"] != "") {
+        $endTime = $row["end_time"];
+    }
+
+    $endsAt = strtotime($row["activity_date"] . " " . $endTime);
+
+    if ($endsAt === false) {
+        return false;
+    }
+
+    return $endsAt < time();
+}
+
+
 function getOpportunityDetails($connection, $opportunityId) {
     $row = getOpportunityRow($connection, $opportunityId);
 
@@ -403,6 +425,7 @@ function getOpportunityDetails($connection, $opportunityId) {
         $skillsNeeded = implode(", ", $details["skills"]);
     }
 
+    $details["has_ended"] = hasOpportunityEnded($row);
     $details["about"] = $row["about"];
     $details["steps"] = makeStepList($row["what_youll_do"]);
     $details["time_text"] = makeDetailsTimeText($row);

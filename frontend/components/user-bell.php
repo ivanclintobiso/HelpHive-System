@@ -42,6 +42,7 @@ $notificationsPageUrl = BASE_URL . "/frontend/pages/volunteer/notifications.php"
             <a href="<?php echo $notificationsPageUrl; ?>" class="bell-item">
                 <span class="bell-item-title"><?php echo htmlspecialchars($bellNotification["title"]); ?></span>
                 <span class="bell-item-note"><?php echo htmlspecialchars($bellNotification["message"]); ?></span>
+                <span class="bell-item-time"><?php echo htmlspecialchars(getNotificationTimeText($bellNotification["created_at"])); ?></span>
             </a>
         <?php } ?>
 

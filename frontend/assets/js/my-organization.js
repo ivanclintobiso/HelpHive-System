@@ -38,8 +38,28 @@ manageOverlay.addEventListener("click", function (event) {
     }
 });
 
+var toastOverlay = document.getElementById("organization-toast-overlay");
+var toastClose = document.getElementById("organization-toast-close");
+
+function closeToast() {
+    if (toastOverlay) {
+        toastOverlay.classList.add("closed");
+    }
+}
+
+if (toastOverlay) {
+    toastClose.addEventListener("click", closeToast);
+
+    toastOverlay.addEventListener("click", function (event) {
+        if (event.target == toastOverlay) {
+            closeToast();
+        }
+    });
+}
+
 document.addEventListener("keydown", function (event) {
     if (event.key == "Escape") {
         closeManageModal();
+        closeToast();
     }
 });

@@ -69,27 +69,6 @@ foreach (getMessagesForAdmin($connection) as $bellMessage) {
         <?php } ?>
 
 
-        <?php if ($adminCounts["pending_opportunities"] > 0) { ?>
-
-            <div class="bell-group">
-
-                <a href="<?php echo $adminPagesUrl; ?>opportunity-requests.php" class="bell-group-title">
-                    <span>Opportunity Requests</span>
-                    <span class="bell-count"><?php echo $adminCounts["pending_opportunities"]; ?></span>
-                </a>
-
-                <?php foreach ($bellOpportunities as $bellOpportunity) { ?>
-                    <a href="<?php echo $adminPagesUrl; ?>opportunity-requests.php" class="bell-item">
-                        <span class="bell-item-title"><?php echo htmlspecialchars($bellOpportunity["title"]); ?></span>
-                        <span class="bell-item-note">From <?php echo htmlspecialchars($bellOpportunity["organization_name"]); ?></span>
-                    </a>
-                <?php } ?>
-
-            </div>
-
-        <?php } ?>
-
-
         <?php if ($adminCounts["unread_messages"] > 0) { ?>
 
             <div class="bell-group">

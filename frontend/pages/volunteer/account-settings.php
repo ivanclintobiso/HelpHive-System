@@ -102,8 +102,10 @@ include __DIR__ . "/../../components/header.php";
                            id="old-password"
                            name="current_password"
                            class="<?php echo errorClass($passwordErrors, "current_password"); ?>">
-                    <button type="button" class="eye-button" data-target="old-password">
-                        <i class="fa-regular fa-eye-slash"></i>
+                    <button type="button" class="eye-button" data-target="old-password"
+                            data-eye="<?php echo BASE_URL; ?>/frontend/assets/icons/eye.svg"
+                            data-eye-closed="<?php echo BASE_URL; ?>/frontend/assets/icons/eye-closed.svg">
+                        <img src="<?php echo BASE_URL; ?>/frontend/assets/icons/eye-closed.svg" alt="" class="eye-icon">
                     </button>
                 </div>
                 <p class="field-error"><?php echo errorText($passwordErrors, "current_password"); ?></p>
@@ -114,8 +116,10 @@ include __DIR__ . "/../../components/header.php";
                            id="new-password"
                            name="new_password"
                            class="<?php echo errorClass($passwordErrors, "new_password"); ?>">
-                    <button type="button" class="eye-button" data-target="new-password">
-                        <i class="fa-regular fa-eye-slash"></i>
+                    <button type="button" class="eye-button" data-target="new-password"
+                            data-eye="<?php echo BASE_URL; ?>/frontend/assets/icons/eye.svg"
+                            data-eye-closed="<?php echo BASE_URL; ?>/frontend/assets/icons/eye-closed.svg">
+                        <img src="<?php echo BASE_URL; ?>/frontend/assets/icons/eye-closed.svg" alt="" class="eye-icon">
                     </button>
                 </div>
                 <p class="field-error"><?php echo errorText($passwordErrors, "new_password"); ?></p>
@@ -126,8 +130,10 @@ include __DIR__ . "/../../components/header.php";
                            id="confirm-password"
                            name="confirm_password"
                            class="<?php echo errorClass($passwordErrors, "confirm_password"); ?>">
-                    <button type="button" class="eye-button" data-target="confirm-password">
-                        <i class="fa-regular fa-eye-slash"></i>
+                    <button type="button" class="eye-button" data-target="confirm-password"
+                            data-eye="<?php echo BASE_URL; ?>/frontend/assets/icons/eye.svg"
+                            data-eye-closed="<?php echo BASE_URL; ?>/frontend/assets/icons/eye-closed.svg">
+                        <img src="<?php echo BASE_URL; ?>/frontend/assets/icons/eye-closed.svg" alt="" class="eye-icon">
                     </button>
                 </div>
                 <p class="field-error"><?php echo errorText($passwordErrors, "confirm_password"); ?></p>
@@ -181,6 +187,6 @@ include __DIR__ . "/../../components/header.php";
 <?php } ?>
 
 
-<script src="<?php echo BASE_URL; ?>/frontend/assets/js/account-settings.js"></script>
+<script src="<?php echo BASE_URL; ?>/frontend/assets/js/account-settings.js?v=<?php echo time(); ?>"></script>
 
 <?php include __DIR__ . "/../../components/footer.php"; ?>

@@ -203,6 +203,8 @@ include __DIR__ . "/../../components/header.php";
                         <p class="attendance-note">
                             <?php if ($application["attendance"] == "absent") { ?>
                                 Attendance: Absent
+                            <?php } else if ($application["attendance"] == "excused") { ?>
+                                Attendance: Excused
                             <?php } else { ?>
                                 Attendance: Present, <?php echo $application["hours"]; ?> hrs verified
                             <?php } ?>

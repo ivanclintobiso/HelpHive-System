@@ -574,23 +574,6 @@
     box-shadow: inset 0 0 0 3px #ffffff;
 }
 
-.checkbox-input {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 14px;
-    height: 14px;
-    margin: 0 1px;
-    background-color: #d9d9d9;
-    border: 1px solid #3a4652;
-    border-radius: 3px;
-    cursor: pointer;
-}
-
-.checkbox-input:checked {
-    background-color: #5c9679;
-    box-shadow: inset 0 0 0 2px #d9d9d9;
-}
-
 .button-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -859,6 +842,114 @@
         box-shadow: none;
         border: 1px solid #cccccc;
     }
+
+    /* Tighter layout for the printed / PDF participation report */
+    @page {
+        margin: 12mm;
+    }
+
+    body {
+        font-size: 9.5pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .account-layout {
+        display: block;
+    }
+
+    .account-main .page-title {
+        margin: 0;
+        font-size: 17pt;
+    }
+
+    .account-main .page-subtitle {
+        margin: 2px 0 0;
+        font-size: 8.5pt;
+    }
+
+    .account-main .panel {
+        margin-top: 8px;
+        padding: 10px 14px;
+        break-inside: avoid;
+    }
+
+    .account-main .panel-title {
+        font-size: 11pt;
+        margin: 0;
+    }
+
+    .account-main .report-name {
+        font-size: 12pt;
+        margin: 0;
+    }
+
+    .account-main .report-note,
+    .account-main .report-description,
+    .account-main .report-footnote {
+        margin: 2px 0 0;
+        font-size: 8pt;
+    }
+
+    .account-main .summary-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .account-main .summary-card {
+        padding: 8px 10px;
+        break-inside: avoid;
+    }
+
+    .account-main .summary-icon {
+        margin: 0;
+        font-size: 9pt;
+    }
+
+    .account-main .summary-number {
+        margin: 2px 0 0;
+        font-size: 14pt;
+        line-height: 1.1;
+    }
+
+    .account-main .summary-label {
+        margin: 0;
+        font-size: 7.5pt;
+    }
+
+    .account-main .bar-row {
+        margin-top: 6px;
+        font-size: 8.5pt;
+    }
+
+    .account-main .bar-track {
+        height: 7px;
+        margin-top: 3px;
+    }
+
+    .account-main .table-row,
+    .account-main .table-head {
+        padding: 5px 0;
+        font-size: 8.5pt;
+        gap: 8px;
+    }
+
+    .account-main .table-title {
+        font-size: 9pt;
+        margin: 0;
+    }
+
+    .account-main .table-date {
+        margin: 0;
+        font-size: 7.5pt;
+    }
+
+    .account-main .chip {
+        padding: 1px 8px;
+        font-size: 7.5pt;
+    }
 }
 
 .empty-state {
@@ -988,12 +1079,18 @@
 }
 
 .toast-popup {
+    position: relative;
     width: 100%;
     max-width: 380px;
     padding: 30px 28px;
     background-color: #ffffff;
     border-radius: 28px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.toast-popup .toast-close {
+    top: 12px;
+    right: 12px;
 }
 
 .toast-popup .popup-title {
@@ -1071,8 +1168,15 @@
     gap: 12px;
 }
 
-.decision-buttons form {
+.decision-buttons form,
+.decision-buttons > .pill-button {
     flex: 1;
+}
+
+/* Keep Approve and Decline on the same line; .pill-wide.pill-yellow adds a top margin elsewhere */
+.decision-buttons .pill-wide,
+.decision-buttons .pill-wide.pill-yellow {
+    margin: 0;
 }
 
 
@@ -1239,5 +1343,312 @@
 
     .manage-link i {
         font-size: 0.8rem;
+    }
+}
+
+
+/* Manage Volunteers & Hours: extra states */
+.pill-dark {
+    background-color: #1b2227;
+    border-color: #1b2227;
+    color: #f4bd35;
+}
+
+.pill-dark:hover {
+    background-color: #2c363d;
+}
+
+.pill-dark:disabled {
+    background-color: #1b2227;
+    opacity: 0.55;
+}
+
+.chip-approved {
+    background-color: #e3eef8;
+    color: #1f5f8b;
+}
+
+.chip-excused {
+    background-color: #eef0f2;
+    color: #3a4652;
+}
+
+.available-note {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: #3a4652;
+    text-align: center;
+}
+
+.available-note i {
+    margin-right: 4px;
+}
+
+.organizer-note {
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    color: #3a4652;
+}
+
+
+/* Verify Volunteer Hours modal */
+.verify-card {
+    position: relative;
+    width: 100%;
+    max-width: 840px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 34px 34px 32px;
+    background-color: #ffffff;
+    border-radius: 40px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+}
+
+.verify-card .modal-close {
+    top: 22px;
+    right: 22px;
+}
+
+.verify-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1b2227;
+}
+
+.verify-title i {
+    font-size: 0.95rem;
+}
+
+.verify-subtitle {
+    margin-top: 18px;
+    font-size: 0.8rem;
+    color: #3a4652;
+}
+
+.verify-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #1b2227;
+}
+
+.verify-attendance {
+    margin: 22px 0 18px;
+    padding: 0;
+    border: none;
+}
+
+.verify-attendance .verify-label {
+    margin-bottom: 14px;
+}
+
+.verify-radio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px 24px;
+    font-size: 0.82rem;
+    color: #1b2227;
+    cursor: pointer;
+}
+
+.verify-radio input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: #5c9679;
+    cursor: pointer;
+}
+
+.verify-radio input:checked + span {
+    color: #5c9679;
+}
+
+.verify-hours {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px;
+    margin-bottom: 20px;
+}
+
+.verify-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    background-color: #ffffff;
+    border: 1px solid #3a4652;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    color: #1b2227;
+}
+
+.verify-input-muted {
+    background-color: #efefef;
+}
+
+.verify-input:focus {
+    outline: 2px solid #5c9679;
+    outline-offset: 1px;
+}
+
+.verify-input:disabled {
+    color: #888888;
+    cursor: not-allowed;
+}
+
+.verify-input[readonly] {
+    cursor: default;
+}
+
+.verify-submit {
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+
+/* "Decline this volunteer?" confirmation */
+.confirm-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 34px 30px 28px;
+    background-color: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+
+.confirm-card .modal-close {
+    top: 12px;
+    right: 12px;
+}
+
+.confirm-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.confirm-text {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #3a4652;
+}
+
+.confirm-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.confirm-buttons .pill-button {
+    flex: 1;
+}
+
+.confirm-submit {
+    background-color: #c0392b;
+    border-color: #c0392b;
+    color: #ffffff;
+}
+
+.confirm-submit:hover {
+    background-color: #a12f23;
+}
+
+@media (max-width: 600px) {
+    .verify-card {
+        padding: 26px 20px 22px;
+        border-radius: 24px;
+    }
+
+    .verify-hours {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .verify-radio {
+        margin-left: 8px;
+    }
+
+    .decision-buttons {
+        flex-direction: column;
+    }
+}
+
+.confirm-submit.confirm-approve {
+    background-color: #5c9679;
+    border-color: #5c9679;
+}
+
+.confirm-submit.confirm-approve:hover {
+    background-color: #4a7f65;
+}
+
+
+/* Expected duration with the View profile button beside it */
+.duration-cell {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.duration-cell .pill-button {
+    flex-shrink: 0;
+}
+
+/* Brief volunteer profile */
+.profile-card {
+    max-width: 620px;
+    padding: 30px 30px 26px;
+}
+
+.profile-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-right: 40px;
+}
+
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid #cccccc;
+}
+
+.profile-head .verify-title {
+    padding-right: 0;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+    margin-top: 22px;
+}
+
+.profile-wide {
+    grid-column: 1 / -1;
+}
+
+.profile-value {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #1b2227;
+    word-break: break-word;
+}
+
+@media (max-width: 600px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
     }
 }

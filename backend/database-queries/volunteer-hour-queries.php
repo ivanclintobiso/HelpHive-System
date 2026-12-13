@@ -14,8 +14,9 @@ function getOrganizationVolunteerRecords($connection, $organizationId) {
         return getTestVolunteerRecords();
     }
 
-    $sql = "SELECT a.id, a.opportunity_id, a.status, a.attendance, a.volunteer_hours,
-                   a.hours_verified, a.correction_requested, a.correction_reason, o.activity_date,
+    $sql = "SELECT a.id, a.user_id, a.opportunity_id, a.status, a.attendance, a.volunteer_hours,
+                   a.hours_verified, a.correction_requested, a.correction_reason, a.organizer_notes,
+                   o.activity_date, o.start_time, o.end_time,
                    u.first_name, u.last_name, u.email
             FROM applications a
             JOIN opportunities o ON o.id = a.opportunity_id
@@ -34,6 +35,7 @@ function getOrganizationVolunteerRecords($connection, $organizationId) {
     while ($row = $result->fetch_assoc()) {
         $records[] = [
             "id" => $row["id"],
+            "user_id" => $row["user_id"],
             "opportunity_id" => $row["opportunity_id"],
             "application_status" => $row["status"],
             "activity_date" => $row["activity_date"],
@@ -43,7 +45,10 @@ function getOrganizationVolunteerRecords($connection, $organizationId) {
             "hours" => $row["volunteer_hours"],
             "hours_verified" => $row["hours_verified"],
             "correction_requested" => $row["correction_requested"],
-            "correction_reason" => $row["correction_reason"]
+            "correction_reason" => $row["correction_reason"],
+            "organizer_notes" => $row["organizer_notes"],
+            "start_time" => $row["start_time"],
+            "end_time" => $row["end_time"]
         ];
     }
 
@@ -51,7 +56,7 @@ function getOrganizationVolunteerRecords($connection, $organizationId) {
 }
 
 
-function saveAttendance($connection, $organizationId, $recordId, $result, $hours) {
+function saveAttendance($connection, $organizationId, $recordId, $result, $hours, $notes = "") {
     if ($connection == null) {
         $records = getTestVolunteerRecords();
         $isChanged = false;
@@ -60,6 +65,7 @@ function saveAttendance($connection, $organizationId, $recordId, $result, $hours
             if ($records[$i]["id"] == $recordId && isReadyForVerification($records[$i])) {
                 $records[$i]["attendance"] = $result;
                 $records[$i]["hours"] = $hours;
+                $records[$i]["organizer_notes"] = $notes;
                 $records[$i]["hours_verified"] = 1;
                 $records[$i]["correction_requested"] = 0;
                 $records[$i]["correction_reason"] = "";
@@ -76,7 +82,7 @@ function saveAttendance($connection, $organizationId, $recordId, $result, $hours
 
     $sql = "UPDATE applications a
             JOIN opportunities o ON o.id = a.opportunity_id
-            SET a.attendance = ?, a.volunteer_hours = ?, a.hours_verified = 1,
+            SET a.attendance = ?, a.volunteer_hours = ?, a.organizer_notes = ?, a.hours_verified = 1,
                 a.correction_requested = 0, a.correction_reason = ''
             WHERE a.id = ?
             AND o.organization_id = ?
@@ -86,7 +92,7 @@ function saveAttendance($connection, $organizationId, $recordId, $result, $hours
             AND o.activity_date <= ?";
 
     $statement = $connection->prepare($sql);
-    $statement->bind_param("sdiis", $result, $hours, $recordId, $organizationId, $today);
+    $statement->bind_param("sdsiis", $result, $hours, $notes, $recordId, $organizationId, $today);
     $statement->execute();
 
     if ($statement->affected_rows > 0) {
@@ -204,6 +210,10 @@ function isReadyForVerification($record) {
 function getRecordStatus($record) {
     if ($record["hours_verified"] == 1 && $record["attendance"] == "absent") {
         return "absent";
+    }
+
+    if ($record["hours_verified"] == 1 && $record["attendance"] == "excused") {
+        return "excused";
     }
 
     if ($record["hours_verified"] == 1) {

@@ -64,6 +64,11 @@ if ($existingApplication != null) {
     exit;
 }
 
+if ($opportunity["has_ended"]) {
+    header("Location: " . $formPage);
+    exit;
+}
+
 
 $errors = [];
 

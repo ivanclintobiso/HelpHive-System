@@ -139,6 +139,17 @@ include __DIR__ . "/../../components/header.php";
                 <a href="<?php echo BASE_URL; ?>/frontend/pages/volunteer/my-applications.php" class="green-button">View My Applications</a>
             </div>
 
+        <?php } else if ($opportunity["has_ended"]) { ?>
+
+            <div class="register-card message-card">
+                <h2 class="message-title">Registration is closed</h2>
+                <p class="message-text">
+                    <?php echo safe($opportunity["title"]); ?> has already ended, so it is no longer accepting volunteers.
+                </p>
+
+                <a href="<?php echo BASE_URL; ?>/frontend/pages/search.php" class="green-button">Browse Opportunities</a>
+            </div>
+
         <?php } else { ?>
 
             <h1 class="register-title">Fill out this form</h1>
@@ -221,13 +232,13 @@ include __DIR__ . "/../../components/header.php";
                         <div class="check-list">
 
                             <label class="check-item">
-                                <input type="checkbox" name="confirm_attend" value="yes" <?php echo $confirmChecked; ?>>
+                                <input type="radio" name="confirm_attend" value="yes" <?php echo $confirmChecked; ?>>
                                 I confirm that I can attend the scheduled activity.
                             </label>
                             <p class="field-error" id="confirm_attend-error"><?php echo errorText($errors, "confirm_attend"); ?></p>
 
                             <label class="check-item">
-                                <input type="checkbox" name="agree_rules" value="yes" <?php echo $agreeChecked; ?>>
+                                <input type="radio" name="agree_rules" value="yes" <?php echo $agreeChecked; ?>>
                                 I agree to follow the organizer's instructions or safety guidelines.
                             </label>
                             <p class="field-error" id="agree_rules-error"><?php echo errorText($errors, "agree_rules"); ?></p>

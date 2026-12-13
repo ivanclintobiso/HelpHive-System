@@ -29,6 +29,8 @@ $recordId = (int) getPostText("record_id");
 $returnOpportunity = (int) getPostText("opportunity");
 $returnStatus = getPostText("status");
 $result = getPostText("result");
+$confirmedHoursText = getPostText("confirmed_hours");
+$organizerNotes = getPostText("organizer_notes");
 
 $validStatuses = ["registered", "pending", "verified", "absent"];
 
@@ -71,7 +73,7 @@ if ($opportunity == null) {
     exit;
 }
 
-if ($result != "present" && $result != "absent" && $result != "keep") {
+if (!in_array($result, ["present", "absent", "excused", "keep"])) {
     header("Location: " . $returnPage);
     exit;
 }
@@ -118,9 +120,27 @@ $hours = 0;
 
 if ($result == "present") {
     $hours = getExpectedHours($opportunity);
+
+    if ($confirmedHoursText != "") {
+        if (!is_numeric($confirmedHoursText) || $confirmedHoursText < 0.5 || $confirmedHoursText > 24) {
+            $_SESSION["volunteer_message"] = [
+                "type" => "error",
+                "text" => "Confirmed hours must be a number between 0.5 and 24."
+            ];
+
+            header("Location: " . $returnPage);
+            exit;
+        }
+
+        $hours = round((float) $confirmedHoursText, 1);
+    }
 }
 
-$isSaved = saveAttendance($connection, $organization["id"], $recordId, $result, $hours);
+if (strlen($organizerNotes) > 255) {
+    $organizerNotes = substr($organizerNotes, 0, 255);
+}
+
+$isSaved = saveAttendance($connection, $organization["id"], $recordId, $result, $hours, $organizerNotes);
 
 if (!$isSaved) {
     $_SESSION["volunteer_message"] = [
@@ -140,9 +160,13 @@ if ($volunteerId > 0 && $result == "absent") {
     createNotification($connection, $volunteerId, "absent", "Marked absent", "You were marked absent for " . $opportunity["title"] . ". If this is a mistake, you can request a correction in My Applications.");
 }
 
+if ($volunteerId > 0 && $result == "excused") {
+    createNotification($connection, $volunteerId, "excused", "Marked excused", "The organization marked you as excused for " . $opportunity["title"] . ". No hours were recorded. If this is a mistake, you can request a correction in My Applications.");
+}
+
 $_SESSION["volunteer_message"] = [
     "type" => "success",
-    "text" => "Attendance saved."
+    "text" => "Attendance and hours saved."
 ];
 
 header("Location: " . $returnPage);

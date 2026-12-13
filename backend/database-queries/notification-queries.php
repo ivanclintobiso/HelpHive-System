@@ -2,6 +2,49 @@
 include_once __DIR__ . "/../settings/mail-helper.php";
 
 
+function getNotificationFullTime($dateText) {
+    return date("M j, Y \\a\\t g:i A", strtotime($dateText));
+}
+
+
+// Shows when a notification arrived, e.g. "5 minutes ago · 3:25 PM" or
+// "Dec 8, 2026 at 9:10 AM" for older ones.
+function getNotificationTimeText($dateText) {
+    $createdAt = strtotime($dateText);
+
+    if ($createdAt === false) {
+        return "";
+    }
+
+    $seconds = max(0, time() - $createdAt);
+    $clockText = date("g:i A", $createdAt);
+
+    if ($seconds < 60) {
+        return "Just now · " . $clockText;
+    }
+
+    if ($seconds < 3600) {
+        $minutes = floor($seconds / 60);
+        $label = $minutes == 1 ? "1 minute ago" : $minutes . " minutes ago";
+
+        return $label . " · " . $clockText;
+    }
+
+    if ($seconds < 86400) {
+        $hours = floor($seconds / 3600);
+        $label = $hours == 1 ? "1 hour ago" : $hours . " hours ago";
+
+        return $label . " · " . $clockText;
+    }
+
+    if (date("Y-m-d", $createdAt) == date("Y-m-d", strtotime("-1 day"))) {
+        return "Yesterday at " . $clockText;
+    }
+
+    return getNotificationFullTime($dateText);
+}
+
+
 function getTestNotifications() {
     if (!isset($_SESSION["test_notifications"])) {
         $_SESSION["test_notifications"] = [];
@@ -205,4 +248,4 @@ function getApplicationUserId($connection, $applicationId) {
     }
 
     return $row["user_id"];
-}
+}
